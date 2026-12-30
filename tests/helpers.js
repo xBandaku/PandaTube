@@ -48,7 +48,7 @@ function createDom(html = '<!DOCTYPE html><html><body></body></html>') {
 }
 
 function waitForScan() {
-    return new Promise(resolve => setTimeout(resolve, 20));
+    return new Promise(resolve => setTimeout(resolve, 80));
 }
 
 module.exports = {

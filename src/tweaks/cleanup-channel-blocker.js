@@ -16,7 +16,8 @@ ytTweaks.tweaks.push(function (settings) {
         'ytd-reel-item-renderer',
         'ytm-shorts-lockup-view-model',
         'yt-lockup-view-model',
-        'ytd-playlist-video-renderer'
+        'ytd-playlist-video-renderer',
+        'ytd-channel-renderer'
     ].join(',');
 
     let scheduled = false;
@@ -28,12 +29,21 @@ ytTweaks.tweaks.push(function (settings) {
             if (cardMatchesBlockedChannel(root, blocked)) root.classList.add('yttw-channel-blocked');
             else root.classList.remove('yttw-channel-blocked');
         }
+
+        for (const shelf of document.querySelectorAll('ytd-shelf-renderer, ytd-rich-section-renderer')) {
+            const videos = [...shelf.querySelectorAll('ytd-video-renderer, ytd-rich-item-renderer, ytd-grid-video-renderer, yt-lockup-view-model, ytd-reel-item-renderer')];
+            if (videos.length && videos.every(video => video.classList.contains('yttw-channel-blocked') || video.closest('.yttw-channel-blocked'))) {
+                shelf.classList.add('yttw-channel-blocked');
+            } else {
+                shelf.classList.remove('yttw-channel-blocked');
+            }
+        }
     }
 
     function scheduleScan() {
         if (scheduled) return;
         scheduled = true;
-        (window.requestAnimationFrame || setTimeout)(scan, 0);
+        setTimeout(scan, 50);
     }
 
     const observer = new MutationObserver(scheduleScan);
@@ -93,13 +103,17 @@ ytTweaks.tweaks.push(function (settings) {
             addChannelValue(ids, link.textContent);
         }
 
-        for (const el of card.querySelectorAll('#channel-name, ytd-channel-name, .ytd-channel-name, yt-formatted-string.ytd-channel-name, .yt-content-metadata-view-model__metadata-text')) {
+        for (const el of card.querySelectorAll('#channel-name, ytd-channel-name, .ytd-channel-name, yt-formatted-string.ytd-channel-name, .yt-content-metadata-view-model__metadata-text, .ytContentMetadataViewModelMetadataText')) {
             addChannelValue(ids, el.textContent);
             const nested = el.querySelector?.('a');
             if (nested) {
                 addChannelValue(ids, nested.getAttribute('href'));
                 addChannelValue(ids, nested.textContent);
             }
+        }
+
+        for (const el of card.querySelectorAll('[aria-label^="Go to channel "]')) {
+            addChannelValue(ids, el.getAttribute('aria-label').replace(/^Go to channel\s+/i, ''));
         }
 
         return ids;
@@ -119,6 +133,6 @@ ytTweaks.tweaks.push(function (settings) {
     }
 
     function getCardRoot(el) {
-        return el.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, ytd-reel-item-renderer, ytd-playlist-video-renderer') || el;
+        return el.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, ytd-reel-item-renderer, ytd-playlist-video-renderer, ytd-channel-renderer') || el;
     }
 });

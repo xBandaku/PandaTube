@@ -33,7 +33,7 @@ ytTweaks.tweaks.push(function (settings) {
     function scheduleScan() {
         if (scheduled) return;
         scheduled = true;
-        (window.requestAnimationFrame || setTimeout)(scan, 0);
+        setTimeout(scan, 50);
     }
 
     const observer = new MutationObserver(scheduleScan);
@@ -67,7 +67,7 @@ ytTweaks.tweaks.push(function (settings) {
     function getVideoTitle(card) {
         if (!card) return '';
 
-        const el = card.querySelector('#video-title, a#video-title-link, .yt-lockup-metadata-view-model__title, h3 a, h3')
+        const el = card.querySelector('#video-title, a#video-title-link, .yt-lockup-metadata-view-model__title, .ytLockupMetadataViewModelTitle, h3 a, h3')
             || card.querySelector('a[href*="/watch"][title], a[href*="/shorts/"][title]');
         return String(el?.getAttribute?.('title') || el?.textContent || '').trim();
     }

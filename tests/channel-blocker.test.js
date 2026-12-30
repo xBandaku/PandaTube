@@ -8,6 +8,9 @@ function feedHtml() {
         <a id="video-title" href="/watch?v=keep" title="Keep this video">Keep this video</a>
         <a href="/@AllowedChannel">Allowed Channel</a>
       </ytd-rich-item-renderer>
+      <ytd-channel-renderer id="hide-channel-card">
+        <a href="/@SpamChannel">Spam Channel</a>
+      </ytd-channel-renderer>
       <ytd-rich-item-renderer id="hide-handle">
         <a id="video-title" href="/watch?v=hide1" title="Blocked by handle">Blocked by handle</a>
         <a href="/@SpamChannel">Spam Channel</a>
@@ -19,6 +22,11 @@ function feedHtml() {
       <yt-lockup-view-model id="hide-id">
         <a class="yt-lockup-metadata-view-model__title" href="/watch?v=hide3" title="Blocked by id">Blocked by id</a>
         <a href="/channel/UCblockedchannelid0001">Blocked Channel</a>
+      </yt-lockup-view-model>
+      <yt-lockup-view-model id="hide-watch-rec">
+        <a class="ytLockupMetadataViewModelTitle" href="/watch?v=hide4" title="Blocked recommendation">Blocked recommendation</a>
+        <div aria-label="Go to channel Spam Channel"></div>
+        <span class="ytContentMetadataViewModelMetadataText">Spam Channel</span>
       </yt-lockup-view-model>
     </body></html>`;
 }
@@ -37,7 +45,7 @@ test('channel blocker hides matching videos in feeds, search, and recommendation
     const env = createDom(feedHtml());
     const ytTweaks = applyTweak('tweaks/cleanup-channel-blocker.js', {
         channelBlocker: true,
-        blockedChannels: ['@SpamChannel', 'Noise Channel', 'https://www.youtube.com/channel/UCblockedchannelid0001']
+        blockedChannels: ['@SpamChannel', 'Spam Channel', 'Noise Channel', 'https://www.youtube.com/channel/UCblockedchannelid0001']
     }, env);
     await waitForScan();
 
@@ -45,6 +53,8 @@ test('channel blocker hides matching videos in feeds, search, and recommendation
     assert.equal(env.document.getElementById('hide-handle').classList.contains('yttw-channel-blocked'), true);
     assert.equal(env.document.getElementById('hide-name').classList.contains('yttw-channel-blocked'), true);
     assert.equal(env.document.getElementById('hide-id').classList.contains('yttw-channel-blocked'), true);
+    assert.equal(env.document.getElementById('hide-channel-card').classList.contains('yttw-channel-blocked'), true);
+    assert.equal(env.document.getElementById('hide-watch-rec').classList.contains('yttw-channel-blocked'), true);
     assert.equal(ytTweaks.sheet.textContent.includes('.yttw-channel-blocked'), true);
 });
 

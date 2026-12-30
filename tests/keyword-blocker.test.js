@@ -11,7 +11,7 @@ function feedHtml() {
         <a id="video-title" href="/watch?v=hide1" title="INSANE prank compilation">INSANE prank compilation</a>
       </ytd-video-renderer>
       <yt-lockup-view-model id="hide-rec">
-        <a class="yt-lockup-metadata-view-model__title" href="/watch?v=hide2" title="Weekly news recap">Weekly news recap</a>
+        <a class="ytLockupMetadataViewModelTitle" href="/watch?v=hide2" title="Weekly news recap">Weekly news recap</a>
       </yt-lockup-view-model>
     </body></html>`;
 }

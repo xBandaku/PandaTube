@@ -1,12 +1,12 @@
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-import {
+const assert = require('node:assert/strict');
+const { describe, it } = require('node:test');
+const {
     DEFAULT_ACCENT_COLOR,
     applyUiTheme,
     isThemeEnabled,
     normalizeAccentColor,
     resolveThemeSettings
-} from '../src/options/polish/ui-theme.js';
+} = require('../src/options/polish/ui-theme.js');
 
 function createRoot() {
     const classes = new Set();

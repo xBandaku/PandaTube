@@ -1,11 +1,10 @@
-import { readdir, readFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { catalogFromHtml } from '../src/options/polish/settings-backup.js';
+const { readdir, readFile } = require('node:fs/promises');
+const { join } = require('node:path');
+const { catalogFromHtml } = require('../../src/options/polish/settings-backup.js');
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(__dirname, '../..');
 
-export async function loadExtensionCatalog() {
+async function loadExtensionCatalog() {
     const tabsDir = join(root, 'src/options/tabs');
     const files = await readdir(tabsDir);
     const catalog = catalogFromHtml('');
@@ -20,4 +19,4 @@ export async function loadExtensionCatalog() {
     return catalog;
 }
 
-export { root };
+module.exports = { loadExtensionCatalog, root };

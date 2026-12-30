@@ -1,6 +1,6 @@
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-import {
+const assert = require('node:assert/strict');
+const { describe, it } = require('node:test');
+const {
     BACKUP_SCHEMA,
     BACKUP_VERSION,
     createBackup,
@@ -8,8 +8,8 @@ import {
     parseBackup,
     previewBackup,
     serializeBackup
-} from '../src/options/polish/settings-backup.js';
-import { loadExtensionCatalog } from './helpers.js';
+} = require('../src/options/polish/settings-backup.js');
+const { loadExtensionCatalog } = require('./helpers/polish.js');
 
 const catalog = {
     hideShorts: 'boolean',

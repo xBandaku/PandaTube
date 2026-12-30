@@ -15,7 +15,10 @@ function loadTweaks(fileNames, extras = {}) {
         getPlaybackRate() { return video.playbackRate; },
         getAvailableQualityLevels() { return extras.qualities || ['hd1080', 'hd720', 'large', 'auto']; },
         setPlaybackQualityRange(quality) { this.quality = quality; },
-        getPlayerResponse() { return extras.playerResponse || { playerConfig: { audioConfig: { loudnessDb: extras.loudnessDb ?? -8 } } }; }
+        getPlayerResponse() {
+            if (extras.playerResponse) return extras.playerResponse;
+            return { playerConfig: { audioConfig: { loudnessDb: extras.loudnessDb ?? -8 } } };
+        }
     };
 
     const document = extras.document || {

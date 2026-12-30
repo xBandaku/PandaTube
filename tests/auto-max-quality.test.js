@@ -32,3 +32,16 @@ test('does not override an existing default video quality', () => {
     assert.equal(s.ytTweaks.autoMaxQuality, undefined);
     assert.equal(s.player.quality, undefined);
 });
+
+test('explicit default quality wins when auto max quality is also on', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const playerSource = fs.readFileSync(path.join(__dirname, '../src/tweaks/player.js'), 'utf8');
+    assert.match(playerSource, /if \(settings\.videoQuality\) \{/);
+    assert.doesNotMatch(playerSource, /settings\.videoQuality && !settings\.autoMaxQuality/);
+
+    const s = loadTweaks(['auto-max-quality.js'], { qualities: ['hd2160', 'hd1080', 'hd720', 'auto'] });
+    s.init({ autoMaxQuality: true, videoQuality: 'hd720' });
+    assert.equal(s.ytTweaks.autoMaxQuality, undefined);
+    assert.equal(s.player.quality, undefined);
+});

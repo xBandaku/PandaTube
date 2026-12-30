@@ -8,6 +8,7 @@ ytTweaks.tweaks.push(function (settings) {
 	const defaultSpeed = getDefaultSpeed(settings);
 	let speeds = Object.assign({}, settings.perChannelSpeeds || {});
 	let applying = false;
+	let appliedSpeed = null;
 	let currentChannel = '';
 
 	function getDefaultSpeed(settings) {
@@ -45,6 +46,7 @@ ytTweaks.tweaks.push(function (settings) {
 		const speed = (currentChannel && speeds[currentChannel]) || defaultSpeed;
 
 		applying = true;
+		appliedSpeed = speed;
 		try {
 			player.setPlaybackRate?.(speed);
 			video.playbackRate = speed;
@@ -67,8 +69,10 @@ ytTweaks.tweaks.push(function (settings) {
 
 		const speed = player.getPlaybackRate?.() ?? video.playbackRate;
 		if (!(speed > 0) || speeds[channel] === speed) return;
+		if (appliedSpeed != null && Math.abs(speed - appliedSpeed) < 1e-6) return;
 
 		speeds[channel] = speed;
+		appliedSpeed = speed;
 		currentChannel = channel;
 		document.dispatchEvent(new CustomEvent('yttwSaveSetting', {
 			detail: { perChannelSpeeds: speeds }

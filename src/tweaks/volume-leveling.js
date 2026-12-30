@@ -9,7 +9,9 @@ ytTweaks.volumeLevelingHelpers = {
 	readLoudness(player) {
 		const response = player?.getPlayerResponse?.() || player?.getPlayerResponse?.call?.(player);
 		const audioConfig = response?.playerConfig?.audioConfig || {};
-		const loudness = audioConfig.loudnessDb ?? audioConfig.perceptualLoudnessDb;
+		const loudness = audioConfig.perceptualLoudnessDb
+			?? audioConfig.trackAbsoluteLoudnessLkfs
+			?? audioConfig.loudnessDb;
 		return Number.isFinite(+loudness) ? +loudness : null;
 	}
 };

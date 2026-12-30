@@ -51,6 +51,23 @@ test('applies leveling gain from YouTube loudness metadata', () => {
     assert.equal(s.video.levelingGainNode.gain.value, expected);
 });
 
+test('prefers perceptual loudness over the legacy loudnessDb field', () => {
+    const helpers = loadTweaks(['volume-leveling.js']).ytTweaks.volumeLevelingHelpers;
+    const loudness = helpers.readLoudness({
+        getPlayerResponse: () => ({
+            playerConfig: {
+                audioConfig: {
+                    loudnessDb: 0.99,
+                    perceptualLoudnessDb: -13.01,
+                    trackAbsoluteLoudnessLkfs: -13.01
+                }
+            }
+        })
+    });
+    assert.equal(loudness, -13.01);
+    assert.ok(helpers.computeGain(loudness) > 0.8);
+});
+
 test('turning volume leveling off restores unity gain', () => {
     const s = loadTweaks(['volume-leveling.js'], {
         AudioContext: createAudioContext(),

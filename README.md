@@ -66,5 +66,16 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Show back to top button
 - Over 100 YouTube themes
 - Custom CSS/JavaScript
+- SponsorBlock segment skipping (off by default)
+- Return YouTube Dislike counts (off by default)
 - Export and import settings as a versioned JSON file
 - PandaTube theme for the options page and popup, with a custom accent color
+
+## Community APIs and attribution
+
+SponsorBlock and Return YouTube Dislike are optional and disabled until you turn them on in the options page.
+
+- SponsorBlock lookups use the privacy-preserving hash-prefix endpoint `GET https://sponsor.ajay.app/api/skipSegments/{sha256Prefix}` and send only a 5-character prefix of the SHA-256 hash of the video ID, plus a fixed category list. Segment data is provided by [SponsorBlock](https://sponsor.ajay.app/) and licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- Dislike counts use `GET https://returnyoutubedislikeapi.com/votes?videoId={videoId}` and send only the video ID. Counts come from [Return YouTube Dislike](https://returnyoutubedislike.com/). Third-party use of that API requires attribution and is subject to the [usage rights](https://returnyoutubedislike.com/docs/usage-rights) (rate limits of 100 requests per minute and 10,000 per day). Dislike figures can be estimates.
+
+No submissions, user IDs, analytics, or tracking are used.

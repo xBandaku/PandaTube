@@ -174,8 +174,8 @@ async function ensureCatalog() {
     const tabFiles = [
         'video-grid.html', 'homepage.html', 'subscriptions-page.html', 'channel-page.html',
         'player.html', 'watch-page.html', 'search-page.html', 'header-bar.html',
-        'left-sidebar.html', 'cleanup.html', 'themes.html', 'other.html', 'custom-code.html',
-        'user-settings.html', 'polish.html'
+        'left-sidebar.html', 'cleanup.html', 'themes.html', 'other.html', 'community.html',
+        'custom-code.html', 'user-settings.html', 'polish.html'
     ];
 
     const htmlCatalog = {};

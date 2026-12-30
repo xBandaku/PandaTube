@@ -837,6 +837,81 @@
     "close": {
         "message": "Schließen"
     },
+    "community": {
+        "message": "Community"
+    },
+    "sponsorblock": {
+        "message": "SponsorBlock"
+    },
+    "sb_action_skip": {
+        "message": "Überspringen"
+    },
+    "sb_action_mute": {
+        "message": "Stummschalten"
+    },
+    "sb_action_show": {
+        "message": "Nur anzeigen"
+    },
+    "sb_category_sponsor": {
+        "message": "Sponsor"
+    },
+    "sb_category_selfpromo": {
+        "message": "Eigenwerbung"
+    },
+    "sb_category_interaction": {
+        "message": "Interaktionserinnerung"
+    },
+    "sb_category_intro": {
+        "message": "Intro"
+    },
+    "sb_category_outro": {
+        "message": "Outro"
+    },
+    "sb_category_preview": {
+        "message": "Vorschau"
+    },
+    "sb_category_hook": {
+        "message": "Hook"
+    },
+    "sb_category_music_offtopic": {
+        "message": "Musik: Nicht-Musik-Teil"
+    },
+    "sb_category_filler": {
+        "message": "Füller"
+    },
+    "sb_category_poi_highlight": {
+        "message": "Highlight"
+    },
+    "sb_category_exclusive_access": {
+        "message": "Exklusiver Zugang"
+    },
+    "sb_skipped_segment": {
+        "message": "Übersprungen"
+    },
+    "return_youtube_dislike": {
+        "message": "Return YouTube Dislike-Zähler"
+    },
+    "community_attribution": {
+        "message": "Quellenangabe"
+    },
+    "community_privacy_note": {
+        "message": "Diese Funktionen sind standardmäßig aus. Wenn sie aktiviert sind, sendet PandaTube nur ein 5-stelliges Hash-Präfix der Video-ID an SponsorBlock bzw. die Video-ID an Return YouTube Dislike. Es werden kein Konto, keine Analysen und keine Tracking-Daten gesendet."
+    },
+    "sponsorblock_attribution": {
+        "message": "Segmentdaten von "
+    },
+    "sponsorblock_license_note": {
+        "message": ", lizenziert unter "
+    },
+    "ryd_attribution": {
+        "message": "Dislike-Zahlen von "
+    },
+    "ryd_terms_note": {
+        "message": ". Die Zahlen können Schätzungen sein. Die Nutzung durch Dritte erfordert eine Quellenangabe und ist ratenbegrenzt; siehe die "
+    },
+    "ryd_terms_link": {
+        "message": "Nutzungsrechte"
+    },
     "pandatube_appearance": {
         "message": "PandaTube"
     },

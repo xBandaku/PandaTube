@@ -13,6 +13,10 @@
   "permissions": [
     "storage"
   ],
+  "host_permissions": [
+    "https://sponsor.ajay.app/*",
+    "https://returnyoutubedislikeapi.com/*"
+  ],
   "options_ui": {
     "page": "options/options.html",
     "open_in_tab": false
@@ -42,7 +46,10 @@
         "tweaks/other.js",
         "tweaks/cleanup-hide-shorts.js",
         "tweaks/cleanup-channel-blocker.js",
-        "tweaks/cleanup-keyword-blocker.js"
+        "tweaks/cleanup-keyword-blocker.js",
+        "tweaks/community.js",
+        "tweaks/sponsorblock.js",
+        "tweaks/return-youtube-dislike.js"
       ],
       "all_frames": true,
       "world": "MAIN"
@@ -53,7 +60,8 @@
         "https://www.youtube.com/*"
       ],
       "js": [
-        "storage.js"
+        "storage.js",
+        "community-api.js"
       ],
       "all_frames": true
     }

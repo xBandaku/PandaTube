@@ -56,7 +56,8 @@ test('manifest loads each playback feature as its own content script', () => {
 
 test('existing player tweaks keep their storage keys and yield to the playback pack where needed', () => {
     const player = read('src/tweaks/player.js');
-    assert.match(player, /settings\.videoQuality && !settings\.autoMaxQuality/);
+    assert.match(player, /if \(settings\.videoQuality\) \{/);
+    assert.doesNotMatch(player, /settings\.videoQuality && !settings\.autoMaxQuality/);
     assert.match(player, /settings\.autoFullscreen/);
     assert.match(player, /perChannelSpeeds/);
     assert.match(player, /settings\.autoTheaterMode/);

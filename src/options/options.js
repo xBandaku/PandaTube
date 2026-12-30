@@ -27,6 +27,7 @@ await load(chrome.runtime.getURL('options/tabs/left-sidebar.html'), document.get
 await load(chrome.runtime.getURL('options/tabs/cleanup.html'), document.getElementById('cleanup'));
 await load(chrome.runtime.getURL('options/tabs/themes.html'), document.getElementById('themes'));
 await load(chrome.runtime.getURL('options/tabs/other.html'), document.getElementById('other'));
+await load(chrome.runtime.getURL('options/tabs/community.html'), document.getElementById('community'));
 await load(chrome.runtime.getURL('options/tabs/custom-code.html'), document.getElementById('custom-code'));
 await load(chrome.runtime.getURL('options/tabs/user-settings.html'), document.getElementById('user-settings'));
 await load(chrome.runtime.getURL('options/tabs/polish.html'), document.getElementById('polish'));

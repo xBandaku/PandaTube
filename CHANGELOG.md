@@ -10,6 +10,11 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 - Chrome, Edge, and Firefox MV3 builds from one base manifest
 - Store listing text and 1280x800 screenshots
 
+## Unreleased
+## New
+- SponsorBlock segment skipping through the public SponsorBlock API
+- Return YouTube Dislike counts next to the dislike button
+
 ## v2026.12.19
 ## Fixed
 - Compact left sidebar after recent yt change

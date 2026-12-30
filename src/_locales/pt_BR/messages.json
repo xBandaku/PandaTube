@@ -837,6 +837,81 @@
     "close": {
         "message": "Fechar"
     },
+    "community": {
+        "message": "Comunidade"
+    },
+    "sponsorblock": {
+        "message": "SponsorBlock"
+    },
+    "sb_action_skip": {
+        "message": "Pular"
+    },
+    "sb_action_mute": {
+        "message": "Silenciar"
+    },
+    "sb_action_show": {
+        "message": "Apenas mostrar"
+    },
+    "sb_category_sponsor": {
+        "message": "Patrocínio"
+    },
+    "sb_category_selfpromo": {
+        "message": "Autopromoção"
+    },
+    "sb_category_interaction": {
+        "message": "Lembrete de interação"
+    },
+    "sb_category_intro": {
+        "message": "Introdução"
+    },
+    "sb_category_outro": {
+        "message": "Encerramento"
+    },
+    "sb_category_preview": {
+        "message": "Prévia"
+    },
+    "sb_category_hook": {
+        "message": "Gancho"
+    },
+    "sb_category_music_offtopic": {
+        "message": "Música: trecho sem música"
+    },
+    "sb_category_filler": {
+        "message": "Enrolação"
+    },
+    "sb_category_poi_highlight": {
+        "message": "Destaque"
+    },
+    "sb_category_exclusive_access": {
+        "message": "Acesso exclusivo"
+    },
+    "sb_skipped_segment": {
+        "message": "Pulado"
+    },
+    "return_youtube_dislike": {
+        "message": "Contagem de dislikes do Return YouTube Dislike"
+    },
+    "community_attribution": {
+        "message": "Atribuição"
+    },
+    "community_privacy_note": {
+        "message": "Estes recursos vêm desativados. Quando ativados, o PandaTube envia apenas um prefixo de 5 caracteres do hash do ID do vídeo ao SponsorBlock, ou o ID do vídeo ao Return YouTube Dislike. Nenhum dado de conta, analytics ou rastreamento é enviado."
+    },
+    "sponsorblock_attribution": {
+        "message": "Dados de segmentos de "
+    },
+    "sponsorblock_license_note": {
+        "message": ", licenciados sob "
+    },
+    "ryd_attribution": {
+        "message": "Contagens de dislike de "
+    },
+    "ryd_terms_note": {
+        "message": ". As contagens podem ser estimativas. O uso por terceiros exige atribuição e tem limite de taxa; veja os "
+    },
+    "ryd_terms_link": {
+        "message": "direitos de uso"
+    },
     "pandatube_appearance": {
         "message": "PandaTube"
     },

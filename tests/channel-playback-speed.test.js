@@ -47,6 +47,16 @@ test('does not apply or remember speed during ads', async () => {
     assert.equal(s.saved.length, 0);
 });
 
+test('does not save an applied default speed as a channel preference', async () => {
+    const s = loadTweaks(['channel-playback-speed.js'], { channel: 'Panda Channel' });
+    s.init({ rememberChannelSpeed: true, rememberChannelSpeedDefault: 1.25 });
+    assert.equal(s.video.playbackRate, 1.25);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    s.emit('ratechange');
+    assert.equal(s.saved.length, 0);
+    assert.equal(s.ytTweaks.rememberChannelSpeed.speeds['Panda Channel'], undefined);
+});
+
 test('turning the option off removes listeners', () => {
     const s = loadTweaks(['channel-playback-speed.js']);
     s.init({ rememberChannelSpeed: true });

@@ -288,7 +288,7 @@ ytTweaks.tweaks.push(function (settings) {
 	    }
 	}();
 
-	if (settings.videoQuality && !settings.autoMaxQuality) {
+	if (settings.videoQuality) {
 		const qualities = {
 			tiny: 0,
 			small: 1,
@@ -1925,9 +1925,12 @@ ytTweaks.tweaks.push(function (settings) {
 				}
 
 				const gainNode = video.audioCtx.createGain();
-				video.mediaSource.connect(gainNode);
-				gainNode.connect(video.audioCtx.destination);
 				video.boosterGainNode = gainNode;
+				if (ytTweaks.connectPlaybackAudioGraph) ytTweaks.connectPlaybackAudioGraph(video);
+				else {
+					video.mediaSource.connect(gainNode);
+					gainNode.connect(video.audioCtx.destination);
+				}
 			}
 		}
 

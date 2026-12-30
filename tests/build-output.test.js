@@ -71,6 +71,18 @@ test('store and donation links are placeholders, and the original credit stays',
     assert.equal(options.includes('<!-- TODO: PandaTube donation URL -->'), true);
 });
 
+test('store screenshots are 1280x800 PNGs', () => {
+    const dir = path.join(ROOT, 'store', 'screenshots');
+    const files = fs.readdirSync(dir).filter((name) => name.endsWith('.png')).sort();
+    assert.equal(files.length >= 5, true);
+    for (const file of files) {
+        const buffer = fs.readFileSync(path.join(dir, file));
+        assert.equal(buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])), true);
+        assert.equal(buffer.readUInt32BE(16), 1280);
+        assert.equal(buffer.readUInt32BE(20), 800);
+    }
+});
+
 test('store listings cover the three stores, permissions, and fees live in the store README', () => {
     const storeReadme = readText('store/README.md');
     assert.equal(storeReadme.includes('$5'), true);

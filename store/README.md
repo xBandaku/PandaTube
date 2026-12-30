@@ -1,6 +1,12 @@
 # PandaTube store listings
 
-Ready-to-submit listing text for Chrome, Firefox, and Edge lives in this folder. Screenshots are in [`screenshots/`](screenshots/) at 1280x800.
+Ready-to-submit listing text for Chrome, Firefox, and Edge lives in this folder. Screenshots are in [`screenshots/`](screenshots/) at 1280x800, captured from a local integration of the Cleanup, Playback, Polish, and Community packs:
+
+- `01-options-video-grid.png`
+- `02-cleanup-options.png`
+- `03-playback-options.png`
+- `04-community-options.png`
+- `05-polish-appearance.png`
 
 Nothing here publishes the extension or creates store accounts. Fill in the TODO URLs in the repository before you submit.
 

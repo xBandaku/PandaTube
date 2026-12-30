@@ -57,8 +57,13 @@
   "minimum_chrome_version": "105",
   "browser_specific_settings": {
     "gecko": {
-      "id": "{d867162c-4c38-4c5f-aca4-db6a6592d7da}",
-      "strict_min_version": "128.0"
+      "id": "pandatube@xbandaku",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
   "default_locale": "en"

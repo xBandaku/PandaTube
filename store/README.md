@@ -1,0 +1,44 @@
+# PandaTube store listings
+
+Ready-to-submit listing text for Chrome, Firefox, and Edge lives in this folder. Screenshots are in [`screenshots/`](screenshots/) at 1280x800.
+
+Nothing here publishes the extension or creates store accounts. Fill in the TODO URLs in the repository before you submit.
+
+## Fees
+
+- Chrome Web Store: one-time **$5** developer registration fee.
+- Firefox Add-ons (AMO): free.
+- Microsoft Edge Add-ons: free.
+
+## Build artifacts
+
+```bash
+node scripts/build.js
+```
+
+Upload:
+
+- Chrome: `dist/pandatube-chrome.zip`
+- Edge: `dist/pandatube-edge.zip`
+- Firefox: `dist/pandatube-firefox.zip`
+
+Optional Firefox lint with the free `web-ext` tool:
+
+```bash
+npx --yes web-ext lint --source-dir dist/firefox
+```
+
+## Placeholders to replace
+
+- `<!-- TODO: PandaTube Chrome Web Store URL -->`
+- `<!-- TODO: PandaTube Firefox Add-ons URL -->`
+- `<!-- TODO: PandaTube Edge Add-ons URL -->`
+- `<!-- TODO: PandaTube donation URL -->`
+- Chrome, Edge, and Firefox review URLs in `src/options/options.html`
+- Privacy policy URL in each store listing, if the store dashboard asks for one
+
+## Listing files
+
+- [Chrome Web Store](chrome.md)
+- [Firefox Add-ons](firefox.md)
+- [Microsoft Edge Add-ons](edge.md)

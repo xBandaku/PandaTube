@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
+## Unreleased — Distribution
+## New
+- Chrome, Edge, and Firefox MV3 builds from one base manifest
+- Store listing text and 1280x800 screenshots
+
 ## v2026.12.19
 ## Fixed
 - Compact left sidebar after recent yt change

@@ -5,9 +5,12 @@ A collection of tweaks for hiding Shorts, disabling 'Video paused. Continue watc
 Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 
 <p align="center">
-  <a href="https://addons.mozilla.org/firefox/addon/youtube-tweaks/"><img alt="Get it for Firefox" src="./images/firefox-addons-banner.png"/></a>
-  <a href="https://chromewebstore.google.com/detail/yt-tweaks/oeakphpfoaeggagmgphfejmfjbhjfhhh"><img alt="Get it for Chrome/Brave/Opera/Vivaldi" src="./images/cws-banner.png"/></a>
-  <a href="https://microsoftedge.microsoft.com/addons/detail/yt-tweaks/ccckogghpbgibdllcncmehbgeecljpmh"><img alt="Get it for Edge" src="./images/edge-addons-banner.png"/></a>
+  <!-- TODO: PandaTube Firefox Add-ons URL -->
+  <a href="https://TODO.invalid/pandatube-firefox"><img alt="Get it for Firefox" src="./images/firefox-addons-banner.png"/></a>
+  <!-- TODO: PandaTube Chrome Web Store URL -->
+  <a href="https://TODO.invalid/pandatube-chrome"><img alt="Get it for Chrome/Brave/Opera/Vivaldi" src="./images/cws-banner.png"/></a>
+  <!-- TODO: PandaTube Edge Add-ons URL -->
+  <a href="https://TODO.invalid/pandatube-edge"><img alt="Get it for Edge" src="./images/edge-addons-banner.png"/></a>
 </p>
 
 ## Features
@@ -64,3 +67,27 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Show back to top button
 - Over 100 YouTube themes
 - Custom CSS/JavaScript
+
+## Build
+
+PandaTube uses one Manifest V3 base file, `src/manifest.json`, plus small per-browser overrides in `manifests/`. The build writes unpacked extensions and zip files for Chrome, Edge, and Firefox.
+
+```bash
+node scripts/build.js
+```
+
+Outputs:
+
+- `dist/chrome` and `dist/pandatube-chrome.zip`
+- `dist/edge` and `dist/pandatube-edge.zip`
+- `dist/firefox` and `dist/pandatube-firefox.zip`
+
+Load `dist/chrome` or `dist/edge` as an unpacked extension. Load any file from `dist/firefox` as a temporary add-on.
+
+Optional lint, using the free `web-ext` tool:
+
+```bash
+npx --yes web-ext lint --source-dir dist/firefox
+```
+
+Store listing text lives in [`store/`](store/). Fill in the TODO store and donation URLs before publishing. Nothing in this repository publishes the extension or creates store accounts.

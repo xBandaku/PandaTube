@@ -22,6 +22,7 @@ await load(chrome.runtime.getURL('options/tabs/watch-page.html'), document.getEl
 await load(chrome.runtime.getURL('options/tabs/search-page.html'), document.getElementById('search-page'));
 await load(chrome.runtime.getURL('options/tabs/header-bar.html'), document.getElementById('header-bar'));
 await load(chrome.runtime.getURL('options/tabs/left-sidebar.html'), document.getElementById('left-sidebar'));
+await load(chrome.runtime.getURL('options/tabs/cleanup.html'), document.getElementById('cleanup'));
 await load(chrome.runtime.getURL('options/tabs/themes.html'), document.getElementById('themes'));
 await load(chrome.runtime.getURL('options/tabs/other.html'), document.getElementById('other'));
 await load(chrome.runtime.getURL('options/tabs/custom-code.html'), document.getElementById('custom-code'));

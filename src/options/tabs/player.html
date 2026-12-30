@@ -68,7 +68,7 @@
 <section>
   <h4 data-text="theater_mode"></h4>
   <label>
-    <span data-text="auto_theater_mode"></span>
+    <span data-text="auto_theater_mode"><span class="subLabel" data-text="auto_theater_mode_option_sub_label"></span></span>
     <input type="checkbox" id="autoTheaterMode">
   </label>
   <label>
@@ -570,6 +570,16 @@
     <button is="set-hotkey" id="setChannelSpeedHotkey">
     </button>
   </label>
+  <label>
+    <span data-text="remember_channel_speed"><span class="subLabel" data-text="remember_channel_speed_option_sub_label"></span></span>
+    <input type="checkbox" id="rememberChannelSpeed">
+  </label>
+  <div class="expandable">
+    <label>
+      <span data-text="speed"></span>
+      <input is="number-box" id="rememberChannelSpeedDefault" min="0" value="1" step="0.05">
+    </label>
+  </div>
 </section>
 <section>
   <h4 data-text="video_audio"></h4>
@@ -670,6 +680,10 @@
     <span data-text="auto_turn_mono_audio_on"></span>
     <input type="checkbox" id="autoMono">
   </label>
+  <label>
+    <span data-text="volume_leveling"><span class="subLabel" data-text="volume_leveling_option_sub_label"></span></span>
+    <input type="checkbox" id="volumeLeveling">
+  </label>
 </section>
 <section>
   <h4 data-text="video_quality"></h4>
@@ -697,6 +711,29 @@
         <ul>
           <li value="highest" data-text="next_high_video_quality"></li>
           <li value="lowest" selected data-text="next_low_video_quality"></li>
+        </ul>
+      </button>
+    </label>
+  </div>
+  <label>
+    <span data-text="auto_max_quality"><span class="subLabel" data-text="auto_max_quality_option_sub_label"></span></span>
+    <input type="checkbox" id="autoMaxQuality">
+  </label>
+  <div class="expandable">
+    <label>
+      <span data-text="auto_max_quality_cap"></span>
+      <button is="select-button" id="autoMaxQualityCap">
+        <ul>
+          <li value data-text="no_quality_cap"></li>
+          <li value="highres">4320p (8K)</li>
+          <li value="hd2160">2160p (4K)</li>
+          <li value="hd1440">1440p (HD)</li>
+          <li value="hd1080">1080p (HD)</li>
+          <li value="hd720">720p</li>
+          <li value="large">480p</li>
+          <li value="medium">360p</li>
+          <li value="small">240p</li>
+          <li value="tiny">144p</li>
         </ul>
       </button>
     </label>

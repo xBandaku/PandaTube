@@ -61,6 +61,8 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Watch page: Allow opening channels from the sidebar
 - Watch page: Hide end cards and buttons Share, Download, Clip, Thanks and Save
 - Left sidebar: Hide Shorts button, Explore and More from YouTube
+- Hide Shorts everywhere
+- Channel blocker and keyword blocker
 - Navigation hotkeys (Home, Subscriptions, Shorts)
 - Video playback hotkeys (Seek, undo seek, change volume, speed and quality, toggle loop)
 - Scroll to top hotkey

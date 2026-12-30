@@ -64,8 +64,6 @@ for (const key in storedSettings) {
     restoreSetting(document.getElementById(key), storedSettings[key]);
 }
 
-await initPolishPack();
-
 document.addEventListener('click', function (e) {
     let button;
 
@@ -100,6 +98,8 @@ document.addEventListener('input', function (e) {
 
     else saveSetting(e);
 });
+
+await initPolishPack();
 
 document.addEventListener('focus', function(e) {
     if (openPopups.length && e.target.matches(':focus-visible') && !e.target.closest('.popup')) {

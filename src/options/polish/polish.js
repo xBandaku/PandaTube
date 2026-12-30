@@ -45,7 +45,11 @@ export async function handleImportText(input) {
         hidePreview();
         return;
     }
-    if (!(trimmed.startsWith('{') && trimmed.endsWith('}'))) return;
+    if (!(trimmed.startsWith('{') && trimmed.endsWith('}'))) {
+        pendingImport = null;
+        hidePreview();
+        return;
+    }
 
     const settings = await chrome.storage.local.get();
     await beginImport(input.value, settings, input);

@@ -20,7 +20,9 @@ const catalog = {
     customCss: 'string',
     perChannelSpeeds: 'list',
     enablePandaTubeUiTheme: 'boolean',
-    pandaTubeAccentColor: 'string'
+    pandaTubeAccentColor: 'string',
+    ylspPage: 'endpoint',
+    videoFilters: 'filters'
 };
 
 describe('settings export', () => {
@@ -72,6 +74,16 @@ describe('settings import validation', () => {
         assert.equal(parsed.meta.legacy, true);
         assert.equal(parsed.settings.hideShorts, false);
         assert.equal(parsed.settings.maxNumOfColumns, '4');
+    });
+
+    it('accepts stored YouTube endpoint objects and video filter maps', () => {
+        const parsed = parseBackup(JSON.stringify({
+            ylspPage: { commandMetadata: { webCommandMetadata: { url: '/feed/subscriptions' } } },
+            videoFilters: { saturate: 120, brightness: 90 }
+        }), catalog);
+        assert.equal(parsed.ok, true);
+        assert.equal(parsed.settings.videoFilters.saturate, 120);
+        assert.equal(typeof parsed.settings.ylspPage, 'object');
     });
 
     it('never treats imported strings as executable code', () => {

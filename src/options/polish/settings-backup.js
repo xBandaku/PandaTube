@@ -30,7 +30,9 @@ export function catalogFromHtml(html) {
             const is = readAttr(attrs, 'is');
             if (type === 'checkbox') catalog[id] = 'boolean';
             else if (type === 'number' || is === 'number-box') catalog[id] = 'number';
-            else if (type === 'text' || type === 'search' || !readAttr(attrs, 'type')) catalog[id] = 'string';
+            else if (type === 'text' || type === 'search' || !readAttr(attrs, 'type')) {
+                catalog[id] = id === 'ylspPage' ? 'endpoint' : 'string';
+            }
             continue;
         }
 
@@ -52,7 +54,7 @@ export function catalogFromDocument(root = document) {
 
         if (el.matches('input[type="checkbox"]')) catalog[el.id] = 'boolean';
         else if (el.matches('input[type="number"], input[is="number-box"]')) catalog[el.id] = 'number';
-        else if (el.matches('textarea, input[type="text"]')) catalog[el.id] = 'string';
+        else if (el.matches('textarea, input[type="text"]')) catalog[el.id] = el.id === 'ylspPage' ? 'endpoint' : 'string';
         else if (el.matches('[is="select-button"], [is="color-picker"], [is="set-hotkey"]')) catalog[el.id] = 'string';
         else if (el.matches('[is="list-button"]')) catalog[el.id] = 'list';
     }
@@ -221,6 +223,17 @@ function coerceValue(expected, value) {
         return typeof value === 'string' ? { ok: true, value } : { ok: false };
     }
 
+    if (expected === 'endpoint') {
+        if (typeof value === 'string' || isPlainObject(value)) {
+            return isJsonSafe(value) ? { ok: true, value: cloneJson(value) } : { ok: false };
+        }
+        return { ok: false };
+    }
+
+    if (expected === 'filters') {
+        return isPlainObject(value) && isJsonSafe(value) ? { ok: true, value: cloneJson(value) } : { ok: false };
+    }
+
     if (expected === 'list') {
         if (typeof value === 'string' || Array.isArray(value) || isPlainObject(value)) {
             if (Array.isArray(value) && value.some(item => typeof item !== 'string')) return { ok: false };
@@ -272,6 +285,8 @@ function addBuiltinCatalogKeys(catalog) {
     catalog.enableSettingsFileBackup = 'boolean';
     catalog.enableImportPreview = 'boolean';
     catalog.pandaTubeAccentColor = 'string';
+    catalog.ylspPage = 'endpoint';
+    catalog.videoFilters = 'filters';
 }
 
 function readAttr(attrs, name) {

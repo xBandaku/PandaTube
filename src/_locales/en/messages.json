@@ -191,6 +191,9 @@
     "auto_theater_mode": {
         "message": "Automatically enable Theater mode"
     },
+    "auto_theater_mode_option_sub_label": {
+        "message": "Turns on Theater mode on watch pages. If automatic fullscreen is also on, fullscreen takes priority."
+    },
     "player_height": {
         "message": "Player height"
     },
@@ -492,6 +495,12 @@
     "set_channel_speed": {
         "message": "Set channel speed"
     },
+    "remember_channel_speed": {
+        "message": "Remember playback speed for each channel"
+    },
+    "remember_channel_speed_option_sub_label": {
+        "message": "Saves the speed you choose on a channel and restores it the next time you watch that channel. Other channels use the global default."
+    },
     "left_click": {
         "message": "Left-click"
     },
@@ -543,11 +552,29 @@
     "auto_turn_mono_audio_on": {
         "message": "Automatically turn mono audio on"
     },
+    "volume_leveling": {
+        "message": "Volume leveling"
+    },
+    "volume_leveling_option_sub_label": {
+        "message": "Keeps loudness more consistent across videos."
+    },
     "video_quality": {
         "message": "Video quality"
     },
     "default_video_quality": {
         "message": "Default video quality"
+    },
+    "auto_max_quality": {
+        "message": "Automatically use the highest quality"
+    },
+    "auto_max_quality_option_sub_label": {
+        "message": "Selects the highest available quality. If a default video quality is also set, that default is used instead."
+    },
+    "auto_max_quality_cap": {
+        "message": "Quality cap"
+    },
+    "no_quality_cap": {
+        "message": "No cap"
     },
     "fallback": {
         "message": "Fallback"

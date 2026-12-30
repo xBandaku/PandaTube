@@ -191,6 +191,9 @@
     "auto_theater_mode": {
         "message": "Kinomodus automatisch aktivieren"
     },
+    "auto_theater_mode_option_sub_label": {
+        "message": "Aktiviert den Kinomodus auf Wiedergabeseiten. Wenn automatischer Vollbildmodus ebenfalls aktiv ist, hat Vollbild Vorrang."
+    },
     "player_height": {
         "message": "Playerhöhe"
     },
@@ -492,6 +495,12 @@
     "set_channel_speed": {
         "message": "Kanalgeschwindigkeit festlegen"
     },
+    "remember_channel_speed": {
+        "message": "Wiedergabegeschwindigkeit für jeden Kanal merken"
+    },
+    "remember_channel_speed_option_sub_label": {
+        "message": "Speichert die gewählte Geschwindigkeit eines Kanals und stellt sie beim nächsten Video dieses Kanals wieder her. Andere Kanäle verwenden den globalen Standard."
+    },
     "left_click": {
         "message": "Linksklick"
     },
@@ -543,11 +552,29 @@
     "auto_turn_mono_audio_on": {
         "message": "Mono-Ton automatisch einschalten"
     },
+    "volume_leveling": {
+        "message": "Lautstärke angleichen"
+    },
+    "volume_leveling_option_sub_label": {
+        "message": "Hält die Lautstärke zwischen Videos möglichst gleichmäßig."
+    },
     "video_quality": {
         "message": "Videoqualität"
     },
     "default_video_quality": {
         "message": "Standard-Videoqualität"
+    },
+    "auto_max_quality": {
+        "message": "Automatisch die höchste Qualität verwenden"
+    },
+    "auto_max_quality_option_sub_label": {
+        "message": "Wählt die höchste verfügbare Qualität. Wenn zusätzlich eine Standard-Videoqualität gesetzt ist, wird diese verwendet."
+    },
+    "auto_max_quality_cap": {
+        "message": "Qualitätslimit"
+    },
+    "no_quality_cap": {
+        "message": "Kein Limit"
     },
     "fallback": {
         "message": "Ersatzoption"

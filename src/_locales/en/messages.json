@@ -836,5 +836,70 @@
     },
     "close": {
         "message": "Close"
+    },
+    "pandatube_appearance": {
+        "message": "PandaTube"
+    },
+    "enable_pandatube_ui_theme": {
+        "message": "PandaTube theme"
+    },
+    "enable_pandatube_ui_theme_sub_label": {
+        "message": "Use the PandaTube look on this options page and popup"
+    },
+    "pandatube_accent_color": {
+        "message": "Accent color"
+    },
+    "enable_settings_file_backup": {
+        "message": "Export and import JSON files"
+    },
+    "enable_settings_file_backup_sub_label": {
+        "message": "Download a versioned .json backup and import from a file"
+    },
+    "enable_import_preview": {
+        "message": "Confirm before importing"
+    },
+    "enable_import_preview_sub_label": {
+        "message": "Show a preview of imported settings before applying them"
+    },
+    "import_settings_file": {
+        "message": "Import from file"
+    },
+    "export_settings_file_feedback": {
+        "message": "Settings exported!"
+    },
+    "import_settings_invalid": {
+        "message": "This file is not valid settings JSON."
+    },
+    "import_settings_unknown_type": {
+        "message": "Import rejected: one or more settings have an unknown type."
+    },
+    "import_settings_too_large": {
+        "message": "This settings file is too large to import."
+    },
+    "import_preview_title": {
+        "message": "Import preview"
+    },
+    "import_preview_summary": {
+        "message": "$COUNT$ settings will be imported ($CHANGED$ changed). Unknown keys ignored: $IGNORED$.",
+        "placeholders": {
+            "count": { "content": "$1" },
+            "changed": { "content": "$2" },
+            "ignored": { "content": "$3" }
+        }
+    },
+    "import_preview_legacy": {
+        "message": "This backup uses the older clipboard format. Known settings will still be imported."
+    },
+    "import_preview_ignored": {
+        "message": "Ignored keys: $KEYS$",
+        "placeholders": {
+            "keys": { "content": "$1" }
+        }
+    },
+    "import_preview_confirm": {
+        "message": "Apply import"
+    },
+    "import_preview_cancel": {
+        "message": "Cancel"
     }
 }

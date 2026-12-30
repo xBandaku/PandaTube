@@ -836,5 +836,70 @@
     },
     "close": {
         "message": "Schließen"
+    },
+    "pandatube_appearance": {
+        "message": "PandaTube"
+    },
+    "enable_pandatube_ui_theme": {
+        "message": "PandaTube-Design"
+    },
+    "enable_pandatube_ui_theme_sub_label": {
+        "message": "PandaTube-Darstellung für diese Optionsseite und das Popup verwenden"
+    },
+    "pandatube_accent_color": {
+        "message": "Akzentfarbe"
+    },
+    "enable_settings_file_backup": {
+        "message": "JSON-Dateien exportieren und importieren"
+    },
+    "enable_settings_file_backup_sub_label": {
+        "message": "Eine versionierte .json-Sicherung herunterladen und aus einer Datei importieren"
+    },
+    "enable_import_preview": {
+        "message": "Vor dem Import bestätigen"
+    },
+    "enable_import_preview_sub_label": {
+        "message": "Eine Vorschau der importierten Einstellungen anzeigen, bevor sie übernommen werden"
+    },
+    "import_settings_file": {
+        "message": "Aus Datei importieren"
+    },
+    "export_settings_file_feedback": {
+        "message": "Einstellungen exportiert!"
+    },
+    "import_settings_invalid": {
+        "message": "Diese Datei ist kein gültiges Einstellungs-JSON."
+    },
+    "import_settings_unknown_type": {
+        "message": "Import abgelehnt: Eine oder mehrere Einstellungen haben einen unbekannten Typ."
+    },
+    "import_settings_too_large": {
+        "message": "Diese Einstellungsdatei ist zu groß für den Import."
+    },
+    "import_preview_title": {
+        "message": "Importvorschau"
+    },
+    "import_preview_summary": {
+        "message": "$COUNT$ Einstellungen werden importiert ($CHANGED$ geändert). Ignorierte unbekannte Schlüssel: $IGNORED$.",
+        "placeholders": {
+            "count": { "content": "$1" },
+            "changed": { "content": "$2" },
+            "ignored": { "content": "$3" }
+        }
+    },
+    "import_preview_legacy": {
+        "message": "Diese Sicherung verwendet das ältere Zwischenablageformat. Bekannte Einstellungen werden trotzdem importiert."
+    },
+    "import_preview_ignored": {
+        "message": "Ignorierte Schlüssel: $KEYS$",
+        "placeholders": {
+            "keys": { "content": "$1" }
+        }
+    },
+    "import_preview_confirm": {
+        "message": "Import übernehmen"
+    },
+    "import_preview_cancel": {
+        "message": "Abbrechen"
     }
 }

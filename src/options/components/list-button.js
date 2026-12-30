@@ -64,7 +64,9 @@ function openList() {
 }
 
 function restoreList() {
-    for (const key in button.value) addItem(document.createElement('div'), key, button.value[key]);
+    if (button.value) {
+        for (const key in button.value) addItem(document.createElement('div'), key, button.value[key]);
+    }
     addItem(document.createElement('div'));
 }
 
@@ -120,8 +122,8 @@ function getNumberInput(value) {
     const number = document.createElement('input');
     number.classList.add('button', 'list');
     number.type = 'number';
-    number.placeholder = button.getAttribute('number-placeholder') ?? '';
-    number.title = button.getAttribute('number-title') ?? '';
+    number.placeholder = localizedAttr('number-placeholder');
+    number.title = localizedAttr('number-title');
     number.min = button.getAttribute('number-min') ?? '';
     number.step = button.getAttribute('number-step') ?? '';
     number.value = value ?? button.getAttribute('number-value') ?? '';
@@ -134,11 +136,16 @@ function getTextInput(value) {
     text.classList.add('button', 'list');
     text.type = 'text';
     text.spellcheck = false;
-    text.placeholder = button.getAttribute('text-placeholder') ?? '';
-    text.title = button.getAttribute('text-title') ?? '';
+    text.placeholder = localizedAttr('text-placeholder');
+    text.title = localizedAttr('text-title');
     text.value = value ?? button.getAttribute('text-value') ?? '';
 
     return text;
+}
+
+function localizedAttr(name) {
+    const value = button.getAttribute(name) ?? '';
+    return (value && chrome.i18n.getMessage(value)) || value;
 }
 
 function getSetHotkeyBtn(value) {

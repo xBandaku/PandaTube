@@ -1,7 +1,11 @@
 ytTweaks.tweaks.push(function (settings) {
     if (settings.hideShorts2) ytTweaks.sheet.textContent += `
     [page-subtype="subscriptions"] ytd-rich-section-renderer:has([is-shorts]),
-    [page-subtype="subscriptions"] ytd-reel-shelf-renderer {
+    [page-subtype="subscriptions"] ytd-reel-shelf-renderer,
+    [page-subtype="subscriptions"] ytd-rich-shelf-renderer[is-shorts],
+    [page-subtype="subscriptions"] grid-shelf-view-model:has([href*="/shorts/"]),
+    [page-subtype="subscriptions"] ytd-rich-item-renderer:has([href*="/shorts/"]),
+    [page-subtype="subscriptions"] ytm-shorts-lockup-view-model {
       display: none !important;
     }
     `;

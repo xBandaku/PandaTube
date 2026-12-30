@@ -836,5 +836,38 @@
     },
     "close": {
         "message": "Fechar"
+    },
+    "cleanup": {
+        "message": "Limpeza"
+    },
+    "hide_shorts_everywhere": {
+        "message": "Ocultar Shorts em todo lugar"
+    },
+    "hide_shorts_everywhere_option_sub_label": {
+        "message": "Oculta Shorts no feed inicial, na pesquisa, nas inscrições, na barra lateral, nas abas do canal e nas prateleiras."
+    },
+    "channel_blocker": {
+        "message": "Bloqueio de canais"
+    },
+    "channel_blocker_option_sub_label": {
+        "message": "Oculta vídeos de canais bloqueados nos feeds, na pesquisa e nas recomendações."
+    },
+    "blocked_channels": {
+        "message": "Canais bloqueados"
+    },
+    "channel_name_or_handle": {
+        "message": "Nome do canal, @handle ou ID"
+    },
+    "keyword_blocker": {
+        "message": "Bloqueio de palavras-chave"
+    },
+    "keyword_blocker_option_sub_label": {
+        "message": "Oculta vídeos cujos títulos correspondem a palavras-chave bloqueadas."
+    },
+    "blocked_keywords": {
+        "message": "Palavras-chave bloqueadas"
+    },
+    "keyword": {
+        "message": "Palavra-chave"
     }
 }

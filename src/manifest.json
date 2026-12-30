@@ -35,7 +35,10 @@
         "tweaks/search-page.js",
         "tweaks/header-bar.js",
         "tweaks/left-sidebar.js",
-        "tweaks/other.js"
+        "tweaks/other.js",
+        "tweaks/cleanup-hide-shorts.js",
+        "tweaks/cleanup-channel-blocker.js",
+        "tweaks/cleanup-keyword-blocker.js"
       ],
       "all_frames": true,
       "world": "MAIN"

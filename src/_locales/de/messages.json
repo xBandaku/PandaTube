@@ -836,5 +836,38 @@
     },
     "close": {
         "message": "Schließen"
+    },
+    "cleanup": {
+        "message": "Aufräumen"
+    },
+    "hide_shorts_everywhere": {
+        "message": "Shorts überall ausblenden"
+    },
+    "hide_shorts_everywhere_option_sub_label": {
+        "message": "Blendet Shorts im Startfeed, in der Suche, bei Abos, in der Seitenleiste, auf Kanal-Tabs und in Regalen aus."
+    },
+    "channel_blocker": {
+        "message": "Kanalsperre"
+    },
+    "channel_blocker_option_sub_label": {
+        "message": "Blendet Videos gesperrter Kanäle in Feeds, der Suche und Empfehlungen aus."
+    },
+    "blocked_channels": {
+        "message": "Gesperrte Kanäle"
+    },
+    "channel_name_or_handle": {
+        "message": "Kanalname, @Handle oder ID"
+    },
+    "keyword_blocker": {
+        "message": "Stichwortsperre"
+    },
+    "keyword_blocker_option_sub_label": {
+        "message": "Blendet Videos aus, deren Titel gesperrte Stichwörter enthalten."
+    },
+    "blocked_keywords": {
+        "message": "Gesperrte Stichwörter"
+    },
+    "keyword": {
+        "message": "Stichwort"
     }
 }

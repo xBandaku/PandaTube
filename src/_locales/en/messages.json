@@ -191,9 +191,6 @@
     "auto_theater_mode": {
         "message": "Automatically enable Theater mode"
     },
-    "auto_theater_mode_option_sub_label": {
-        "message": "Turns on Theater mode on watch pages. If automatic fullscreen is also on, fullscreen takes priority."
-    },
     "player_height": {
         "message": "Player height"
     },
@@ -495,12 +492,6 @@
     "set_channel_speed": {
         "message": "Set channel speed"
     },
-    "remember_channel_speed": {
-        "message": "Remember playback speed for each channel"
-    },
-    "remember_channel_speed_option_sub_label": {
-        "message": "Saves the speed you choose on a channel and restores it the next time you watch that channel. Other channels use the global default."
-    },
     "left_click": {
         "message": "Left-click"
     },
@@ -552,29 +543,11 @@
     "auto_turn_mono_audio_on": {
         "message": "Automatically turn mono audio on"
     },
-    "volume_leveling": {
-        "message": "Volume leveling"
-    },
-    "volume_leveling_option_sub_label": {
-        "message": "Keeps loudness more consistent across videos."
-    },
     "video_quality": {
         "message": "Video quality"
     },
     "default_video_quality": {
         "message": "Default video quality"
-    },
-    "auto_max_quality": {
-        "message": "Automatically use the highest quality"
-    },
-    "auto_max_quality_option_sub_label": {
-        "message": "Selects the highest available quality. If a default video quality is also set, that default is used instead."
-    },
-    "auto_max_quality_cap": {
-        "message": "Quality cap"
-    },
-    "no_quality_cap": {
-        "message": "No cap"
     },
     "fallback": {
         "message": "Fallback"
@@ -863,6 +836,106 @@
     },
     "close": {
         "message": "Close"
+    },
+    "pandatube_appearance": {
+        "message": "PandaTube"
+    },
+    "enable_pandatube_ui_theme": {
+        "message": "PandaTube theme"
+    },
+    "enable_pandatube_ui_theme_sub_label": {
+        "message": "Use the PandaTube look on this options page and popup"
+    },
+    "pandatube_accent_color": {
+        "message": "Accent color"
+    },
+    "enable_settings_file_backup": {
+        "message": "Export and import JSON files"
+    },
+    "enable_settings_file_backup_sub_label": {
+        "message": "Download a versioned .json backup and import from a file"
+    },
+    "enable_import_preview": {
+        "message": "Confirm before importing"
+    },
+    "enable_import_preview_sub_label": {
+        "message": "Show a preview of imported settings before applying them"
+    },
+    "import_settings_file": {
+        "message": "Import from file"
+    },
+    "export_settings_file_feedback": {
+        "message": "Settings exported!"
+    },
+    "import_settings_invalid": {
+        "message": "This file is not valid settings JSON."
+    },
+    "import_settings_unknown_type": {
+        "message": "Import rejected: one or more settings have an unknown type."
+    },
+    "import_settings_too_large": {
+        "message": "This settings file is too large to import."
+    },
+    "import_preview_title": {
+        "message": "Import preview"
+    },
+    "import_preview_summary": {
+        "message": "$COUNT$ settings will be imported ($CHANGED$ changed). Unknown keys ignored: $IGNORED$.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            },
+            "changed": {
+                "content": "$2"
+            },
+            "ignored": {
+                "content": "$3"
+            }
+        }
+    },
+    "import_preview_legacy": {
+        "message": "This backup uses the older clipboard format. Known settings will still be imported."
+    },
+    "import_preview_ignored": {
+        "message": "Ignored keys: $KEYS$",
+        "placeholders": {
+            "keys": {
+                "content": "$1"
+            }
+        }
+    },
+    "import_preview_confirm": {
+        "message": "Apply import"
+    },
+    "import_preview_cancel": {
+        "message": "Cancel"
+    },
+    "auto_theater_mode_option_sub_label": {
+        "message": "Turns on Theater mode on watch pages. If automatic fullscreen is also on, fullscreen takes priority."
+    },
+    "remember_channel_speed": {
+        "message": "Remember playback speed for each channel"
+    },
+    "remember_channel_speed_option_sub_label": {
+        "message": "Saves the speed you choose on a channel and restores it the next time you watch that channel. Other channels use the global default."
+    },
+    "volume_leveling": {
+        "message": "Volume leveling"
+    },
+    "volume_leveling_option_sub_label": {
+        "message": "Keeps loudness more consistent across videos."
+    },
+    "auto_max_quality": {
+        "message": "Automatically use the highest quality"
+    },
+    "auto_max_quality_option_sub_label": {
+        "message": "Selects the highest available quality. If a default video quality is also set, that default is used instead."
+    },
+    "auto_max_quality_cap": {
+        "message": "Quality cap"
+    },
+    "no_quality_cap": {
+        "message": "No cap"
     },
     "cleanup": {
         "message": "Cleanup"

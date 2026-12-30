@@ -1,3 +1,5 @@
+import { handleExportClick, handleImportText, initPolishPack } from './polish/polish.js';
+
 export { openPopups, showPopup, hidePopup };
 
 let timeoutId;
@@ -22,11 +24,13 @@ await load(chrome.runtime.getURL('options/tabs/watch-page.html'), document.getEl
 await load(chrome.runtime.getURL('options/tabs/search-page.html'), document.getElementById('search-page'));
 await load(chrome.runtime.getURL('options/tabs/header-bar.html'), document.getElementById('header-bar'));
 await load(chrome.runtime.getURL('options/tabs/left-sidebar.html'), document.getElementById('left-sidebar'));
+await load(chrome.runtime.getURL('options/tabs/cleanup.html'), document.getElementById('cleanup'));
 await load(chrome.runtime.getURL('options/tabs/themes.html'), document.getElementById('themes'));
 await load(chrome.runtime.getURL('options/tabs/other.html'), document.getElementById('other'));
 await load(chrome.runtime.getURL('options/tabs/community.html'), document.getElementById('community'));
 await load(chrome.runtime.getURL('options/tabs/custom-code.html'), document.getElementById('custom-code'));
 await load(chrome.runtime.getURL('options/tabs/user-settings.html'), document.getElementById('user-settings'));
+await load(chrome.runtime.getURL('options/tabs/polish.html'), document.getElementById('polish'));
 
 function load(url, element) {
     if (!element) return;
@@ -56,11 +60,10 @@ for (const el of document.querySelectorAll(':is([data-text], [text-title], [text
     }
 }
 
-chrome.storage.local.get().then(function (settings) {
-    for (const key in settings) {
-        restoreSetting(document.getElementById(key), settings[key]);
-    }
-});
+const storedSettings = await chrome.storage.local.get();
+for (const key in storedSettings) {
+    restoreSetting(document.getElementById(key), storedSettings[key]);
+}
 
 document.addEventListener('click', function (e) {
     let button;
@@ -71,7 +74,7 @@ document.addEventListener('click', function (e) {
     }
 
     else if (button = e.target.closest('.export')) {
-        exportSettings(button);
+        handleExportClick(button);
     }
 
     else if (button = e.target.closest('.tabHeading')) {
@@ -87,11 +90,17 @@ document.addEventListener('input', function (e) {
     }
 
     else if (e.target.matches('.import')) {
-        importSettings(e.target);
+        handleImportText(e.target);
+    }
+
+    else if (e.target.matches('.importFile')) {
+        return;
     }
 
     else saveSetting(e);
 });
+
+await initPolishPack();
 
 document.addEventListener('focus', function(e) {
     if (openPopups.length && e.target.matches(':focus-visible') && !e.target.closest('.popup')) {
@@ -215,25 +224,6 @@ function handleTabClick(button) {
 
     document.querySelector('.clearSearch').click();
     scrollTo({top: 0, behavior: 'instant'});
-}
-
-function exportSettings(button) {
-    chrome.storage.local.get().then(function (data) {
-        navigator.clipboard.writeText(JSON.stringify(data));
-
-        button.ogTextContent = button.ogTextContent || button.previousElementSibling.textContent;
-        button.previousElementSibling.textContent = chrome.i18n.getMessage('export_settings_feedback');
-
-        setTimeout(function () {
-            button.previousElementSibling.textContent = button.ogTextContent;
-        }, 3000)
-    });
-}
-
-async function importSettings(input) {
-    const data = JSON.parse(input.value);
-    await saveSetting(data);
-    location.reload();
 }
 
 function handleSearch(input) {

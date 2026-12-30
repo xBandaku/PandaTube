@@ -288,7 +288,7 @@ ytTweaks.tweaks.push(function (settings) {
 	    }
 	}();
 
-	if (settings.videoQuality) {
+	if (settings.videoQuality && !settings.autoMaxQuality) {
 		const qualities = {
 			tiny: 0,
 			small: 1,
@@ -2010,6 +2010,9 @@ ytTweaks.tweaks.push(function (settings) {
 
 	if (settings.autoTheaterMode) {
 		document.addEventListener('yt-navigate-finish', function(e) {
+			if (settings.autoFullscreen) return;
+			if (document.fullscreenElement || document.webkitFullscreenElement) return;
+			if (document.getElementById('movie_player')?.classList.contains('ytp-fullscreen')) return;
 			e.target.dispatch({type:'SET_IS_THEATER_MODE', payload:{isTheaterMode:true}});
 			document.dispatchEvent(new CustomEvent('yt-set-theater-mode-enabled', {detail:{enabled:true}}));
 		}, {once: true});

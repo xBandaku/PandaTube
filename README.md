@@ -58,6 +58,8 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Watch page: Allow opening channels from the sidebar
 - Watch page: Hide end cards and buttons Share, Download, Clip, Thanks and Save
 - Left sidebar: Hide Shorts button, Explore and More from YouTube
+- Hide Shorts everywhere
+- Channel blocker and keyword blocker
 - Navigation hotkeys (Home, Subscriptions, Shorts)
 - Video playback hotkeys (Seek, undo seek, change volume, speed and quality, toggle loop)
 - Scroll to top hotkey
@@ -66,6 +68,8 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Custom CSS/JavaScript
 - SponsorBlock segment skipping (off by default)
 - Return YouTube Dislike counts (off by default)
+- Export and import settings as a versioned JSON file
+- PandaTube theme for the options page and popup, with a custom accent color
 
 ## Community APIs and attribution
 

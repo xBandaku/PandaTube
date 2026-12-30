@@ -72,7 +72,7 @@
         "message": "Aba Vídeos"
     },
     "default_to_videos_tab": {
-        "message": "Aba Vídeos como aba padrão" 
+        "message": "Aba Vídeos como aba padrão"
     },
     "home_tab": {
         "message": "Aba Início"
@@ -911,5 +911,138 @@
     },
     "ryd_terms_link": {
         "message": "direitos de uso"
+    },
+    "pandatube_appearance": {
+        "message": "PandaTube"
+    },
+    "enable_pandatube_ui_theme": {
+        "message": "Tema PandaTube"
+    },
+    "enable_pandatube_ui_theme_sub_label": {
+        "message": "Usar o visual PandaTube nesta página de opções e no popup"
+    },
+    "pandatube_accent_color": {
+        "message": "Cor de destaque"
+    },
+    "enable_settings_file_backup": {
+        "message": "Exportar e importar arquivos JSON"
+    },
+    "enable_settings_file_backup_sub_label": {
+        "message": "Baixar um backup .json versionado e importar de um arquivo"
+    },
+    "enable_import_preview": {
+        "message": "Confirmar antes de importar"
+    },
+    "enable_import_preview_sub_label": {
+        "message": "Mostrar uma prévia das configurações importadas antes de aplicá-las"
+    },
+    "import_settings_file": {
+        "message": "Importar de arquivo"
+    },
+    "export_settings_file_feedback": {
+        "message": "Configurações exportadas!"
+    },
+    "import_settings_invalid": {
+        "message": "Este arquivo não é um JSON de configurações válido."
+    },
+    "import_settings_unknown_type": {
+        "message": "Importação recusada: uma ou mais configurações têm um tipo desconhecido."
+    },
+    "import_settings_too_large": {
+        "message": "Este arquivo de configurações é grande demais para importar."
+    },
+    "import_preview_title": {
+        "message": "Prévia da importação"
+    },
+    "import_preview_summary": {
+        "message": "$COUNT$ configurações serão importadas ($CHANGED$ alteradas). Chaves desconhecidas ignoradas: $IGNORED$.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            },
+            "changed": {
+                "content": "$2"
+            },
+            "ignored": {
+                "content": "$3"
+            }
+        }
+    },
+    "import_preview_legacy": {
+        "message": "Este backup usa o formato antigo da área de transferência. As configurações conhecidas ainda serão importadas."
+    },
+    "import_preview_ignored": {
+        "message": "Chaves ignoradas: $KEYS$",
+        "placeholders": {
+            "keys": {
+                "content": "$1"
+            }
+        }
+    },
+    "import_preview_confirm": {
+        "message": "Aplicar importação"
+    },
+    "import_preview_cancel": {
+        "message": "Cancelar"
+    },
+    "auto_theater_mode_option_sub_label": {
+        "message": "Ativa o Modo Teatro nas páginas de exibição. Se a tela cheia automática também estiver ativada, a tela cheia tem prioridade."
+    },
+    "remember_channel_speed": {
+        "message": "Lembrar a velocidade de reprodução de cada canal"
+    },
+    "remember_channel_speed_option_sub_label": {
+        "message": "Salva a velocidade escolhida em um canal e a restaura na próxima vez que você assistir a esse canal. Os outros canais usam o padrão global."
+    },
+    "volume_leveling": {
+        "message": "Nivelamento de volume"
+    },
+    "volume_leveling_option_sub_label": {
+        "message": "Mantém o volume mais consistente entre os vídeos."
+    },
+    "auto_max_quality": {
+        "message": "Usar automaticamente a qualidade mais alta"
+    },
+    "auto_max_quality_option_sub_label": {
+        "message": "Seleciona a qualidade mais alta disponível. Se uma qualidade de vídeo padrão também estiver definida, esse padrão será usado."
+    },
+    "auto_max_quality_cap": {
+        "message": "Limite de qualidade"
+    },
+    "no_quality_cap": {
+        "message": "Sem limite"
+    },
+    "cleanup": {
+        "message": "Limpeza"
+    },
+    "hide_shorts_everywhere": {
+        "message": "Ocultar Shorts em todo lugar"
+    },
+    "hide_shorts_everywhere_option_sub_label": {
+        "message": "Oculta Shorts no feed inicial, na pesquisa, nas inscrições, na barra lateral, nas abas do canal e nas prateleiras."
+    },
+    "channel_blocker": {
+        "message": "Bloqueio de canais"
+    },
+    "channel_blocker_option_sub_label": {
+        "message": "Oculta vídeos de canais bloqueados nos feeds, na pesquisa e nas recomendações."
+    },
+    "blocked_channels": {
+        "message": "Canais bloqueados"
+    },
+    "channel_name_or_handle": {
+        "message": "Nome do canal, @handle ou ID"
+    },
+    "keyword_blocker": {
+        "message": "Bloqueio de palavras-chave"
+    },
+    "keyword_blocker_option_sub_label": {
+        "message": "Oculta vídeos cujos títulos correspondem a palavras-chave bloqueadas."
+    },
+    "blocked_keywords": {
+        "message": "Palavras-chave bloqueadas"
+    },
+    "keyword": {
+        "message": "Palavra-chave"
     }
 }

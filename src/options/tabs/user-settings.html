@@ -1,8 +1,23 @@
 <section>
   <label>
+    <span data-text="enable_settings_file_backup"><span class="subLabel" data-text="enable_settings_file_backup_sub_label"></span></span>
+    <input type="checkbox" id="enableSettingsFileBackup" checked>
+  </label>
+  <label>
+    <span data-text="enable_import_preview"><span class="subLabel" data-text="enable_import_preview_sub_label"></span></span>
+    <input type="checkbox" id="enableImportPreview" checked>
+  </label>
+  <label>
     <span data-text="export_settings"></span>
-    <button class="export icon">
+    <button class="export icon" title="export_settings" aria-label="export_settings">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3a1 1 0 0 1 1 1v8.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42L11 12.59V4a1 1 0 0 1 1-1zm-7 14a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/>
+      </svg>
     </button>
+  </label>
+  <label class="fileBackupOnly importFileLabel">
+    <span data-text="import_settings_file"></span>
+    <input class="importFile" type="file" accept="application/json,.json">
   </label>
   <label>
     <span data-text="import_settings"></span>
@@ -10,3 +25,4 @@
     </input>
   </label>
 </section>
+<div id="importPreview" hidden></div>

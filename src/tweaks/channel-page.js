@@ -19,7 +19,15 @@ ytTweaks.tweaks.push(function (settings) {
     }
 
     if (settings.hideShorts3) ytTweaks.sheet.textContent += `
-    [page-subtype="channels"] ytd-reel-shelf-renderer {
+    [page-subtype="channels"] ytd-reel-shelf-renderer,
+    [page-subtype="channels"] ytd-rich-shelf-renderer[is-shorts],
+    [page-subtype="channels"] ytd-rich-item-renderer:has([href*="/shorts/"]),
+    [page-subtype="channels"] ytd-grid-video-renderer:has([href*="/shorts/"]),
+    [page-subtype="channels"] ytm-shorts-lockup-view-model,
+    [page-subtype="channels"] yt-tab-shape[tab-title="Shorts"],
+    [page-subtype="channels"] tp-yt-paper-tab:has(a[href$="/shorts"]),
+    [page-subtype="channels"] yt-tab-group-shape a[href$="/shorts"],
+    [page-subtype="channels"] ytd-rich-grid-renderer[is-shorts-grid] {
       display: none !important;
     }
     `;

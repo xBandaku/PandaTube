@@ -882,9 +882,15 @@
     "import_preview_summary": {
         "message": "$COUNT$ Einstellungen werden importiert ($CHANGED$ geändert). Ignorierte unbekannte Schlüssel: $IGNORED$.",
         "placeholders": {
-            "count": { "content": "$1" },
-            "changed": { "content": "$2" },
-            "ignored": { "content": "$3" }
+            "count": {
+                "content": "$1"
+            },
+            "changed": {
+                "content": "$2"
+            },
+            "ignored": {
+                "content": "$3"
+            }
         }
     },
     "import_preview_legacy": {
@@ -893,7 +899,9 @@
     "import_preview_ignored": {
         "message": "Ignorierte Schlüssel: $KEYS$",
         "placeholders": {
-            "keys": { "content": "$1" }
+            "keys": {
+                "content": "$1"
+            }
         }
     },
     "import_preview_confirm": {
@@ -901,5 +909,65 @@
     },
     "import_preview_cancel": {
         "message": "Abbrechen"
+    },
+    "auto_theater_mode_option_sub_label": {
+        "message": "Aktiviert den Kinomodus auf Wiedergabeseiten. Wenn automatischer Vollbildmodus ebenfalls aktiv ist, hat Vollbild Vorrang."
+    },
+    "remember_channel_speed": {
+        "message": "Wiedergabegeschwindigkeit für jeden Kanal merken"
+    },
+    "remember_channel_speed_option_sub_label": {
+        "message": "Speichert die gewählte Geschwindigkeit eines Kanals und stellt sie beim nächsten Video dieses Kanals wieder her. Andere Kanäle verwenden den globalen Standard."
+    },
+    "volume_leveling": {
+        "message": "Lautstärke angleichen"
+    },
+    "volume_leveling_option_sub_label": {
+        "message": "Hält die Lautstärke zwischen Videos möglichst gleichmäßig."
+    },
+    "auto_max_quality": {
+        "message": "Automatisch die höchste Qualität verwenden"
+    },
+    "auto_max_quality_option_sub_label": {
+        "message": "Wählt die höchste verfügbare Qualität. Wenn zusätzlich eine Standard-Videoqualität gesetzt ist, wird diese verwendet."
+    },
+    "auto_max_quality_cap": {
+        "message": "Qualitätslimit"
+    },
+    "no_quality_cap": {
+        "message": "Kein Limit"
+    },
+    "cleanup": {
+        "message": "Aufräumen"
+    },
+    "hide_shorts_everywhere": {
+        "message": "Shorts überall ausblenden"
+    },
+    "hide_shorts_everywhere_option_sub_label": {
+        "message": "Blendet Shorts im Startfeed, in der Suche, bei Abos, in der Seitenleiste, auf Kanal-Tabs und in Regalen aus."
+    },
+    "channel_blocker": {
+        "message": "Kanalsperre"
+    },
+    "channel_blocker_option_sub_label": {
+        "message": "Blendet Videos gesperrter Kanäle in Feeds, der Suche und Empfehlungen aus."
+    },
+    "blocked_channels": {
+        "message": "Gesperrte Kanäle"
+    },
+    "channel_name_or_handle": {
+        "message": "Kanalname, @Handle oder ID"
+    },
+    "keyword_blocker": {
+        "message": "Stichwortsperre"
+    },
+    "keyword_blocker_option_sub_label": {
+        "message": "Blendet Videos aus, deren Titel gesperrte Stichwörter enthalten."
+    },
+    "blocked_keywords": {
+        "message": "Gesperrte Stichwörter"
+    },
+    "keyword": {
+        "message": "Stichwort"
     }
 }

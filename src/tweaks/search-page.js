@@ -390,7 +390,10 @@ ytTweaks.tweaks.push(function (settings) {
 
     if (settings.hideShorts5) ytTweaks.sheet.textContent += `
     ytd-search ytd-reel-shelf-renderer,
-    ytd-search :is(grid-shelf-view-model /* YT experiment: shorts container in grid format */, ytd-video-renderer):has([href*="/shorts/"]) {
+    ytd-search :is(grid-shelf-view-model /* YT experiment: shorts container in grid format */, ytd-video-renderer):has([href*="/shorts/"]),
+    ytd-search yt-lockup-view-model:has([href*="/shorts/"]),
+    ytd-search ytm-shorts-lockup-view-model,
+    ytd-search ytd-reel-item-renderer {
       display: none !important;
     }
     `;

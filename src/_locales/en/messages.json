@@ -882,9 +882,15 @@
     "import_preview_summary": {
         "message": "$COUNT$ settings will be imported ($CHANGED$ changed). Unknown keys ignored: $IGNORED$.",
         "placeholders": {
-            "count": { "content": "$1" },
-            "changed": { "content": "$2" },
-            "ignored": { "content": "$3" }
+            "count": {
+                "content": "$1"
+            },
+            "changed": {
+                "content": "$2"
+            },
+            "ignored": {
+                "content": "$3"
+            }
         }
     },
     "import_preview_legacy": {
@@ -893,7 +899,9 @@
     "import_preview_ignored": {
         "message": "Ignored keys: $KEYS$",
         "placeholders": {
-            "keys": { "content": "$1" }
+            "keys": {
+                "content": "$1"
+            }
         }
     },
     "import_preview_confirm": {
@@ -901,5 +909,65 @@
     },
     "import_preview_cancel": {
         "message": "Cancel"
+    },
+    "auto_theater_mode_option_sub_label": {
+        "message": "Turns on Theater mode on watch pages. If automatic fullscreen is also on, fullscreen takes priority."
+    },
+    "remember_channel_speed": {
+        "message": "Remember playback speed for each channel"
+    },
+    "remember_channel_speed_option_sub_label": {
+        "message": "Saves the speed you choose on a channel and restores it the next time you watch that channel. Other channels use the global default."
+    },
+    "volume_leveling": {
+        "message": "Volume leveling"
+    },
+    "volume_leveling_option_sub_label": {
+        "message": "Keeps loudness more consistent across videos."
+    },
+    "auto_max_quality": {
+        "message": "Automatically use the highest quality"
+    },
+    "auto_max_quality_option_sub_label": {
+        "message": "Selects the highest available quality. If a default video quality is also set, that default is used instead."
+    },
+    "auto_max_quality_cap": {
+        "message": "Quality cap"
+    },
+    "no_quality_cap": {
+        "message": "No cap"
+    },
+    "cleanup": {
+        "message": "Cleanup"
+    },
+    "hide_shorts_everywhere": {
+        "message": "Hide Shorts everywhere"
+    },
+    "hide_shorts_everywhere_option_sub_label": {
+        "message": "Hides Shorts in the home feed, search, subscriptions, sidebar, channel tabs, and shelves."
+    },
+    "channel_blocker": {
+        "message": "Channel blocker"
+    },
+    "channel_blocker_option_sub_label": {
+        "message": "Hide videos from blocked channels in feeds, search, and recommendations."
+    },
+    "blocked_channels": {
+        "message": "Blocked channels"
+    },
+    "channel_name_or_handle": {
+        "message": "Channel name, @handle, or ID"
+    },
+    "keyword_blocker": {
+        "message": "Keyword blocker"
+    },
+    "keyword_blocker_option_sub_label": {
+        "message": "Hide videos whose titles match blocked keywords."
+    },
+    "blocked_keywords": {
+        "message": "Blocked keywords"
+    },
+    "keyword": {
+        "message": "Keyword"
     }
 }

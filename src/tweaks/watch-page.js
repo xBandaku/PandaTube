@@ -248,7 +248,11 @@ ytTweaks.tweaks.push(function (settings) {
     }
 
     if (settings.hideShorts4) ytTweaks.sheet.textContent += `
-    ytd-watch-flexy ytd-reel-shelf-renderer {
+    ytd-watch-flexy ytd-reel-shelf-renderer,
+    ytd-watch-flexy yt-lockup-view-model:has([href*="/shorts/"]),
+    ytd-watch-flexy ytd-reel-item-renderer,
+    ytd-watch-flexy ytm-shorts-lockup-view-model,
+    ytd-watch-flexy ytd-compact-video-renderer:has([href*="/shorts/"]) {
       display: none !important;
     }
     `;

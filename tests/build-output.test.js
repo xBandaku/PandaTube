@@ -38,6 +38,7 @@ test('chrome and edge builds omit gecko settings', () => {
         assert.equal(manifest.browser_specific_settings, undefined);
         assert.equal(manifest.minimum_chrome_version, '105');
         assert.equal(manifest.manifest_version, 3);
+        assert.equal(manifest.version, '2026.12.29');
     }
 });
 
@@ -47,6 +48,7 @@ test('firefox build uses the PandaTube add-on id', () => {
     assert.equal(manifest.browser_specific_settings.gecko.id, 'pandatube@xbandaku');
     assert.equal(manifest.browser_specific_settings.gecko.strict_min_version, '128.0');
     assert.equal(manifest.minimum_chrome_version, undefined);
+    assert.equal(manifest.version, '2026.12.29');
 });
 
 test('store and donation links are placeholders, and the original credit stays', () => {

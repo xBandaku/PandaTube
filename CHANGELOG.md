@@ -5,15 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
-## Unreleased — Distribution
+## v2026.12.29
 ## New
+- Rebrand the extension from YT Tweaks to PandaTube
+- Hide Shorts everywhere
+- Channel blocker
+- Keyword blocker
+- Remember playback speed for each channel
+- Automatically use the highest quality
+- Volume leveling
+- Reapply Theater mode on later watch-page navigations
+- Export and import settings as a versioned JSON file
+- PandaTube theme for the options page and popup, with a custom accent color
+- Refined PandaTube icons
+- SponsorBlock segment skipping through the public SponsorBlock API
+- Return YouTube Dislike counts next to the dislike button
 - Chrome, Edge, and Firefox MV3 builds from one base manifest
 - Store listing text and 1280x800 screenshots
 
-## Unreleased
-## New
-- SponsorBlock segment skipping through the public SponsorBlock API
-- Return YouTube Dislike counts next to the dislike button
+## Fixed
+- Explicit default video quality stays ahead of auto max quality
+- Volume leveling uses unity gain when loudness metadata is missing
+- Volume leveling, boost, and mono keep a fixed audio graph order
+- Applying a default channel speed is not saved as a channel preference
 
 ## v2026.12.19
 ## Fixed

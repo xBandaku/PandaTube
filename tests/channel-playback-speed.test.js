@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { loadTweaks } = require('./helpers');
+const { loadTweaks } = require('./helpers/playback');
 
 test('channel speed is off by default and does not change playback', () => {
     const s = loadTweaks(['channel-playback-speed.js']);

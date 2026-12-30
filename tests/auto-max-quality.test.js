@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { loadTweaks } = require('./helpers');
+const { loadTweaks } = require('./helpers/playback');
 
 test('auto max quality is off by default', () => {
     const s = loadTweaks(['auto-max-quality.js'], { qualities: ['hd1080', 'hd720', 'auto'] });

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { loadTweaks } = require('./helpers');
+const { loadTweaks } = require('./helpers/playback');
 
 test('auto theater mode stays inactive when the existing option is off', () => {
     let theaterEvents = 0;

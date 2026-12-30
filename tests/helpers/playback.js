@@ -72,7 +72,7 @@ function loadTweaks(fileNames, extras = {}) {
     };
 
     for (const fileName of fileNames) {
-        const source = fs.readFileSync(path.join(__dirname, '../src/tweaks', fileName), 'utf8');
+        const source = fs.readFileSync(path.join(__dirname, '../../src/tweaks', fileName), 'utf8');
         vm.runInNewContext(source, context);
     }
 

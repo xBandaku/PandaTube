@@ -1,6 +1,7 @@
 ytTweaks.volumeLevelingHelpers = {
 	targetDb: -14,
 	computeGain(loudnessDb, targetDb = this.targetDb) {
+		if (loudnessDb == null || loudnessDb === '') return 1;
 		const loudness = +loudnessDb;
 		if (!Number.isFinite(loudness)) return 1;
 		const gain = 10 ** ((targetDb - loudness) / 20);
@@ -14,6 +15,29 @@ ytTweaks.volumeLevelingHelpers = {
 			?? audioConfig.loudnessDb;
 		return Number.isFinite(+loudness) ? +loudness : null;
 	}
+};
+
+ytTweaks.connectPlaybackAudioGraph = function (video) {
+	if (!video?.mediaSource || !video.audioCtx) return;
+
+	try { video.mediaSource.disconnect(); } catch { }
+	if (video.levelingGainNode) {
+		try { video.levelingGainNode.disconnect(); } catch { }
+	}
+	if (video.boosterGainNode) {
+		try { video.boosterGainNode.disconnect(); } catch { }
+	}
+
+	let node = video.mediaSource;
+	if (video.levelingGainNode) {
+		node.connect(video.levelingGainNode);
+		node = video.levelingGainNode;
+	}
+	if (video.boosterGainNode) {
+		node.connect(video.boosterGainNode);
+		node = video.boosterGainNode;
+	}
+	node.connect(video.audioCtx.destination);
 };
 
 ytTweaks.tweaks.push(function (settings) {
@@ -41,16 +65,11 @@ ytTweaks.tweaks.push(function (settings) {
 		if (!video.audioCtx) {
 			video.audioCtx = new AudioCtx();
 			video.mediaSource = video.audioCtx.createMediaElementSource(video);
-			video.mediaSource.connect(video.audioCtx.destination);
 		}
 
 		if (!video.levelingGainNode) {
 			video.levelingGainNode = video.audioCtx.createGain();
-			try { video.mediaSource.disconnect(); } catch { }
-			video.mediaSource.connect(video.levelingGainNode);
-
-			if (video.boosterGainNode) video.levelingGainNode.connect(video.boosterGainNode);
-			else video.levelingGainNode.connect(video.audioCtx.destination);
+			ytTweaks.connectPlaybackAudioGraph(video);
 		}
 
 		if (video.audioCtx.state === 'suspended') video.audioCtx.resume?.();

@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
+## Unreleased
+## New
+- SponsorBlock segment skipping through the public SponsorBlock API
+- Return YouTube Dislike counts next to the dislike button
+
 ## v2026.12.19
 ## Fixed
 - Compact left sidebar after recent yt change

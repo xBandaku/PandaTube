@@ -1,9 +1,6 @@
 const { describe, it, before } = require('node:test');
 const assert = require('node:assert/strict');
-const { JSDOM } = require('jsdom');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+const { createDom, createYtTweaks, loadCommunityTweaks, wait } = require('./helpers/community');
 
 describe('community features request only the minimum API data when enabled', function () {
     let context;
@@ -11,40 +8,25 @@ describe('community features request only the minimum API data when enabled', fu
 
     before(async function () {
         const button = '<dislike-button-view-model><button aria-label="Dislike this video"></button></dislike-button-view-model>';
-        const dom = new JSDOM(`<!doctype html><html><body><div class="html5-video-player"><video class="html5-main-video"></video><div class="ytp-progress-bar" aria-valuemax="100"></div></div>${button}</body></html>`, {
-            url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-            runScripts: 'outside-only'
+        const dom = createDom(`<!doctype html><html><body><div class="html5-video-player"><video class="html5-main-video"></video><div class="ytp-progress-bar" aria-valuemax="100"></div></div>${button}</body></html>`);
+        const setup = createYtTweaks(function (url) {
+            if (url.includes('returnyoutubedislikeapi.com')) {
+                return { id: 'dQw4w9WgXcQ', dislikes: 12500, likes: 10 };
+            }
+            return [{
+                videoID: 'dQw4w9WgXcQ',
+                segments: [{ segment: [10, 20], category: 'sponsor', actionType: 'skip', UUID: 's1' }]
+            }];
         });
-        fetchCalls = [];
+        fetchCalls = setup.fetchCalls;
         context = dom.getInternalVMContext();
-        context.ytTweaks = {
-            tweaks: [],
-            sheet: { textContent: '' },
-            getMessage: async function () { return 'Skipped'; },
-            fetchCommunityApi: async function (url) {
-                fetchCalls.push(url);
-                if (url.includes('returnyoutubedislikeapi.com')) {
-                    return { id: 'dQw4w9WgXcQ', dislikes: 12500, likes: 10 };
-                }
-                return [{
-                    videoID: 'dQw4w9WgXcQ',
-                    segments: [{ segment: [10, 20], category: 'sponsor', actionType: 'skip', UUID: 's1' }]
-                }];
-            },
-            getWatchVideoId: function () { return 'dQw4w9WgXcQ'; }
-        };
-        Object.defineProperty(context, 'crypto', { configurable: true, value: global.crypto });
-        context.TextEncoder = TextEncoder;
-        context.MutationObserver = dom.window.MutationObserver;
-
-        for (const file of ['src/tweaks/sponsorblock.js', 'src/tweaks/return-youtube-dislike.js']) {
-            vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context);
-        }
+        context.ytTweaks = setup.ytTweaks;
+        loadCommunityTweaks(dom, { context });
 
         for (const tweak of context.ytTweaks.tweaks) {
             tweak({ sponsorBlock: true, returnYoutubeDislike: true });
         }
-        await new Promise(function (resolve) { setTimeout(resolve, 100); });
+        await wait(100);
     });
 
     it('sends a SponsorBlock hash prefix and an RYD video ID only', function () {

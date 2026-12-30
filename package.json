@@ -1,7 +1,7 @@
 {
   "name": "pandatube",
   "private": true,
-  "description": "Development-only test setup for PandaTube. Nothing here is packaged with the extension.",
+  "description": "Dev-only test setup for PandaTube. Not shipped with the extension.",
   "scripts": {
     "test": "node --test tests/*.test.js"
   },

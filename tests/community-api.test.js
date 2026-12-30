@@ -1,6 +1,6 @@
 const { describe, it, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
-const { JSDOM } = require('jsdom');
+const { createDom } = require('./helpers/community');
 
 const helpers = require('../src/tweaks/sponsorblock.js');
 const ryd = require('../src/tweaks/return-youtube-dislike.js');
@@ -10,7 +10,7 @@ describe('community API allowlist and fetch bridge', function () {
     let fetchCalls;
 
     before(function () {
-        const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' });
+        const dom = createDom('<!doctype html><html><body></body></html>');
         global.window = dom.window;
         global.document = dom.window.document;
         global.CustomEvent = dom.window.CustomEvent;

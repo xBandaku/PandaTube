@@ -1,6 +1,7 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const helpers = require('../src/tweaks/sponsorblock.js');
+const { readSrc } = require('./helpers/community');
 
 describe('SponsorBlock helpers', function () {
     it('hashes a video ID to the documented SHA-256 prefix and never puts the raw ID in the URL', async function () {
@@ -75,5 +76,11 @@ describe('SponsorBlock helpers', function () {
         const mute = helpers.findActiveSegment(decorated, 51, function (segment) { return segment.userAction == 'mute'; });
         assert.equal(mute.UUID, 's3');
         assert.equal(helpers.findActiveSegment(decorated, 21, function (segment) { return segment.userAction == 'skip'; }), undefined);
+    });
+
+    it('keeps SponsorBlock logic in its own tweak file', function () {
+        const src = readSrc('tweaks/sponsorblock.js');
+        assert.equal(src.includes('sponsor.ajay.app/api/skipSegments/'), true);
+        assert.equal(src.includes('videoID='), false);
     });
 });

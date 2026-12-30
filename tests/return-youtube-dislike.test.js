@@ -1,6 +1,7 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const helpers = require('../src/tweaks/return-youtube-dislike.js');
+const { readSrc } = require('./helpers/community');
 
 describe('Return YouTube Dislike helpers', function () {
     it('builds a votes URL that sends only the video ID', function () {
@@ -35,5 +36,10 @@ describe('Return YouTube Dislike helpers', function () {
         assert.equal(helpers.formatDislikeCount(579721), '580K');
         assert.equal(helpers.formatDislikeCount(1500000), '1.5M');
         assert.equal(helpers.formatDislikeCount(-1), '');
+    });
+
+    it('keeps Return YouTube Dislike logic in its own tweak file', function () {
+        const src = readSrc('tweaks/return-youtube-dislike.js');
+        assert.equal(src.includes('https://returnyoutubedislikeapi.com/votes?videoId='), true);
     });
 });

@@ -836,5 +836,38 @@
     },
     "close": {
         "message": "Close"
+    },
+    "cleanup": {
+        "message": "Cleanup"
+    },
+    "hide_shorts_everywhere": {
+        "message": "Hide Shorts everywhere"
+    },
+    "hide_shorts_everywhere_option_sub_label": {
+        "message": "Hides Shorts in the home feed, search, subscriptions, sidebar, channel tabs, and shelves."
+    },
+    "channel_blocker": {
+        "message": "Channel blocker"
+    },
+    "channel_blocker_option_sub_label": {
+        "message": "Hide videos from blocked channels in feeds, search, and recommendations."
+    },
+    "blocked_channels": {
+        "message": "Blocked channels"
+    },
+    "channel_name_or_handle": {
+        "message": "Channel name, @handle, or ID"
+    },
+    "keyword_blocker": {
+        "message": "Keyword blocker"
+    },
+    "keyword_blocker_option_sub_label": {
+        "message": "Hide videos whose titles match blocked keywords."
+    },
+    "blocked_keywords": {
+        "message": "Blocked keywords"
+    },
+    "keyword": {
+        "message": "Keyword"
     }
 }

@@ -69,6 +69,8 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Show back to top button
 - Over 100 YouTube themes
 - Custom CSS/JavaScript
+- Export and import settings as a versioned JSON file
+- PandaTube theme for the options page and popup, with a custom accent color
 
 ## Build
 

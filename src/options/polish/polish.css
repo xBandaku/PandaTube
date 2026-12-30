@@ -1,0 +1,102 @@
+html.pandaTubeTheme {
+    --accent: #dc3030;
+    --panda-accent: var(--accent);
+    --main-bg: #f3efe8;
+    --text: rgba(28, 24, 22, 0.92);
+    --secondary-text: rgba(28, 24, 22, 0.58);
+    --btn-bg: #fffdf9;
+    --btn-hover-bg: #e7e0d6;
+    --btn-active-bg: #d9d0c4;
+    --shadow-color: rgba(40, 28, 24, 0.22);
+    --red: #c62828;
+}
+
+html.pandaTubeTheme body {
+    background:
+        radial-gradient(1200px 400px at 0% 0%, rgba(220, 48, 48, 0.08), transparent 55%),
+        var(--main-bg);
+}
+
+html.pandaTubeTheme input[type="checkbox"]:checked:after {
+    background: var(--accent);
+}
+
+html.pandaTubeTheme .tabHeading[aria-selected] {
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+    html.pandaTubeTheme {
+        --main-bg: #16161a;
+        --text: rgba(248, 246, 242, 0.92);
+        --secondary-text: rgba(248, 246, 242, 0.58);
+        --btn-bg: #232328;
+        --btn-hover-bg: #2f2f36;
+        --btn-active-bg: #3a3a42;
+        --shadow-color: rgba(0, 0, 0, 0.55);
+        --red: #ff5a5a;
+    }
+
+    html.pandaTubeTheme body {
+        background:
+            radial-gradient(1200px 400px at 0% 0%, rgba(220, 48, 48, 0.16), transparent 55%),
+            var(--main-bg);
+    }
+}
+
+#importPreview {
+    margin-top: var(--spacing-4x);
+    padding: var(--spacing-2x);
+    background: var(--btn-bg);
+    border-radius: var(--radius);
+}
+
+#importPreview[hidden] {
+    display: none !important;
+}
+
+#importPreview h4 {
+    display: block;
+    margin-bottom: var(--spacing);
+}
+
+#importPreview ul {
+    margin: var(--spacing) 0 var(--spacing-2x);
+    padding-inline-start: 1.2em;
+    max-height: 180px;
+    overflow: auto;
+}
+
+#importPreview .previewActions {
+    display: flex;
+    gap: var(--spacing);
+    justify-content: flex-end;
+}
+
+#importPreview .previewError {
+    color: var(--red);
+}
+
+.importFileLabel input[type="file"] {
+    max-width: 180px;
+    color: inherit;
+}
+
+.pandaTubeBrand {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+html.pandaTubeTheme .pandaTubeBrand {
+    display: flex;
+}
+
+.pandaTubeBrand img {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+}

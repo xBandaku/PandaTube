@@ -1,16 +1,21 @@
-<html lang="en">
+<html lang="en" class="pandaTubeTheme">
   <head>
     <title>PandaTube</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="options.css">
     <link rel="stylesheet" href="components/style.css">
+    <link rel="stylesheet" href="polish/polish.css">
   </head>
   <body>
     <header>
       <search>
         <input is="search-box">
       </search>
+      <div class="pandaTubeBrand">
+        <img src="../icons/icon-32.png" alt="">
+        <span>PandaTube</span>
+      </div>
       <div id="buttons">
         <!-- TODO: PandaTube donation URL -->
         <a class="button" href="https://TODO.invalid/pandatube-donation" rel="noreferrer" target="_blank">
@@ -47,6 +52,7 @@
         <button role="tab" class="tabHeading" data-text="other"></button>
         <button role="tab" class="tabHeading" data-text="custom_code"></button>
         <button role="tab" class="tabHeading" data-text="export_import_settings"></button>
+        <button role="tab" class="tabHeading" data-text="pandatube_appearance"></button>
       </div>
     </div>
     <main>
@@ -64,6 +70,7 @@
       <div id="other" class="tabContent hidden"></div>
       <div id="custom-code" class="tabContent hidden"></div>
       <div id="user-settings" class="tabContent hidden"></div>
+      <div id="polish" class="tabContent hidden"></div>
     </main>
     <script src="options.js" type="module"></script>
     <script src="components/search-box.js" type="module"></script>

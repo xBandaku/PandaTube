@@ -1,6 +1,8 @@
-<h1 align="center">YT Tweaks</h1>
+<h1 align="center">PandaTube</h1>
 
 A collection of tweaks for hiding Shorts, disabling 'Video paused. Continue watching?', changing the number of videos per row and more!
+
+Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 
 <p align="center">
   <a href="https://addons.mozilla.org/firefox/addon/youtube-tweaks/"><img alt="Get it for Firefox" src="./images/firefox-addons-banner.png"/></a>

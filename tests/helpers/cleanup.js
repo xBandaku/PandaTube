@@ -3,7 +3,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
 
-const SRC = path.join(__dirname, '../src');
+const SRC = path.join(__dirname, '../../src');
 
 function readSrc(relativePath) {
     return fs.readFileSync(path.join(SRC, relativePath), 'utf8');

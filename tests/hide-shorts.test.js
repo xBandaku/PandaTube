@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { applyTweak, readSrc } = require('./helpers');
+const { applyTweak, readSrc } = require('./helpers/cleanup');
 
 test('hide Shorts everywhere is off unless the new option is enabled', () => {
     const ytTweaks = applyTweak('tweaks/cleanup-hide-shorts.js', {});

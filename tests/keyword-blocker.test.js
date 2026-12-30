@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { applyTweak, createDom, waitForScan } = require('./helpers');
+const { applyTweak, createDom, waitForScan } = require('./helpers/cleanup');
 
 function feedHtml() {
     return `<!DOCTYPE html><html><body>

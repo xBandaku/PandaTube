@@ -106,10 +106,14 @@ Outputs:
 
 Load `dist/chrome` or `dist/edge` as an unpacked extension. Load any file from `dist/firefox` as a temporary add-on.
 
+Zip files are reproducible. Entries are sorted, permissions are fixed at `0644` for files and `0755` for directories, and timestamps come from `SOURCE_DATE_EPOCH` when that variable is set, otherwise from the last commit time. Running `node scripts/build.js` twice produces identical SHA-256 hashes for the three zip files.
+
 Optional lint, using the free `web-ext` tool:
 
 ```bash
 npx --yes web-ext lint --source-dir dist/firefox
 ```
+
+GitHub Actions runs CI on pull requests and on pushes to `main`. The workflow uses Node 24, runs `npm ci`, `npm test`, `node scripts/build.js`, and `npx web-ext lint --source-dir dist/firefox`, then rebuilds and compares the zip SHA-256 hashes. Lint errors fail the job; warnings do not. The three zip files are uploaded as workflow artifacts.
 
 Store listing text lives in [`store/`](store/). Submission steps are in [`store/SUBMISSION.md`](store/SUBMISSION.md). Fill in the TODO store and donation URLs before publishing. Nothing in this repository publishes the extension or creates store accounts.

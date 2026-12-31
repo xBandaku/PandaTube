@@ -34,6 +34,13 @@ jobs:
       - name: Lint Firefox build
         run: npx --yes web-ext lint --source-dir dist/firefox
 
+      - name: Compare rebuilt zip hashes
+        run: |
+          sha256sum dist/pandatube-chrome.zip dist/pandatube-edge.zip dist/pandatube-firefox.zip | tee /tmp/zip-hashes-1.txt
+          node scripts/build.js
+          sha256sum dist/pandatube-chrome.zip dist/pandatube-edge.zip dist/pandatube-firefox.zip | tee /tmp/zip-hashes-2.txt
+          diff -u /tmp/zip-hashes-1.txt /tmp/zip-hashes-2.txt
+
       - name: Upload extension zips
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

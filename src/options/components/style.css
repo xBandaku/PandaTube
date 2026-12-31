@@ -229,6 +229,20 @@ search.list {
     flex: 1;
 }
 
+.listItem.invalid input.list {
+    outline: 1px solid var(--red, #c00);
+}
+
+.listItem select.keywordMode {
+    min-width: 120px;
+}
+
+.listError {
+    width: 100%;
+    margin: 0;
+    color: var(--red, #c00);
+}
+
 input.list {
     width: 60px;
     text-align: center;

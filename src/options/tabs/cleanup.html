@@ -15,6 +15,14 @@
       <button is="list-button" enablesearch text-placeholder="channel_name_or_handle" text-title="channel_name_or_handle" id="blockedChannels">
       </button>
     </label>
+    <label>
+      <span data-text="channel_blocker_hover_button"><span class="subLabel" data-text="channel_blocker_hover_button_sub_label"></span></span>
+      <input type="checkbox" id="channelBlockerHoverButton">
+    </label>
+    <label>
+      <span data-text="channel_blocker_context_menu"><span class="subLabel" data-text="channel_blocker_context_menu_sub_label"></span></span>
+      <input type="checkbox" id="channelBlockerContextMenu">
+    </label>
   </div>
 </section>
 <section>
@@ -24,8 +32,8 @@
   </label>
   <div class="expandable">
     <label>
-      <span data-text="blocked_keywords"></span>
-      <button is="list-button" enablesearch text-placeholder="keyword" text-title="keyword" id="blockedKeywords">
+      <span data-text="blocked_keywords"><span class="subLabel" data-text="blocked_keywords_option_sub_label"></span></span>
+      <button is="list-button" listType="keyword" enablesearch text-placeholder="keyword" text-title="keyword" id="blockedKeywords">
       </button>
     </label>
   </div>

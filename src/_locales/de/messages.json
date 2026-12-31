@@ -122,6 +122,9 @@
     "opacity": {
         "message": "Deckkraft"
     },
+    "clear": {
+        "message": "Löschen"
+    },
     "blur": {
         "message": "Weichzeichnen "
     },
@@ -185,11 +188,20 @@
     "decrease_font_size": {
         "message": "Schriftgröße verringern"
     },
+    "auto_fullscreen": {
+        "message": "Vollbild automatisch aktivieren"
+    },
+    "auto_fullscreen_option_sub_label": {
+        "message": "Aktiviert beim Abspielen eines Videos den Vollbildmodus, sofern der Browser dies erlaubt. Bei Bedarf mit dem Player interagieren, um es erneut zu versuchen."
+    },
     "theater_mode": {
         "message": "Kinomodus"
     },
     "auto_theater_mode": {
         "message": "Kinomodus automatisch aktivieren"
+    },
+    "popup_auto_theater": {
+        "message": "Kinomodus automatisch"
     },
     "player_height": {
         "message": "Playerhöhe"
@@ -226,6 +238,18 @@
     },
     "automatic_resume": {
         "message": "Automatisch fortsetzen"
+    },
+    "resume_where_you_left_off": {
+        "message": "Dort fortsetzen, wo du aufgehört hast"
+    },
+    "resume_where_you_left_off_option_sub_label": {
+        "message": "Speichert die Wiedergabeposition auf diesem Gerät und stellt sie wieder her, wenn das Video erneut geöffnet wird."
+    },
+    "resume_min_length": {
+        "message": "Mindestlänge des Videos "
+    },
+    "clear_watch_progress_history": {
+        "message": "Gespeicherte Wiedergabepositionen löschen"
     },
     "auto_scroll_shorts": {
         "message": "Shorts automatisch weiterscrollen"
@@ -394,6 +418,9 @@
     },
     "seconds": {
         "message": "Sekunden"
+    },
+    "minutes": {
+        "message": "Minuten"
     },
     "require_holding_key": {
         "message": "Gedrückthalten erforderlich"
@@ -843,6 +870,9 @@
     "sponsorblock": {
         "message": "SponsorBlock"
     },
+    "popup_sponsorblock": {
+        "message": "SponsorBlock"
+    },
     "sb_action_skip": {
         "message": "Überspringen"
     },
@@ -891,6 +921,9 @@
     "return_youtube_dislike": {
         "message": "Return YouTube Dislike-Zähler"
     },
+    "popup_return_youtube_dislike": {
+        "message": "Return YouTube Dislike"
+    },
     "community_attribution": {
         "message": "Quellenangabe"
     },
@@ -920,6 +953,18 @@
     },
     "enable_pandatube_ui_theme_sub_label": {
         "message": "PandaTube-Darstellung für diese Optionsseite und das Popup verwenden"
+    },
+    "popup_quick_toggles": {
+        "message": "Schnellschalter"
+    },
+    "popup_pause_all": {
+        "message": "Alles auf dieser Website pausieren"
+    },
+    "popup_reload_hint": {
+        "message": "Laden Sie offene YouTube-Tabs neu, um diese Änderung vollständig anzuwenden."
+    },
+    "popup_open_options": {
+        "message": "Alle Optionen öffnen"
     },
     "pandatube_accent_color": {
         "message": "Akzentfarbe"
@@ -997,11 +1042,17 @@
     "volume_leveling": {
         "message": "Lautstärke angleichen"
     },
+    "popup_volume_leveling": {
+        "message": "Lautstärke angleichen"
+    },
     "volume_leveling_option_sub_label": {
         "message": "Hält die Lautstärke zwischen Videos möglichst gleichmäßig."
     },
     "auto_max_quality": {
         "message": "Automatisch die höchste Qualität verwenden"
+    },
+    "popup_auto_max_quality": {
+        "message": "Automatisch höchste Qualität"
     },
     "auto_max_quality_option_sub_label": {
         "message": "Wählt die höchste verfügbare Qualität. Wenn zusätzlich eine Standard-Videoqualität gesetzt ist, wird diese verwendet."
@@ -1018,10 +1069,16 @@
     "hide_shorts_everywhere": {
         "message": "Shorts überall ausblenden"
     },
+    "popup_hide_shorts_everywhere": {
+        "message": "Shorts überall ausblenden"
+    },
     "hide_shorts_everywhere_option_sub_label": {
         "message": "Blendet Shorts im Startfeed, in der Suche, bei Abos, in der Seitenleiste, auf Kanal-Tabs und in Regalen aus."
     },
     "channel_blocker": {
+        "message": "Kanalsperre"
+    },
+    "popup_channel_blocker": {
         "message": "Kanalsperre"
     },
     "channel_blocker_option_sub_label": {
@@ -1036,6 +1093,12 @@
     "keyword_blocker": {
         "message": "Stichwortsperre"
     },
+    "popup_keyword_blocker": {
+        "message": "Stichwortsperre"
+    },
+    "popup_channel_and_keyword_blockers": {
+        "message": "Kanal- und Stichwortsperre"
+    },
     "keyword_blocker_option_sub_label": {
         "message": "Blendet Videos aus, deren Titel gesperrte Stichwörter enthalten."
     },
@@ -1044,5 +1107,56 @@
     },
     "keyword": {
         "message": "Stichwort"
+    },
+    "blocked_keywords_option_sub_label": {
+        "message": "Jedes Stichwort kann als Teilzeichenfolge, ganzes Wort oder regulärer Ausdruck gelten."
+    },
+    "keyword_match_mode": {
+        "message": "Vergleichsmodus"
+    },
+    "keyword_match_substring": {
+        "message": "Teilzeichenfolge"
+    },
+    "keyword_match_word": {
+        "message": "Ganzes Wort"
+    },
+    "keyword_match_regex": {
+        "message": "Regex"
+    },
+    "keyword_error_empty": {
+        "message": "Gib ein Stichwort oder Muster ein."
+    },
+    "keyword_error_too_long": {
+        "message": "Dieses Muster ist zu lang."
+    },
+    "keyword_error_invalid_regex": {
+        "message": "Dieser reguläre Ausdruck ist ungültig."
+    },
+    "keyword_error_nested_quantifiers": {
+        "message": "Dieser reguläre Ausdruck verwendet verschachtelte Wiederholungen und kann die Seite einfrieren."
+    },
+    "keyword_error_too_many_regex": {
+        "message": "Zu viele reguläre Ausdrücke. Entferne einen, bevor du einen weiteren hinzufügst."
+    },
+    "channel_blocker_hover_button": {
+        "message": "Sperren-Schaltfläche auf Videokarten"
+    },
+    "channel_blocker_hover_button_sub_label": {
+        "message": "Zeigt eine Sperren-Schaltfläche, wenn du mit der Maus über eine Videokarte fährst."
+    },
+    "channel_blocker_context_menu": {
+        "message": "Kanal über das Kontextmenü sperren"
+    },
+    "channel_blocker_context_menu_sub_label": {
+        "message": "Fügt „Diesen Kanal sperren“ zum Browser-Kontextmenü auf YouTube hinzu."
+    },
+    "block_this_channel": {
+        "message": "Diesen Kanal sperren"
+    },
+    "channel_blocked_feedback": {
+        "message": "{channel} gesperrt"
+    },
+    "undo": {
+        "message": "Rückgängig"
     }
 }

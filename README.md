@@ -46,6 +46,7 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Video screenshot
 - Zoom/flip/mirror/rotate video
 - Pause the previous video when another starts playing
+- Resume where you left off (off by default; local playback positions only)
 - Disable 'Video paused. Continue watching?'
 - Disable auto-play next video in playlists
 - Disable number keys shortcuts
@@ -73,6 +74,7 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Return YouTube Dislike counts (off by default)
 - Export and import settings as a versioned JSON file
 - PandaTube theme for the options page and popup, with a custom accent color
+- Quick toggles in the toolbar popup, including a per-site pause-all switch
 
 ## Community APIs and attribution
 

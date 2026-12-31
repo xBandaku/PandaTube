@@ -44,6 +44,7 @@
         "tweaks/auto-max-quality.js",
         "tweaks/volume-leveling.js",
         "tweaks/auto-theater-mode.js",
+        "tweaks/watch-progress.js",
         "tweaks/watch-page.js",
         "tweaks/search-page.js",
         "tweaks/header-bar.js",

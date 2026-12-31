@@ -10,6 +10,8 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 - Keyword blocker match modes: substring, whole word, and safe regular expressions
 - Block a channel from a video card with an optional hover button or context menu item
 - Import and export blocked channel and keyword lists in the settings backup
+- Resume where you left off, with a local playback-position history and a clear-history button
+- Hide watched videos continues to use the existing per-feed hide and dim options
 
 ## v2026.12.30
 ## New

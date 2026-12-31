@@ -328,7 +328,26 @@
         });
         observer.observe(document.documentElement, { childList: true, subtree: true });
 
+        function skipCurrentSegment() {
+            getPlayerAndVideo();
+            if (!video || !segments.length || isAdPlaying()) return false;
+
+            const segment = findActiveSegment(segments, video.currentTime);
+            if (!segment) return false;
+
+            const target = skipTarget(segment);
+            if (!(target > video.currentTime)) return false;
+
+            video.currentTime = target;
+            lastSkipped = segment;
+            ytTweaks.getMessage('sb_skipped_segment').then(function (text) {
+                showNotice((text || 'Skipped') + ' (' + segment.category + ')');
+            });
+            return true;
+        }
+
         ytTweaks.sponsorBlock = {
+            skipCurrentSegment: skipCurrentSegment,
             storageChanged() {
                 requestId++;
                 observer.disconnect();

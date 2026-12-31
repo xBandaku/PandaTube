@@ -17,7 +17,7 @@ ytTweaks = {
         let action;
 
         window.addEventListener('keydown', function (e) {
-            if (e.target.isContentEditable || e.target.attributes.placeholder) return;
+            if (isTypingTarget(e.target)) return;
             ytTweaks.disableNumHotkeys?.main(e);
             if (ytTweaks.numbersThenKey?.main(e)) return;
 
@@ -44,6 +44,9 @@ ytTweaks = {
         window.addEventListener('blur', function () {
             pressedKeys = [];
         });
+    },
+    isTypingTarget(target) {
+        return isTypingTarget(target);
     },
     getMessage(key) {
         return new Promise(function (resolve, reject) {
@@ -323,6 +326,16 @@ ytTweaks = {
         }
     }
 };
+
+function isTypingTarget(target) {
+    if (!target) return false;
+    if (target.isContentEditable) return true;
+    const tag = String(target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return true;
+    if (typeof target.closest === 'function' && target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return true;
+    if (target.attributes && target.attributes.placeholder) return true;
+    return false;
+}
 
 const obs = new MutationObserver(function () {
     if (document.body) {

@@ -367,7 +367,7 @@ document.addEventListener('yttwStorageData', function (e) {
 
 function isSitePaused(settings) {
     const pausedSites = settings?.pausedSites;
-    return !!(pausedSites && typeof pausedSites == 'object' && pausedSites[location.hostname]);
+    return !!(pausedSites && typeof pausedSites == 'object' && pausedSites[location.hostname] === true);
 }
 
 function initTweaks(settings) {

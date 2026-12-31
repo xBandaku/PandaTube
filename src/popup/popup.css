@@ -1,27 +1,41 @@
 :root {
-    --accent: #dc3030;
-    --panda-accent: var(--accent);
-    --main-bg: #f3efe8;
-    --text: rgba(28, 24, 22, 0.92);
-    --secondary-text: rgba(28, 24, 22, 0.58);
-    --btn-bg: #fffdf9;
-    --btn-hover-bg: #e7e0d6;
+    --accent: #489aff;
+    --main-bg: #efefef;
+    --text: rgba(0, 0, 0, 0.87);
+    --secondary-text: rgba(0, 0, 0, 0.55);
+    --btn-bg: #fff;
+    --btn-hover-bg: #e0e0e0;
     --radius: 10px;
     color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
+        --main-bg: #121212;
+        --text: rgba(255, 255, 255, 0.87);
+        --secondary-text: rgba(255, 255, 255, 0.55);
+        --btn-bg: #252525;
+        --btn-hover-bg: #353535;
+    }
+}
+
+html.pandaTubeTheme {
+    --accent: var(--panda-accent, #dc3030);
+    --main-bg: #f3efe8;
+    --text: rgba(28, 24, 22, 0.92);
+    --secondary-text: rgba(28, 24, 22, 0.58);
+    --btn-bg: #fffdf9;
+    --btn-hover-bg: #e7e0d6;
+}
+
+@media (prefers-color-scheme: dark) {
+    html.pandaTubeTheme {
         --main-bg: #16161a;
         --text: rgba(248, 246, 242, 0.92);
         --secondary-text: rgba(248, 246, 242, 0.58);
         --btn-bg: #232328;
         --btn-hover-bg: #2f2f36;
     }
-}
-
-html.pandaTubeTheme {
-    --accent: var(--panda-accent, #dc3030);
 }
 
 * {
@@ -35,11 +49,15 @@ html, body {
 
 body {
     width: 292px;
+    background: var(--main-bg);
+    color: var(--text);
+    font: 13px/1.35 system-ui, sans-serif;
+}
+
+html.pandaTubeTheme body {
     background:
         radial-gradient(420px 160px at 0% 0%, rgba(220, 48, 48, 0.10), transparent 60%),
         var(--main-bg);
-    color: var(--text);
-    font: 13px/1.35 system-ui, sans-serif;
 }
 
 header {

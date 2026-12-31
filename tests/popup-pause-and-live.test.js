@@ -65,7 +65,7 @@ describe('popup pause-all and live apply', function () {
         vm.runInContext(`
             function isSitePaused(settings) {
                 const pausedSites = settings?.pausedSites;
-                return !!(pausedSites && typeof pausedSites == 'object' && pausedSites[location.hostname]);
+                return !!(pausedSites && typeof pausedSites == 'object' && pausedSites[location.hostname] === true);
             }
             function initTweaks(settings) {
                 if (isSitePaused(settings)) return;
@@ -74,8 +74,10 @@ describe('popup pause-all and live apply', function () {
         `, context);
 
         context.initTweaks({ hideShortsEverywhere: true, pausedSites: { 'www.youtube.com': true } });
+        context.initTweaks({ hideShortsEverywhere: true, pausedSites: { 'www.youtube.com': 'false' } });
         context.initTweaks({ hideShortsEverywhere: true, pausedSites: {} });
-        assert.deepEqual(applied, [true]);
+        assert.deepEqual(applied, [true, true]);
+        assert.match(main, /pausedSites\[location\.hostname\] === true/);
     });
 
     it('reuses the existing live storage bridge for open YouTube tabs', function () {

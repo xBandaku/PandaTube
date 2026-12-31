@@ -76,6 +76,15 @@ describe('popup accessibility, theme, and locales', function () {
         assert.equal(document.documentElement.style.getPropertyValue('--accent'), DEFAULT_ACCENT_COLOR);
     });
 
+    it('drops the PandaTube popup look when the appearance toggle is off', async function () {
+        const { document } = await bootPopup({ enablePandaTubeUiTheme: false });
+        const css = readSrc('popup/popup.css');
+        assert.equal(document.documentElement.classList.contains('pandaTubeTheme'), false);
+        assert.match(css, /html\.pandaTubeTheme \{/);
+        assert.match(css, /html\.pandaTubeTheme body \{/);
+        assert.doesNotMatch(css, /^body \{[^}]*radial-gradient/m);
+    });
+
     it('ships popup strings for en, de, and pt_BR near related keys', function () {
         for (const locale of ['en', 'de', 'pt_BR']) {
             const messages = readLocale(locale);

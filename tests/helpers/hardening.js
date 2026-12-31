@@ -43,8 +43,20 @@ function installMediaElement(window, video) {
         }
     });
 
+    const seeks = [];
+    const descriptor = Object.getOwnPropertyDescriptor(video, 'currentTime');
+    Object.defineProperty(video, 'currentTime', {
+        configurable: true,
+        get() { return descriptor.get.call(video); },
+        set(value) {
+            seeks.push(Number(value));
+            descriptor.set.call(video, value);
+        }
+    });
+
     return {
         video,
+        seeks,
         get currentTime() { return currentTime; },
         get muted() { return muted; },
         setMuted(value) { muted = !!value; },

@@ -1,5 +1,11 @@
 const MENU_ID = 'pandatube-block-channel';
 
+if (chrome.storage?.session?.setAccessLevel) {
+    chrome.storage.session.setAccessLevel({
+        accessLevel: 'TRUSTED_AND_UNTRUSTED_CONTEXTS'
+    }).catch(function () { });
+}
+
 chrome.runtime.onInstalled.addListener(syncContextMenu);
 chrome.runtime.onStartup?.addListener?.(syncContextMenu);
 chrome.storage.onChanged.addListener(function (changes, area) {

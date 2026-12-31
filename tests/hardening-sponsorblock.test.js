@@ -63,6 +63,22 @@ describe('SponsorBlock playback against a simulated HTMLMediaElement', function 
         assert.equal(env.media.currentTime, 14);
     });
 
+    it('jumps to a highlight once and then lets playback continue past it', async function () {
+        const env = await startSponsorBlock({
+            settings: { sponsorBlock: true, sbSponsor: 'off', sbPoiHighlight: 'skip' },
+            segments: [{ segment: [10, 10], category: 'poi_highlight', actionType: 'poi', UUID: 'poi-1' }]
+        });
+
+        await env.media.playUntil(9.9, 0.1);
+        await env.media.playUntil(10.25, 0.35);
+        assert.equal(env.media.seeks.includes(10), true);
+
+        const seeksAfterJump = env.media.seeks.length;
+        await env.media.playUntil(10.6);
+        assert.equal(env.media.currentTime, 10.6);
+        assert.equal(env.media.seeks.length, seeksAfterJump);
+    });
+
     it('skips again after the user rewinds to before the segment and plays forward', async function () {
         const env = await startSponsorBlock({
             settings: { sponsorBlock: true, sbSponsor: 'skip' },

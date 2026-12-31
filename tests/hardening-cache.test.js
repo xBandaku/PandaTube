@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const helpers = require('../src/tweaks/sponsorblock.js');
 const ryd = require('../src/tweaks/return-youtube-dislike.js');
 const { createDom, requestCommunity, createSessionStorage, jsonResponse } = require('./helpers/hardening');
+const { loadBackground } = require('./helpers/blocker');
 
 describe('community API response cache', function () {
     let api;
@@ -137,6 +138,35 @@ describe('community API response cache', function () {
 
         await requestCommunity(api, 'again-last', urls[urls.length - 1]);
         assert.equal(fetchCalls.length, api.MAX_CACHE_ENTRIES + 2);
+    });
+
+    it('exposes chrome.storage.session to content scripts from the background worker', async function () {
+        const calls = [];
+        loadBackground({
+            runtime: {
+                onInstalled: { addListener() { } },
+                onStartup: { addListener() { } }
+            },
+            storage: {
+                local: { async get() { return {}; } },
+                session: {
+                    async setAccessLevel(options) {
+                        calls.push(options);
+                    }
+                },
+                onChanged: { addListener() { } }
+            },
+            i18n: { getMessage() { return ''; } },
+            contextMenus: {
+                async removeAll() { },
+                create() { },
+                onClicked: { addListener() { } }
+            },
+            tabs: { sendMessage() { return Promise.resolve(); } }
+        });
+
+        assert.equal(calls.length, 1);
+        assert.equal(calls[0].accessLevel, 'TRUSTED_AND_UNTRUSTED_CONTEXTS');
     });
 
     it('does not change the SponsorBlock or RYD request URLs', async function () {

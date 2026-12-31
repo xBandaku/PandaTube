@@ -257,6 +257,7 @@
             if (skipSegment) {
                 const target = skipTarget(skipSegment);
                 if (skipSegment.category == 'poi_highlight' || skipSegment.actionType == 'poi') {
+                    unskipped[skipSegment.UUID || skipSegment.start] = true;
                     if (Math.abs(time - skipSegment.start) > 0.2) {
                         autoSkipping = true;
                         video.currentTime = skipSegment.start;

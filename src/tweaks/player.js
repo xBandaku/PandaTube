@@ -2,6 +2,37 @@ ytTweaks.tweaks.push(function (settings) {
 	let mainPlayer, player, video;
 	const normalSpeed = settings.videoSpeed ? settings.vsSpeed ?? 1.5 : 1;
 
+	function sanitizeParsedTree(root) {
+		const blocked = { SCRIPT: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, LINK: 1, META: 1, BASE: 1 };
+		for (const el of [...root.querySelectorAll('*')]) {
+			if (blocked[el.tagName.toUpperCase()]) {
+				el.remove();
+				continue;
+			}
+			for (const attr of [...el.attributes]) {
+				const name = attr.name.toLowerCase();
+				if (name.startsWith('on') || name == 'srcdoc') el.removeAttribute(attr.name);
+				else if ((name == 'href' || name == 'src' || name == 'xlink:href' || name == 'formaction') && /^\s*javascript:/i.test(attr.value)) {
+					el.removeAttribute(attr.name);
+				}
+			}
+		}
+	}
+
+	function parseSafeMarkup(markup) {
+		const parsed = new DOMParser().parseFromString(String(markup), 'text/html');
+		sanitizeParsedTree(parsed);
+		return parsed.body;
+	}
+
+	function prependSafeMarkup(parent, markup) {
+		parent.prepend(...parseSafeMarkup(markup).childNodes);
+	}
+
+	function replaceSafeMarkup(parent, markup) {
+		parent.replaceChildren(...parseSafeMarkup(markup).childNodes);
+	}
+
 	function getPlayerAndVideo() {
 		if (!player?.clientWidth || !video?.clientWidth) {
 			for (const el of document.querySelectorAll('video')) {
@@ -44,7 +75,7 @@ ytTweaks.tweaks.push(function (settings) {
 			}
 
 			osd.textContent = strg;
-			if (icon) osd.insertAdjacentHTML('afterbegin', icon);
+			if (icon) prependSafeMarkup(osd, icon);
 			if (osd.parentElement != player) {
 				player.appendChild(osd);
 				osd.clientWidth;
@@ -204,7 +235,7 @@ ytTweaks.tweaks.push(function (settings) {
 	        }
 
 	        button.classList.add('ytp-button');
-			button.insertAdjacentHTML('afterbegin', icon);
+			prependSafeMarkup(button, icon);
 	        (hidden ? hiddenControls : visibleControls).append(button);
 	    };
 
@@ -1976,7 +2007,7 @@ ytTweaks.tweaks.push(function (settings) {
 
 			video.audioCtx.destination.channelCount = isMonoOn ? video.audioCtx.destination.maxChannelCount : 1;
 			if (!e) showFeedback('', isMonoOn ? offIcon : onIcon);
-			button.innerHTML = isMonoOn ? offIcon : onIcon;
+			replaceSafeMarkup(button, isMonoOn ? offIcon : onIcon);
 			button.setAttribute('aria-checked', isMonoOn ? false : true);
 			autoEnableMono.canRun = isMonoOn ? false : true;
 		}
@@ -3046,49 +3077,40 @@ ytTweaks.tweaks.push(function (settings) {
 
 		const popup = document.createElement('div');
 		popup.id = 'yttw-video-filters-panel';
-		popup.insertAdjacentHTML('afterbegin', `
-		<div class="yttw-video-filter">
-		  <label for="hue-rotate" data-text="hue"></label>
-		  <input type="range" id="hue-rotate" min="0" max="360" step="1" data-default="0" value="${filters['hue-rotate'] ?? 0}" style="--progress: ${(filters['hue-rotate'] ?? 0) / 360 * 100}%">
-		  <span>${filters['hue-rotate'] ?? 0}</span>
-		</div>
-		<div class="yttw-video-filter">
-		  <label for="saturate" data-text="saturation"></label>
-		  <input type="range" id="saturate" min="0" max="200" step="1" data-default="100" value="${filters.saturate ?? 100}" style="--progress: ${(filters.saturate ?? 100) / 200 * 100}%">
-		  <span>${filters.saturate ?? 100}</span>
-		</div>
-		<div class="yttw-video-filter">
-		  <label for="brightness" data-text="brightness"></label>
-		  <input type="range" id="brightness" min="0" max="200" step="1" data-default="100" value="${filters.brightness ?? 100}" style="--progress: ${(filters.brightness ?? 100) / 200 * 100}%">
-		  <span>${filters.brightness ?? 100}</span>
-		</div>
-		<div class="yttw-video-filter">
-		  <label for="contrast" data-text="contrast"></label>
-		  <input type="range" id="contrast" min="0" max="200" step="1" data-default="100" value="${filters.contrast ?? 100}" style="--progress: ${(filters.contrast ?? 100) / 200 * 100}%">
-		  <span>${filters.contrast ?? 100}</span>
-		</div>
-		<div class="yttw-video-filter">
-		  <label for="blur" data-text="blur"></label>
-		  <input type="range" id="blur" min="0" max="50" step="1" data-default="0" value="${filters.blur ?? 0}" style="--progress: ${(filters.blur ?? 0) / 50 * 100}%">
-		  <span>${filters.blur ?? 0}</span>
-		</div>
-		<div class="yttw-video-filter">
-		  <label for="invert" data-text="color_inversion"></label>
-		  <input type="range" id="invert" min="0" max="100" step="1" data-default="0" value="${filters.invert ?? 0}" style="--progress: ${(filters.invert ?? 0) / 100 * 100}%">
-		  <span>${filters.invert ?? 0}</span>
-		</div>
-		<div class="yttw-video-filter">
-		  <label for="sepia" data-text="sepia"></label>
-		  <input type="range" id="sepia" min="0" max="100" step="1" data-default="0" value="${filters.sepia ?? 0}" style="--progress: ${(filters.sepia ?? 0) / 100 * 100}%">
-		  <span>${filters.sepia ?? 0}</span>
-		</div>
-		<div class="yttw-video-filter">
-		  <label for="grayscale" data-text="grayscale"></label>
-		  <input type="range" id="grayscale" min="0" max="100" step="1" data-default="0" value="${filters.grayscale ?? 0}" style="--progress: ${(filters.grayscale ?? 0) / 100 * 100}%">
-		  <span>${filters.grayscale ?? 0}</span>
-		</div>
-		<button data-text="reset"></button>
-		`);
+		const filterRows = [
+			{ id: 'hue-rotate', label: 'hue', min: 0, max: 360, fallback: 0 },
+			{ id: 'saturate', label: 'saturation', min: 0, max: 200, fallback: 100 },
+			{ id: 'brightness', label: 'brightness', min: 0, max: 200, fallback: 100 },
+			{ id: 'contrast', label: 'contrast', min: 0, max: 200, fallback: 100 },
+			{ id: 'blur', label: 'blur', min: 0, max: 50, fallback: 0 },
+			{ id: 'invert', label: 'color_inversion', min: 0, max: 100, fallback: 0 },
+			{ id: 'sepia', label: 'sepia', min: 0, max: 100, fallback: 0 },
+			{ id: 'grayscale', label: 'grayscale', min: 0, max: 100, fallback: 0 }
+		];
+		for (const row of filterRows) {
+			const value = filters[row.id] ?? row.fallback;
+			const wrap = document.createElement('div');
+			wrap.className = 'yttw-video-filter';
+			const label = document.createElement('label');
+			label.htmlFor = row.id;
+			label.dataset.text = row.label;
+			const input = document.createElement('input');
+			input.type = 'range';
+			input.id = row.id;
+			input.min = String(row.min);
+			input.max = String(row.max);
+			input.step = '1';
+			input.dataset.default = String(row.fallback);
+			input.value = String(value);
+			input.style.setProperty('--progress', (Number(value) / row.max * 100) + '%');
+			const span = document.createElement('span');
+			span.textContent = String(value);
+			wrap.append(label, input, span);
+			popup.appendChild(wrap);
+		}
+		const resetButton = document.createElement('button');
+		resetButton.dataset.text = 'reset';
+		popup.appendChild(resetButton);
 
 		for (const el of popup.querySelectorAll('[data-text]')) {
 			ytTweaks.getMessage(el.dataset.text).then(function(strg) {

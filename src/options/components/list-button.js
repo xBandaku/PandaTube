@@ -33,15 +33,20 @@ function openList() {
     list = document.createElement('div');
     list.id = 'list';
     list.setAttribute('tabindex', '-1');
-    list.insertAdjacentHTML('afterbegin', `
-    <button class="close" title="${chrome.i18n.getMessage('close')}" aria-label="${chrome.i18n.getMessage('close')}"></button>
-    <search class="list">
-      <input is="search-box">
-    </search>
-    </div>
-      <div class="listItems">
-    </div>
-    `);
+    const closeButton = document.createElement('button');
+    closeButton.className = 'close';
+    closeButton.title = chrome.i18n.getMessage('close');
+    closeButton.setAttribute('aria-label', chrome.i18n.getMessage('close'));
+
+    const search = document.createElement('search');
+    search.className = 'list';
+    const searchInput = document.createElement('input');
+    searchInput.setAttribute('is', 'search-box');
+    search.appendChild(searchInput);
+
+    const items = document.createElement('div');
+    items.className = 'listItems';
+    list.append(closeButton, search, items);
 
     list.addEventListener('click', function (e) {
         if (e.target.closest('.delete')) {
@@ -79,7 +84,11 @@ function addItem(item, value1, value2) {
 
     else item.appendChild(getTextInput(value2));
 
-    item.insertAdjacentHTML('beforeend', `<button class="tinted delete" title="${chrome.i18n.getMessage('delete')}" aria-label="${chrome.i18n.getMessage('delete')}"></button>`);
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'tinted delete';
+    deleteButton.title = chrome.i18n.getMessage('delete');
+    deleteButton.setAttribute('aria-label', chrome.i18n.getMessage('delete'));
+    item.appendChild(deleteButton);
 
     list.lastElementChild.appendChild(item);
 }

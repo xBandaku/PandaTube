@@ -57,6 +57,8 @@
         let currentCount = '';
         let requestId = 0;
         const cache = Object.create(null);
+        const CACHE_TTL_MS = 10 * 60 * 1000;
+        const CACHE_LIMIT = 64;
 
         ytTweaks.sheet.textContent += `
         .yttw-ryd-count {
@@ -128,11 +130,13 @@
                 return;
             }
 
-            if (cache[videoId]) {
-                currentCount = cache[videoId];
+            const cached = cache[videoId];
+            if (cached && cached.expires > Date.now()) {
+                currentCount = cached.value;
                 renderCount();
                 return;
             }
+            if (cached) delete cache[videoId];
 
             try {
                 const payload = await ytTweaks.fetchCommunityApi(buildVotesUrl(videoId));
@@ -143,7 +147,9 @@
                     return;
                 }
                 currentCount = formatDislikeCount(votes.dislikes);
-                cache[videoId] = currentCount;
+                cache[videoId] = { value: currentCount, expires: Date.now() + CACHE_TTL_MS };
+                const keys = Object.keys(cache);
+                if (keys.length > CACHE_LIMIT) delete cache[keys[0]];
                 renderCount();
             } catch {
                 if (thisRequest != requestId) return;

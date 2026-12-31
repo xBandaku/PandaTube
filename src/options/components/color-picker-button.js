@@ -38,26 +38,23 @@ function openPicker() {
     picker.id = 'colorPicker';
     picker.setAttribute('tabindex', '-1');
 
-    picker.insertAdjacentHTML('afterbegin', `
-    <div style="--trackColor: linear-gradient(to right, ${document.body.dir == 'ltr' ? 'hsl(0, 100%, 50%), hsl(60, 100%, 50%), hsl(120, 100%, 50%), hsl(180, 100%, 50%), hsl(240, 100%, 50%), hsl(300, 100%, 50%), hsl(0, 100%, 50%)' : 'hsl(0, 100%, 50%), hsl(300, 100%, 50%), hsl(240, 100%, 50%), hsl(180, 100%, 50%), hsl(120, 100%, 50%), hsl(60, 100%, 50%), hsl(0, 100%, 50%)'})">
-      <div class="gradient"></div>
-      <input min="0" max="360" type="range">
-    </div>
-    <div>
-      <div class="gradient"></div>
-      <input min="0" max="100" type="range">
-    </div>
-    <div>
-      <div class="gradient"></div>
-      <input min="0" max="100" type="range">
-    </div>
-    <div>
-      <div class="track checker"></div>
-      <div class="gradient"></div>
-      <input min="0" max="1" step="0.01" type="range">
-    </div>
-    <input class="hsla button" type="text" pattern="(\\d+|\\d+\\.\\d+|\\.\\d+), (\\d+|\\d+\\.\\d+|\\.\\d+)%, (\\d+|\\d+\\.\\d+|\\.\\d+)%, (\\d+|\\d+\\.\\d+|\\.\\d+)$" spellcheck="false"></input>
-    `);
+    const hueTrack = document.body.dir == 'ltr'
+        ? 'hsl(0, 100%, 50%), hsl(60, 100%, 50%), hsl(120, 100%, 50%), hsl(180, 100%, 50%), hsl(240, 100%, 50%), hsl(300, 100%, 50%), hsl(0, 100%, 50%)'
+        : 'hsl(0, 100%, 50%), hsl(300, 100%, 50%), hsl(240, 100%, 50%), hsl(180, 100%, 50%), hsl(120, 100%, 50%), hsl(60, 100%, 50%), hsl(0, 100%, 50%)';
+
+    picker.append(
+        colorSliderRow('0', '360', undefined, hueTrack),
+        colorSliderRow('0', '100'),
+        colorSliderRow('0', '100'),
+        colorSliderRow('0', '1', '0.01', undefined, true)
+    );
+
+    const hslaInput = document.createElement('input');
+    hslaInput.className = 'hsla button';
+    hslaInput.type = 'text';
+    hslaInput.pattern = '(\\d+|\\d+\\.\\d+|\\.\\d+), (\\d+|\\d+\\.\\d+|\\.\\d+)%, (\\d+|\\d+\\.\\d+|\\.\\d+)%, (\\d+|\\d+\\.\\d+|\\.\\d+)$';
+    hslaInput.spellcheck = false;
+    picker.appendChild(hslaInput);
 
     picker.addEventListener('input', function (e) {
         e.stopPropagation();
@@ -72,6 +69,25 @@ function openPicker() {
 
     updateUI(button);
     showPopup(picker, button);
+}
+
+function colorSliderRow(min, max, step, trackColor, withChecker) {
+    const row = document.createElement('div');
+    if (trackColor) row.style.setProperty('--trackColor', 'linear-gradient(to right, ' + trackColor + ')');
+    if (withChecker) {
+        const track = document.createElement('div');
+        track.className = 'track checker';
+        row.appendChild(track);
+    }
+    const gradient = document.createElement('div');
+    gradient.className = 'gradient';
+    const input = document.createElement('input');
+    input.min = min;
+    input.max = max;
+    if (step) input.step = step;
+    input.type = 'range';
+    row.append(gradient, input);
+    return row;
 }
 
 let hsl;

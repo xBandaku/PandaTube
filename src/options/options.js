@@ -39,8 +39,31 @@ function load(url, element) {
             return data.text();
         })
         .then(function (data) {
-            element.insertAdjacentHTML('afterbegin', data);
+            prependSanitizedMarkup(element, data);
         });
+}
+
+function prependSanitizedMarkup(element, markup) {
+    const parsed = new DOMParser().parseFromString(String(markup), 'text/html');
+    sanitizeParsedTree(parsed);
+    element.prepend(...parsed.body.childNodes);
+}
+
+function sanitizeParsedTree(root) {
+    const blocked = { SCRIPT: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, LINK: 1, META: 1, BASE: 1 };
+    for (const el of [...root.querySelectorAll('*')]) {
+        if (blocked[el.tagName.toUpperCase()]) {
+            el.remove();
+            continue;
+        }
+        for (const attr of [...el.attributes]) {
+            const name = attr.name.toLowerCase();
+            if (name.startsWith('on') || name == 'srcdoc') el.removeAttribute(attr.name);
+            else if ((name == 'href' || name == 'src' || name == 'xlink:href' || name == 'formaction') && /^\s*javascript:/i.test(attr.value)) {
+                el.removeAttribute(attr.name);
+            }
+        }
+    }
 }
 
 for (const el of document.querySelectorAll(':is([data-text], [text-title], [text-placeholder], [number-title], [aria-label], [title], [placeholder])')) {

@@ -1,4 +1,5 @@
 import { handleExportClick, handleImportText, initPolishPack } from './polish/polish.js';
+import { initShortcutsPack, isShortcutCaptureInput } from './shortcuts.js';
 
 export { openPopups, showPopup, hidePopup };
 
@@ -28,6 +29,7 @@ await load(chrome.runtime.getURL('options/tabs/cleanup.html'), document.getEleme
 await load(chrome.runtime.getURL('options/tabs/themes.html'), document.getElementById('themes'));
 await load(chrome.runtime.getURL('options/tabs/other.html'), document.getElementById('other'));
 await load(chrome.runtime.getURL('options/tabs/community.html'), document.getElementById('community'));
+await load(chrome.runtime.getURL('options/tabs/shortcuts.html'), document.getElementById('shortcuts'));
 await load(chrome.runtime.getURL('options/tabs/custom-code.html'), document.getElementById('custom-code'));
 await load(chrome.runtime.getURL('options/tabs/user-settings.html'), document.getElementById('user-settings'));
 await load(chrome.runtime.getURL('options/tabs/polish.html'), document.getElementById('polish'));
@@ -105,10 +107,15 @@ document.addEventListener('input', function (e) {
         return;
     }
 
+    else if (isShortcutCaptureInput(e.target)) {
+        return;
+    }
+
     else saveSetting(e);
 });
 
 await initPolishPack();
+await initShortcutsPack();
 
 document.addEventListener('focus', function(e) {
     if (openPopups.length && e.target.matches(':focus-visible') && !e.target.closest('.popup')) {
@@ -140,6 +147,10 @@ function restoreSetting(button, setting) {
     }
 
     if (button.type == 'checkbox') button.checked = setting;
+    else if (button.classList?.contains('shortcutCapture')) {
+        button.dataset.binding = setting || '';
+        button.value = setting || '';
+    }
     else button.value = setting.commandMetadata?.webCommandMetadata?.url || setting;
 }
 

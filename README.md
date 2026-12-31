@@ -66,6 +66,7 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Channel blocker and keyword blocker
 - Navigation hotkeys (Home, Subscriptions, Shorts)
 - Video playback hotkeys (Seek, undo seek, change volume, speed and quality, toggle loop)
+- Configurable keyboard shortcuts for speed, Theater mode, SponsorBlock skip, and volume leveling (off by default)
 - Scroll to top hotkey
 - Show back to top button
 - Over 100 YouTube themes

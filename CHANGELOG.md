@@ -9,6 +9,7 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 ## New
 - Privacy policy and GitHub Pages landing page
 - Store submission checklist
+- Configurable keyboard shortcuts for speed, Theater mode, SponsorBlock skip, and volume leveling
 - Quick toggles in the toolbar popup, including a per-site pause-all switch
 - Keyword blocker match modes: substring, whole word, and safe regular expressions
 - Block a channel from a video card with an optional hover button or context menu item

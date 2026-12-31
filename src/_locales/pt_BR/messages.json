@@ -98,6 +98,27 @@
     "key_binder_instruction": {
         "message": "Pressione uma tecla ou combinação para "
     },
+    "enable_keyboard_shortcuts": {
+        "message": "Atalhos de teclado"
+    },
+    "enable_keyboard_shortcuts_option_sub_label": {
+        "message": "Adiciona atalhos extras para velocidade, modo teatro, SponsorBlock e nivelamento de volume. Os atalhos existentes do PandaTube permanecem iguais."
+    },
+    "shortcut_capture_placeholder": {
+        "message": "Pressione uma tecla"
+    },
+    "shortcut_conflict_youtube": {
+        "message": "Esta tecla já é usada pelo YouTube."
+    },
+    "shortcut_conflict_pandatube": {
+        "message": "Esta tecla já é usada por outro atalho do PandaTube."
+    },
+    "reset_keyboard_shortcuts": {
+        "message": "Redefinir atalhos"
+    },
+    "reset_to_defaults": {
+        "message": "Restaurar padrões"
+    },
     "off": {
         "message": "Desativado"
     },
@@ -196,6 +217,12 @@
     },
     "theater_mode": {
         "message": "Modo Teatro"
+    },
+    "shortcut_toggle_theater": {
+        "message": "Alternar modo teatro"
+    },
+    "shortcut_disable_theater": {
+        "message": "Desativar atalho do modo teatro"
     },
     "auto_theater_mode": {
         "message": "Ativar o Modo Teatro automaticamente"
@@ -501,11 +528,29 @@
     "increase_speed": {
         "message": "Aumentar velocidade"
     },
+    "shortcut_speed_up": {
+        "message": "Aumentar velocidade"
+    },
+    "shortcut_disable_speed_up": {
+        "message": "Desativar atalho de aumentar velocidade"
+    },
     "decrease_speed": {
         "message": "Diminuir velocidade"
     },
+    "shortcut_speed_down": {
+        "message": "Diminuir velocidade"
+    },
+    "shortcut_disable_speed_down": {
+        "message": "Desativar atalho de diminuir velocidade"
+    },
     "normal_speed": {
         "message": "Velocidade normal"
+    },
+    "shortcut_speed_reset": {
+        "message": "Redefinir velocidade"
+    },
+    "shortcut_disable_speed_reset": {
+        "message": "Desativar atalho de redefinir velocidade"
     },
     "custom_speed": {
         "message": "Velocidade personalizada"
@@ -867,6 +912,9 @@
     "community": {
         "message": "Comunidade"
     },
+    "keyboard_shortcuts": {
+        "message": "Atalhos de teclado"
+    },
     "sponsorblock": {
         "message": "SponsorBlock"
     },
@@ -917,6 +965,15 @@
     },
     "sb_skipped_segment": {
         "message": "Pulado"
+    },
+    "shortcut_skip_sponsorblock": {
+        "message": "Pular segmento do SponsorBlock"
+    },
+    "shortcut_skip_sponsorblock_option_sub_label": {
+        "message": "Funciona somente quando o SponsorBlock está ativado."
+    },
+    "shortcut_disable_sponsorblock": {
+        "message": "Desativar atalho de pular SponsorBlock"
     },
     "return_youtube_dislike": {
         "message": "Contagem de dislikes do Return YouTube Dislike"
@@ -1047,6 +1104,12 @@
     },
     "volume_leveling_option_sub_label": {
         "message": "Mantém o volume mais consistente entre os vídeos."
+    },
+    "shortcut_toggle_volume_leveling": {
+        "message": "Alternar nivelamento de volume"
+    },
+    "shortcut_disable_volume_leveling": {
+        "message": "Desativar atalho de nivelamento de volume"
     },
     "auto_max_quality": {
         "message": "Usar automaticamente a qualidade mais alta"

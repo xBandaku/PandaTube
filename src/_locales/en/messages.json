@@ -122,6 +122,9 @@
     "opacity": {
         "message": "Opacity"
     },
+    "clear": {
+        "message": "Clear"
+    },
     "blur": {
         "message": "Blur "
     },
@@ -232,6 +235,18 @@
     },
     "automatic_resume": {
         "message": "Automatic resume"
+    },
+    "resume_where_you_left_off": {
+        "message": "Resume where you left off"
+    },
+    "resume_where_you_left_off_option_sub_label": {
+        "message": "Stores playback position on this device and restores it when the video is reopened."
+    },
+    "resume_min_length": {
+        "message": "Minimum video length "
+    },
+    "clear_watch_progress_history": {
+        "message": "Clear saved playback positions"
     },
     "auto_scroll_shorts": {
         "message": "Auto-scroll Shorts"
@@ -400,6 +415,9 @@
     },
     "seconds": {
         "message": "Seconds"
+    },
+    "minutes": {
+        "message": "Minutes"
     },
     "require_holding_key": {
         "message": "Require holding"

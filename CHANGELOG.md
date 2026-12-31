@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
+## Unreleased
+## New
+- Resume where you left off, with a local playback-position history and a clear-history button
+- Hide watched videos continues to use the existing per-feed hide and dim options
+
 ## v2026.12.30
 ## New
 - Automatically enable fullscreen on watch pages

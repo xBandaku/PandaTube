@@ -1,8 +1,15 @@
 export const BACKUP_SCHEMA = 'pandatube-settings';
 export const BACKUP_VERSION = 1;
 export const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
+export const WATCH_PROGRESS_HISTORY_KEY = 'watchProgressHistory';
 
 const BLOCKED_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
+
+export function omitWatchProgressHistory(settings) {
+    const next = cloneJson(settings && isPlainObject(settings) ? settings : {});
+    delete next[WATCH_PROGRESS_HISTORY_KEY];
+    return next;
+}
 
 export function isPlainObject(value) {
     return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -67,7 +74,7 @@ export function createBackup(settings, extras = {}) {
         schema: BACKUP_SCHEMA,
         version: BACKUP_VERSION,
         exportedAt: extras.exportedAt || new Date().toISOString(),
-        settings: cloneJson(settings && isPlainObject(settings) ? settings : {})
+        settings: omitWatchProgressHistory(settings)
     };
 }
 

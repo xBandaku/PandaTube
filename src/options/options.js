@@ -1,4 +1,5 @@
 import { handleExportClick, handleImportText, initPolishPack } from './polish/polish.js';
+import { listenForOptionStorageChanges } from './live-sync.js';
 import { initShortcutsPack, isShortcutCaptureInput } from './shortcuts.js';
 
 export { openPopups, showPopup, hidePopup };
@@ -93,6 +94,8 @@ if (globalThis.pandaTubeKeywordMatch?.keywordListNeedsMigration(storedSettings.b
 for (const key in storedSettings) {
     restoreSetting(document.getElementById(key), storedSettings[key]);
 }
+
+listenForOptionStorageChanges(chrome, document, restoreSetting);
 
 document.addEventListener('click', function (e) {
     let button;

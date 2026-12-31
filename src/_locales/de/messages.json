@@ -212,6 +212,9 @@
     "auto_fullscreen": {
         "message": "Vollbild automatisch aktivieren"
     },
+    "popup_auto_fullscreen": {
+        "message": "Vollbild automatisch"
+    },
     "auto_fullscreen_option_sub_label": {
         "message": "Aktiviert beim Abspielen eines Videos den Vollbildmodus, sofern der Browser dies erlaubt. Bei Bedarf mit dem Player interagieren, um es erneut zu versuchen."
     },

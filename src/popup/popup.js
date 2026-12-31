@@ -8,6 +8,7 @@ export const FEATURE_TOGGLES = [
     { id: 'returnYoutubeDislike', label: 'popup_return_youtube_dislike' },
     { id: 'autoMaxQuality', label: 'popup_auto_max_quality' },
     { id: 'volumeLeveling', label: 'popup_volume_leveling' },
+    { id: 'autoFullscreen', label: 'popup_auto_fullscreen' },
     { id: 'autoTheaterMode', label: 'popup_auto_theater' }
 ];
 

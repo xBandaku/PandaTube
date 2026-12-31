@@ -11,7 +11,7 @@ const {
 const { bootPopup, checkbox, readSrc, toggleCheckbox } = require('./helpers/popup');
 
 describe('popup quick toggles', function () {
-    it('exposes the requested feature keys and leaves autoFullscreen off the popup', function () {
+    it('exposes the requested feature keys including autoFullscreen', function () {
         assert.deepEqual(LIVE_TOGGLE_IDS, [
             'hideShortsEverywhere',
             'channelBlocker',
@@ -20,10 +20,11 @@ describe('popup quick toggles', function () {
             'returnYoutubeDislike',
             'autoMaxQuality',
             'volumeLeveling',
+            'autoFullscreen',
             'autoTheaterMode'
         ]);
-        assert.equal(LIVE_TOGGLE_IDS.includes('autoFullscreen'), false);
-        assert.equal(readSrc('popup/popup.html').includes('autoFullscreen'), false);
+        assert.equal(LIVE_TOGGLE_IDS.includes('autoFullscreen'), true);
+        assert.equal(readSrc('popup/popup.html').includes('id="autoFullscreen"'), true);
         assert.equal(readSrc('options/tabs/player.html').includes('id="autoFullscreen"'), true);
     });
 
@@ -36,6 +37,7 @@ describe('popup quick toggles', function () {
             returnYoutubeDislike: true,
             autoMaxQuality: true,
             volumeLeveling: false,
+            autoFullscreen: true,
             autoTheaterMode: true
         });
 
@@ -46,6 +48,7 @@ describe('popup quick toggles', function () {
         assert.equal(checkbox(document, 'returnYoutubeDislike').checked, true);
         assert.equal(checkbox(document, 'autoMaxQuality').checked, true);
         assert.equal(checkbox(document, 'volumeLeveling').checked, false);
+        assert.equal(checkbox(document, 'autoFullscreen').checked, true);
         assert.equal(checkbox(document, 'autoTheaterMode').checked, true);
         assert.equal(checkbox(document, 'pauseAll').checked, false);
     });
@@ -62,8 +65,8 @@ describe('popup quick toggles', function () {
         }
 
         assert.deepEqual(featureWrite('hideShortsEverywhere', true), { hideShortsEverywhere: true });
+        assert.deepEqual(featureWrite('autoFullscreen', true), { autoFullscreen: true });
         assert.equal(featureWrite('pausedSites', true), null);
-        assert.equal(featureWrite('autoFullscreen', true), null);
     });
 
     it('does not invent duplicate feature keys', function () {

@@ -212,6 +212,9 @@
     "auto_fullscreen": {
         "message": "Automatically enable fullscreen"
     },
+    "popup_auto_fullscreen": {
+        "message": "Auto fullscreen"
+    },
     "auto_fullscreen_option_sub_label": {
         "message": "Enter fullscreen on video playback when the browser allows it. If needed, interact with the player to retry."
     },

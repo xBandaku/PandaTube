@@ -466,3 +466,27 @@ textarea {
     box-sizing: border-box;
     outline: none;
 }
+
+input.shortcutCapture {
+    min-width: 140px;
+    max-width: 220px;
+    border: none;
+    background: var(--btn-bg);
+    color: inherit;
+    font: inherit;
+    text-align: end;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+p.shortcutConflict {
+    margin: 0;
+    padding: 0 var(--spacing-2x) var(--spacing);
+    color: var(--red);
+    font-size: .85rem;
+}
+
+p.shortcutConflict.hidden {
+    display: none;
+}

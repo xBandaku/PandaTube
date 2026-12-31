@@ -29,6 +29,7 @@
       ],
       "js": [
         "main.js",
+        "shortcuts-core.js",
         "tweaks/themes.js",
         "tweaks/video-grid.js",
         "tweaks/homepage.js",
@@ -49,7 +50,8 @@
         "tweaks/cleanup-keyword-blocker.js",
         "tweaks/community.js",
         "tweaks/sponsorblock.js",
-        "tweaks/return-youtube-dislike.js"
+        "tweaks/return-youtube-dislike.js",
+        "tweaks/keyboard-shortcuts.js"
       ],
       "all_frames": true,
       "world": "MAIN"

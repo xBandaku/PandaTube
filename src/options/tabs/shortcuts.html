@@ -1,0 +1,66 @@
+<section>
+  <label>
+    <span data-text="enable_keyboard_shortcuts"><span class="subLabel" data-text="enable_keyboard_shortcuts_option_sub_label"></span></span>
+    <input type="checkbox" id="enableKeyboardShortcuts">
+  </label>
+  <div class="expandable">
+    <label>
+      <span data-text="shortcut_speed_up"></span>
+      <input type="text" class="shortcutCapture" id="shortcutSpeedUp" value="AltLeft+Equal" readonly>
+    </label>
+    <label>
+      <span data-text="shortcut_disable_speed_up"></span>
+      <button type="button" class="shortcutDisable" data-shortcut="shortcutSpeedUp" data-text="disable"></button>
+    </label>
+    <p class="shortcutConflict hidden" data-for="shortcutSpeedUp"></p>
+    <label>
+      <span data-text="shortcut_speed_down"></span>
+      <input type="text" class="shortcutCapture" id="shortcutSpeedDown" value="AltLeft+Minus" readonly>
+    </label>
+    <label>
+      <span data-text="shortcut_disable_speed_down"></span>
+      <button type="button" class="shortcutDisable" data-shortcut="shortcutSpeedDown" data-text="disable"></button>
+    </label>
+    <p class="shortcutConflict hidden" data-for="shortcutSpeedDown"></p>
+    <label>
+      <span data-text="shortcut_speed_reset"></span>
+      <input type="text" class="shortcutCapture" id="shortcutSpeedReset" value="AltLeft+Digit0" readonly>
+    </label>
+    <label>
+      <span data-text="shortcut_disable_speed_reset"></span>
+      <button type="button" class="shortcutDisable" data-shortcut="shortcutSpeedReset" data-text="disable"></button>
+    </label>
+    <p class="shortcutConflict hidden" data-for="shortcutSpeedReset"></p>
+    <label>
+      <span data-text="shortcut_toggle_theater"></span>
+      <input type="text" class="shortcutCapture" id="shortcutToggleTheater" value="AltLeft+KeyT" readonly>
+    </label>
+    <label>
+      <span data-text="shortcut_disable_theater"></span>
+      <button type="button" class="shortcutDisable" data-shortcut="shortcutToggleTheater" data-text="disable"></button>
+    </label>
+    <p class="shortcutConflict hidden" data-for="shortcutToggleTheater"></p>
+    <label>
+      <span data-text="shortcut_skip_sponsorblock"><span class="subLabel" data-text="shortcut_skip_sponsorblock_option_sub_label"></span></span>
+      <input type="text" class="shortcutCapture" id="shortcutSkipSponsorBlock" value="AltLeft+KeyS" readonly>
+    </label>
+    <label>
+      <span data-text="shortcut_disable_sponsorblock"></span>
+      <button type="button" class="shortcutDisable" data-shortcut="shortcutSkipSponsorBlock" data-text="disable"></button>
+    </label>
+    <p class="shortcutConflict hidden" data-for="shortcutSkipSponsorBlock"></p>
+    <label>
+      <span data-text="shortcut_toggle_volume_leveling"></span>
+      <input type="text" class="shortcutCapture" id="shortcutToggleVolumeLeveling" value="AltLeft+KeyV" readonly>
+    </label>
+    <label>
+      <span data-text="shortcut_disable_volume_leveling"></span>
+      <button type="button" class="shortcutDisable" data-shortcut="shortcutToggleVolumeLeveling" data-text="disable"></button>
+    </label>
+    <p class="shortcutConflict hidden" data-for="shortcutToggleVolumeLeveling"></p>
+    <label>
+      <span data-text="reset_keyboard_shortcuts"></span>
+      <button type="button" id="resetKeyboardShortcuts" data-text="reset_to_defaults"></button>
+    </label>
+  </div>
+</section>

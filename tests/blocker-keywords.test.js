@@ -44,6 +44,8 @@ test('whole word matching is Unicode-aware and ignores substrings inside words',
 
     assert.equal(keywordMatch.titleMatchesKeywords('Café catálogo', [{ text: 'cat', mode: 'word' }]), false);
     assert.equal(keywordMatch.titleMatchesKeywords('Ein süßes Käsekuchen Rezept', [{ text: 'Käsekuchen', mode: 'word' }]), true);
+    assert.equal(keywordMatch.titleMatchesKeywords('cafe\u0301house', [{ text: 'cafe', mode: 'word' }]), false);
+    assert.equal(keywordMatch.titleMatchesKeywords('cafe\u0301 latte', [{ text: 'café', mode: 'word' }]), true);
 });
 
 test('regex matching hides titles and skips invalid or nested patterns', async () => {
@@ -67,6 +69,7 @@ test('regex matching hides titles and skips invalid or nested patterns', async (
 test('regex validation rejects long, invalid, nested, and excess patterns', () => {
     assert.equal(keywordMatch.compileSafeRegex('(').error, 'invalid_regex');
     assert.equal(keywordMatch.compileSafeRegex('(a+)+').error, 'nested_quantifiers');
+    assert.equal(keywordMatch.compileSafeRegex('(a|aa)+$').error, 'nested_quantifiers');
     assert.equal(keywordMatch.compileSafeRegex('a'.repeat(keywordMatch.MAX_PATTERN_LENGTH + 1)).error, 'too_long');
     assert.equal(keywordMatch.compileSafeRegex('news|prank').ok, true);
 
@@ -82,8 +85,29 @@ test('regex validation rejects long, invalid, nested, and excess patterns', () =
 test('a bad regex never throws while matching a title', () => {
     assert.equal(keywordMatch.titleMatchesKeywords('Weekly news recap', [
         { text: '(', mode: 'regex' },
-        { text: '(a+)+$', mode: 'regex' }
+        { text: '(a+)+$', mode: 'regex' },
+        { text: '(a|aa)+$', mode: 'regex' }
     ]), false);
+});
+
+test('invalid regexes do not consume the runtime regex cap', () => {
+    const list = [
+        ...Array.from({ length: keywordMatch.MAX_REGEX_PATTERNS }, (_, i) => ({
+            text: '(' + i,
+            mode: 'regex'
+        })),
+        { text: 'news', mode: 'regex' }
+    ];
+    assert.equal(keywordMatch.titleMatchesKeywords('Weekly news recap', list), true);
+});
+
+test('regex deduplication keeps case-sensitive patterns distinct', () => {
+    const migrated = keywordMatch.migrateKeywordList([
+        { text: '\\p{L}', mode: 'regex' },
+        { text: '\\P{L}', mode: 'regex' }
+    ]);
+    assert.equal(migrated.length, 2);
+    assert.equal(keywordMatch.titleMatchesKeywords('123', migrated), true);
 });
 
 test('keyword match locale strings exist near the cleanup keys', () => {

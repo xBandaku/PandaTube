@@ -14,7 +14,9 @@
         for (const item of list) {
             const entry = normalizeKeywordEntry(item);
             if (!entry) continue;
-            const key = entry.mode + '\0' + entry.text.toLowerCase();
+            const key = entry.mode === 'regex'
+                ? entry.mode + '\0' + entry.text
+                : entry.mode + '\0' + entry.text.toLowerCase();
             if (seen.has(key)) continue;
             seen.add(key);
             entries.push(entry);
@@ -87,7 +89,9 @@
         const source = String(pattern || '');
         if (!source) return { ok: false, error: 'empty' };
         if (source.length > MAX_PATTERN_LENGTH) return { ok: false, error: 'too_long' };
-        if (hasNestedQuantifiers(source)) return { ok: false, error: 'nested_quantifiers' };
+        if (hasNestedQuantifiers(source) || hasQuantifiedAlternation(source)) {
+            return { ok: false, error: 'nested_quantifiers' };
+        }
 
         try {
             return { ok: true, regex: new RegExp(source, 'iu') };
@@ -163,8 +167,72 @@
         return /^\{\d+(,\d*)?\}/.test(pattern.slice(index));
     }
 
+    function hasQuantifiedAlternation(pattern) {
+        const groupHasAlternation = [false];
+        let i = 0;
+
+        while (i < pattern.length) {
+            const char = pattern[i];
+
+            if (char === '\\') {
+                i += 2;
+                continue;
+            }
+
+            if (char === '[') {
+                i++;
+                while (i < pattern.length && pattern[i] !== ']') {
+                    if (pattern[i] === '\\') i++;
+                    i++;
+                }
+                i++;
+                continue;
+            }
+
+            if (char === '(') {
+                groupHasAlternation.push(false);
+                i++;
+                if (pattern[i] === '?') {
+                    i++;
+                    if (pattern[i] === ':' || pattern[i] === '=' || pattern[i] === '!') i++;
+                    else if (pattern[i] === '<') {
+                        i++;
+                        if (pattern[i] === '=' || pattern[i] === '!') i++;
+                        else while (i < pattern.length && pattern[i] !== '>') i++;
+                        if (pattern[i] === '>') i++;
+                    }
+                }
+                continue;
+            }
+
+            if (char === '|') {
+                if (groupHasAlternation.length) groupHasAlternation[groupHasAlternation.length - 1] = true;
+                i++;
+                continue;
+            }
+
+            if (char === ')') {
+                const innerAlternation = groupHasAlternation.pop() || false;
+                if (innerAlternation && isQuantifierAt(pattern, i + 1)) return true;
+                if (innerAlternation && groupHasAlternation.length) {
+                    groupHasAlternation[groupHasAlternation.length - 1] = true;
+                }
+                i++;
+                continue;
+            }
+
+            i++;
+        }
+
+        return false;
+    }
+
     function escapeRegExp(value) {
         return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function normalizeForWordMatch(value) {
+        return String(value || '').normalize('NFC');
     }
 
     function compileKeywordMatcher(entry) {
@@ -184,11 +252,12 @@
         if (normalized.mode === 'word') {
             if (normalized.text.length > MAX_KEYWORD_LENGTH) return null;
             try {
-                const regex = new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRegExp(normalized.text)}(?![\\p{L}\\p{N}_])`, 'iu');
+                const keyword = normalizeForWordMatch(normalized.text);
+                const regex = new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${escapeRegExp(keyword)}(?![\\p{L}\\p{N}\\p{M}_])`, 'iu');
                 return {
                     entry: normalized,
                     test(title) {
-                        return safeRegexTest(regex, title);
+                        return safeRegexTest(regex, normalizeForWordMatch(title));
                     }
                 };
             } catch {
@@ -211,12 +280,13 @@
         let regexCount = 0;
 
         for (const entry of migrateKeywordList(list)) {
+            const matcher = compileKeywordMatcher(entry);
+            if (!matcher) continue;
             if (entry.mode === 'regex') {
                 if (regexCount >= MAX_REGEX_PATTERNS) continue;
                 regexCount++;
             }
-            const matcher = compileKeywordMatcher(entry);
-            if (matcher) matchers.push(matcher);
+            matchers.push(matcher);
         }
 
         return matchers;
@@ -265,6 +335,7 @@
         validateKeywordList,
         compileSafeRegex,
         hasNestedQuantifiers,
+        hasQuantifiedAlternation,
         compileKeywordMatcher,
         compileKeywordMatchers,
         titleMatchesKeywords,

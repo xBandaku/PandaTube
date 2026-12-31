@@ -200,6 +200,9 @@
     "auto_theater_mode": {
         "message": "Ativar o Modo Teatro automaticamente"
     },
+    "popup_auto_theater": {
+        "message": "Teatro automático"
+    },
     "player_height": {
         "message": "Altura do player"
     },
@@ -891,6 +894,9 @@
     "sponsorblock": {
         "message": "SponsorBlock"
     },
+    "popup_sponsorblock": {
+        "message": "SponsorBlock"
+    },
     "sb_action_skip": {
         "message": "Pular"
     },
@@ -939,6 +945,9 @@
     "return_youtube_dislike": {
         "message": "Contagem de dislikes do Return YouTube Dislike"
     },
+    "popup_return_youtube_dislike": {
+        "message": "Return YouTube Dislike"
+    },
     "community_attribution": {
         "message": "Atribuição"
     },
@@ -968,6 +977,18 @@
     },
     "enable_pandatube_ui_theme_sub_label": {
         "message": "Usar o visual PandaTube nesta página de opções e no popup"
+    },
+    "popup_quick_toggles": {
+        "message": "Atalhos rápidos"
+    },
+    "popup_pause_all": {
+        "message": "Pausar tudo neste site"
+    },
+    "popup_reload_hint": {
+        "message": "Recarregue as abas abertas do YouTube para concluir esta alteração."
+    },
+    "popup_open_options": {
+        "message": "Abrir todas as opções"
     },
     "pandatube_accent_color": {
         "message": "Cor de destaque"
@@ -1051,6 +1072,9 @@
     "volume_leveling": {
         "message": "Nivelamento de volume"
     },
+    "popup_volume_leveling": {
+        "message": "Nivelamento de volume"
+    },
     "volume_leveling_option_sub_label": {
         "message": "Mantém o volume mais consistente entre os vídeos."
     },
@@ -1062,6 +1086,9 @@
     },
     "auto_max_quality": {
         "message": "Usar automaticamente a qualidade mais alta"
+    },
+    "popup_auto_max_quality": {
+        "message": "Qualidade máxima automática"
     },
     "auto_max_quality_option_sub_label": {
         "message": "Seleciona a qualidade mais alta disponível. Se uma qualidade de vídeo padrão também estiver definida, esse padrão será usado."
@@ -1078,10 +1105,16 @@
     "hide_shorts_everywhere": {
         "message": "Ocultar Shorts em todo lugar"
     },
+    "popup_hide_shorts_everywhere": {
+        "message": "Ocultar Shorts em todo lugar"
+    },
     "hide_shorts_everywhere_option_sub_label": {
         "message": "Oculta Shorts no feed inicial, na pesquisa, nas inscrições, na barra lateral, nas abas do canal e nas prateleiras."
     },
     "channel_blocker": {
+        "message": "Bloqueio de canais"
+    },
+    "popup_channel_blocker": {
         "message": "Bloqueio de canais"
     },
     "channel_blocker_option_sub_label": {
@@ -1095,6 +1128,12 @@
     },
     "keyword_blocker": {
         "message": "Bloqueio de palavras-chave"
+    },
+    "popup_keyword_blocker": {
+        "message": "Bloqueio de palavras-chave"
+    },
+    "popup_channel_and_keyword_blockers": {
+        "message": "Bloqueio de canais e palavras-chave"
     },
     "keyword_blocker_option_sub_label": {
         "message": "Oculta vídeos cujos títulos correspondem a palavras-chave bloqueadas."

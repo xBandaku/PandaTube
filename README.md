@@ -75,6 +75,7 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Return YouTube Dislike counts (off by default)
 - Export and import settings as a versioned JSON file
 - PandaTube theme for the options page and popup, with a custom accent color
+- Quick toggles in the toolbar popup, including a per-site pause-all switch
 
 ## Community APIs and attribution
 

@@ -11,7 +11,7 @@ const {
 const { bootPopup, checkbox, readSrc, toggleCheckbox } = require('./helpers/popup');
 
 describe('popup quick toggles', function () {
-    it('exposes the requested feature keys and skips autoFullscreen on main', function () {
+    it('exposes the requested feature keys and leaves autoFullscreen off the popup', function () {
         assert.deepEqual(LIVE_TOGGLE_IDS, [
             'hideShortsEverywhere',
             'channelBlocker',
@@ -24,7 +24,7 @@ describe('popup quick toggles', function () {
         ]);
         assert.equal(LIVE_TOGGLE_IDS.includes('autoFullscreen'), false);
         assert.equal(readSrc('popup/popup.html').includes('autoFullscreen'), false);
-        assert.equal(readSrc('options/tabs/player.html').includes('id="autoFullscreen"'), false);
+        assert.equal(readSrc('options/tabs/player.html').includes('id="autoFullscreen"'), true);
     });
 
     it('reads the same storage keys as the options page', async function () {

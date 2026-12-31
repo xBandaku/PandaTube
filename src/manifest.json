@@ -11,8 +11,12 @@
     "128": "icons/icon-128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "contextMenus"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "host_permissions": [
     "https://sponsor.ajay.app/*",
     "https://returnyoutubedislikeapi.com/*"
@@ -30,6 +34,7 @@
       "js": [
         "main.js",
         "shortcuts-core.js",
+        "keyword-match.js",
         "tweaks/themes.js",
         "tweaks/video-grid.js",
         "tweaks/homepage.js",
@@ -40,6 +45,7 @@
         "tweaks/auto-max-quality.js",
         "tweaks/volume-leveling.js",
         "tweaks/auto-theater-mode.js",
+        "tweaks/watch-progress.js",
         "tweaks/watch-page.js",
         "tweaks/search-page.js",
         "tweaks/header-bar.js",
@@ -62,8 +68,10 @@
         "https://www.youtube.com/*"
       ],
       "js": [
+        "keyword-match.js",
         "storage.js",
-        "community-api.js"
+        "community-api.js",
+        "blocker-bridge.js"
       ],
       "all_frames": true
     }

@@ -9,10 +9,6 @@ A collection of tweaks for hiding Shorts, disabling 'Video paused. Continue watc
 
 Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 
-<!-- TODO: PandaTube Firefox Add-ons URL -->
-<!-- TODO: PandaTube Chrome Web Store URL -->
-<!-- TODO: PandaTube Edge Add-ons URL -->
-
 ## Install
 
 PandaTube is installed manually from the zip files on the [v2026.12.31 release](https://github.com/xBandaku/PandaTube/releases/tag/v2026.12.31). It is not published on a browser extension store.

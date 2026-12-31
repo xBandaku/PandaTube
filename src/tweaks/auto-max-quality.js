@@ -30,7 +30,8 @@ ytTweaks.autoMaxQualityHelpers = {
 };
 
 ytTweaks.tweaks.push(function (settings) {
-	if (!settings.autoMaxQuality) {
+	const perChannel = !!settings.perChannelPlayback;
+	if (!settings.autoMaxQuality && !perChannel) {
 		ytTweaks.autoMaxQuality?.storageChanged();
 		delete ytTweaks.autoMaxQuality;
 		return;
@@ -43,12 +44,20 @@ ytTweaks.tweaks.push(function (settings) {
 		return;
 	}
 
-	const cap = settings.autoMaxQualityCap || '';
+	const helpers = ytTweaks.perChannelPlaybackHelpers;
 	let tries = 0;
 	let timer;
 
 	function getPlayer() {
 		return document.getElementById('movie_player');
+	}
+
+	function currentCap() {
+		if (!helpers || !perChannel) return settings.autoMaxQualityCap || '';
+		const resolved = helpers.resolveQuality(settings, helpers.getChannel());
+		if (resolved.channelQuality) return null;
+		if (!settings.autoMaxQuality && !resolved.channelCap) return null;
+		return resolved.cap;
 	}
 
 	function applyQuality() {
@@ -57,6 +66,9 @@ ytTweaks.tweaks.push(function (settings) {
 		const player = getPlayer();
 		if (!player?.getAvailableQualityLevels || !player.setPlaybackQualityRange) return false;
 		if (player.classList?.contains('ad-showing') || String(player.className || '').includes('ad-showing')) return false;
+
+		const cap = currentCap();
+		if (cap == null) return true;
 
 		const available = player.getAvailableQualityLevels() || [];
 		const quality = ytTweaks.autoMaxQualityHelpers.pickMaxQuality(available, cap);
@@ -83,7 +95,7 @@ ytTweaks.tweaks.push(function (settings) {
 	document.addEventListener('playing', scheduleApply, true);
 
 	ytTweaks.autoMaxQuality = {
-		get cap() { return cap; },
+		get cap() { return currentCap() ?? (settings.autoMaxQualityCap || ''); },
 		applyQuality,
 		storageChanged() {
 			clearTimeout(timer);

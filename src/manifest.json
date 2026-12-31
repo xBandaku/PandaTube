@@ -36,6 +36,7 @@
         "tweaks/channel-page.js",
         "tweaks/player.js",
         "tweaks/channel-playback-speed.js",
+        "tweaks/per-channel-playback.js",
         "tweaks/auto-max-quality.js",
         "tweaks/volume-leveling.js",
         "tweaks/auto-theater-mode.js",

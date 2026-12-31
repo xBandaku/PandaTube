@@ -287,6 +287,7 @@ function addBuiltinCatalogKeys(catalog) {
     catalog.pandaTubeAccentColor = 'string';
     catalog.ylspPage = 'endpoint';
     catalog.videoFilters = 'filters';
+    catalog.perChannelOverrides = 'filters';
 }
 
 function readAttr(attrs, name) {

@@ -492,6 +492,30 @@
     "set_channel_speed": {
         "message": "Set channel speed"
     },
+    "set_channel_playback": {
+        "message": "Set channel playback"
+    },
+    "saved_per_channel_overrides": {
+        "message": "Saved per-channel overrides"
+    },
+    "clear_channel_override": {
+        "message": "Clear channel override"
+    },
+    "save_channel_override": {
+        "message": "Save"
+    },
+    "use_global_setting": {
+        "message": "Use global setting"
+    },
+    "no_channel_overrides": {
+        "message": "No channel overrides"
+    },
+    "per_channel_quality": {
+        "message": "Channel quality"
+    },
+    "per_channel_quality_cap": {
+        "message": "Channel quality cap"
+    },
     "left_click": {
         "message": "Left-click"
     },
@@ -994,11 +1018,23 @@
     "remember_channel_speed_option_sub_label": {
         "message": "Saves the speed you choose on a channel and restores it the next time you watch that channel. Other channels use the global default."
     },
+    "per_channel_playback": {
+        "message": "Per-channel quality and volume leveling"
+    },
+    "per_channel_playback_option_sub_label": {
+        "message": "Lets each channel override quality, the quality cap, and volume leveling. Channels without an override keep the global settings. Off by default."
+    },
     "volume_leveling": {
         "message": "Volume leveling"
     },
     "volume_leveling_option_sub_label": {
         "message": "Keeps loudness more consistent across videos."
+    },
+    "volume_leveling_target": {
+        "message": "Target loudness"
+    },
+    "per_channel_leveling_on": {
+        "message": "On"
     },
     "auto_max_quality": {
         "message": "Automatically use the highest quality"

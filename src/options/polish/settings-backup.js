@@ -38,7 +38,7 @@ export function catalogFromHtml(html) {
 
         const is = readAttr(attrs, 'is');
         if (is === 'select-button' || is === 'color-picker' || is === 'set-hotkey') catalog[id] = 'string';
-        else if (is === 'list-button') catalog[id] = 'list';
+        else if (is === 'list-button') catalog[id] = id === 'blockedKeywords' ? 'keywordList' : 'list';
     }
 
     addBuiltinCatalogKeys(catalog);
@@ -56,18 +56,20 @@ export function catalogFromDocument(root = document) {
         else if (el.matches('input[type="number"], input[is="number-box"]')) catalog[el.id] = 'number';
         else if (el.matches('textarea, input[type="text"]')) catalog[el.id] = el.id === 'ylspPage' ? 'endpoint' : 'string';
         else if (el.matches('[is="select-button"], [is="color-picker"], [is="set-hotkey"]')) catalog[el.id] = 'string';
-        else if (el.matches('[is="list-button"]')) catalog[el.id] = 'list';
+        else if (el.matches('[is="list-button"]')) catalog[el.id] = el.id === 'blockedKeywords' ? 'keywordList' : 'list';
     }
 
     return catalog;
 }
 
 export function createBackup(settings, extras = {}) {
+    const cloned = cloneJson(settings && isPlainObject(settings) ? settings : {});
     return {
         schema: BACKUP_SCHEMA,
         version: BACKUP_VERSION,
         exportedAt: extras.exportedAt || new Date().toISOString(),
-        settings: cloneJson(settings && isPlainObject(settings) ? settings : {})
+        settings: cloned,
+        blockLists: extractBlockLists(cloned)
     };
 }
 
@@ -140,7 +142,7 @@ function extractSettings(data) {
     if (isPlainObject(data.settings)) {
         return {
             ok: true,
-            settings: data.settings,
+            settings: mergeBlockLists(data.settings, data.blockLists),
             meta: {
                 schema: typeof data.schema === 'string' ? data.schema : BACKUP_SCHEMA,
                 version: typeof data.version === 'number' ? data.version : BACKUP_VERSION,
@@ -153,7 +155,7 @@ function extractSettings(data) {
 
     return {
         ok: true,
-        settings: data,
+        settings: mergeBlockLists(data, data.blockLists),
         meta: {
             schema: null,
             version: null,
@@ -247,6 +249,10 @@ function coerceValue(expected, value) {
         return { ok: false };
     }
 
+    if (expected === 'keywordList') {
+        return coerceKeywordList(value);
+    }
+
     return isJsonSafe(value) ? { ok: true, value: cloneJson(value) } : { ok: false };
 }
 
@@ -287,6 +293,42 @@ function addBuiltinCatalogKeys(catalog) {
     catalog.pandaTubeAccentColor = 'string';
     catalog.ylspPage = 'endpoint';
     catalog.videoFilters = 'filters';
+}
+
+function extractBlockLists(settings) {
+    const lists = {};
+    if (Array.isArray(settings.blockedChannels)) lists.blockedChannels = cloneJson(settings.blockedChannels);
+    if (Array.isArray(settings.blockedKeywords)) lists.blockedKeywords = cloneJson(settings.blockedKeywords);
+    return lists;
+}
+
+function mergeBlockLists(settings, blockLists) {
+    const next = isPlainObject(settings) ? { ...settings } : {};
+    if (!isPlainObject(blockLists)) return next;
+    if (!('blockedChannels' in next) && 'blockedChannels' in blockLists) next.blockedChannels = blockLists.blockedChannels;
+    if (!('blockedKeywords' in next) && 'blockedKeywords' in blockLists) next.blockedKeywords = blockLists.blockedKeywords;
+    return next;
+}
+
+function coerceKeywordList(value) {
+    if (typeof value === 'string') return { ok: true, value };
+    if (!Array.isArray(value)) return { ok: false };
+
+    const entries = [];
+    for (const item of value) {
+        if (typeof item === 'string') {
+            entries.push(item);
+            continue;
+        }
+        if (!isPlainObject(item)) return { ok: false };
+        const text = item.text ?? item.keyword ?? item.pattern;
+        if (typeof text !== 'string') return { ok: false };
+        const mode = item.mode == null ? 'substring' : item.mode;
+        if (mode !== 'substring' && mode !== 'word' && mode !== 'regex') return { ok: false };
+        entries.push({ text, mode });
+    }
+
+    return { ok: true, value: entries };
 }
 
 function readAttr(attrs, name) {

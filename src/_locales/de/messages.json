@@ -1044,5 +1044,56 @@
     },
     "keyword": {
         "message": "Stichwort"
+    },
+    "blocked_keywords_option_sub_label": {
+        "message": "Jedes Stichwort kann als Teilzeichenfolge, ganzes Wort oder regulärer Ausdruck gelten."
+    },
+    "keyword_match_mode": {
+        "message": "Vergleichsmodus"
+    },
+    "keyword_match_substring": {
+        "message": "Teilzeichenfolge"
+    },
+    "keyword_match_word": {
+        "message": "Ganzes Wort"
+    },
+    "keyword_match_regex": {
+        "message": "Regex"
+    },
+    "keyword_error_empty": {
+        "message": "Gib ein Stichwort oder Muster ein."
+    },
+    "keyword_error_too_long": {
+        "message": "Dieses Muster ist zu lang."
+    },
+    "keyword_error_invalid_regex": {
+        "message": "Dieser reguläre Ausdruck ist ungültig."
+    },
+    "keyword_error_nested_quantifiers": {
+        "message": "Dieser reguläre Ausdruck verwendet verschachtelte Wiederholungen und kann die Seite einfrieren."
+    },
+    "keyword_error_too_many_regex": {
+        "message": "Zu viele reguläre Ausdrücke. Entferne einen, bevor du einen weiteren hinzufügst."
+    },
+    "channel_blocker_hover_button": {
+        "message": "Sperren-Schaltfläche auf Videokarten"
+    },
+    "channel_blocker_hover_button_sub_label": {
+        "message": "Zeigt eine Sperren-Schaltfläche, wenn du mit der Maus über eine Videokarte fährst."
+    },
+    "channel_blocker_context_menu": {
+        "message": "Kanal über das Kontextmenü sperren"
+    },
+    "channel_blocker_context_menu_sub_label": {
+        "message": "Fügt „Diesen Kanal sperren“ zum Browser-Kontextmenü auf YouTube hinzu."
+    },
+    "block_this_channel": {
+        "message": "Diesen Kanal sperren"
+    },
+    "channel_blocked_feedback": {
+        "message": "{channel} gesperrt"
+    },
+    "undo": {
+        "message": "Rückgängig"
     }
 }

@@ -23,10 +23,14 @@ function loadTweak(relativePath, extras = {}) {
         document: extras.document,
         window: extras.window,
         MutationObserver: extras.MutationObserver || extras.window?.MutationObserver,
+        CustomEvent: extras.CustomEvent || extras.window?.CustomEvent,
         URL,
         setTimeout,
-        console
+        clearTimeout,
+        console,
+        pandaTubeKeywordMatch: extras.pandaTubeKeywordMatch
     };
+    context.globalThis = context;
     vm.runInNewContext(readSrc(relativePath), context);
     return ytTweaks;
 }

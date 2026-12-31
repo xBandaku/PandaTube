@@ -1044,5 +1044,56 @@
     },
     "keyword": {
         "message": "Keyword"
+    },
+    "blocked_keywords_option_sub_label": {
+        "message": "Each keyword can match as a substring, a whole word, or a regular expression."
+    },
+    "keyword_match_mode": {
+        "message": "Match mode"
+    },
+    "keyword_match_substring": {
+        "message": "Substring"
+    },
+    "keyword_match_word": {
+        "message": "Whole word"
+    },
+    "keyword_match_regex": {
+        "message": "Regex"
+    },
+    "keyword_error_empty": {
+        "message": "Enter a keyword or pattern."
+    },
+    "keyword_error_too_long": {
+        "message": "This pattern is too long."
+    },
+    "keyword_error_invalid_regex": {
+        "message": "This regular expression is not valid."
+    },
+    "keyword_error_nested_quantifiers": {
+        "message": "This regular expression uses nested repeats, which can freeze the page."
+    },
+    "keyword_error_too_many_regex": {
+        "message": "Too many regular expressions. Remove one before adding another."
+    },
+    "channel_blocker_hover_button": {
+        "message": "Block button on video cards"
+    },
+    "channel_blocker_hover_button_sub_label": {
+        "message": "Shows a Block button when you hover a video card."
+    },
+    "channel_blocker_context_menu": {
+        "message": "Block channel from the context menu"
+    },
+    "channel_blocker_context_menu_sub_label": {
+        "message": "Adds Block this channel to the browser context menu on YouTube."
+    },
+    "block_this_channel": {
+        "message": "Block this channel"
+    },
+    "channel_blocked_feedback": {
+        "message": "Blocked {channel}"
+    },
+    "undo": {
+        "message": "Undo"
     }
 }

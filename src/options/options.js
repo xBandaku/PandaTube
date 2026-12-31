@@ -61,6 +61,10 @@ for (const el of document.querySelectorAll(':is([data-text], [text-title], [text
 }
 
 const storedSettings = await chrome.storage.local.get();
+if (globalThis.pandaTubeKeywordMatch?.keywordListNeedsMigration(storedSettings.blockedKeywords)) {
+    storedSettings.blockedKeywords = globalThis.pandaTubeKeywordMatch.migrateKeywordList(storedSettings.blockedKeywords);
+    await chrome.storage.local.set({ blockedKeywords: storedSettings.blockedKeywords });
+}
 for (const key in storedSettings) {
     restoreSetting(document.getElementById(key), storedSettings[key]);
 }

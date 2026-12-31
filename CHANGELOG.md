@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
+## Unreleased
+## New
+- Keyword blocker match modes: substring, whole word, and safe regular expressions
+- Block a channel from a video card with an optional hover button or context menu item
+- Import and export blocked channel and keyword lists in the settings backup
+
 ## v2026.12.29
 ## New
 - Rebrand the extension from YT Tweaks to PandaTube

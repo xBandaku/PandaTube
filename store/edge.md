@@ -48,6 +48,7 @@ Privacy policy URL: `https://xbandaku.github.io/PandaTube/privacy.html`
 ## Permissions justification
 
 - `storage`: Saves the options you choose.
+- `contextMenus`: Optional Block this channel item on YouTube. Hidden until you enable the matching Cleanup option.
 - Host access to `https://www.youtube.com/*`: Content scripts apply the tweaks you enable on YouTube pages.
 - Host access to `https://sponsor.ajay.app/*` (Community pack): Optional SponsorBlock lookups.
 - Host access to `https://returnyoutubedislikeapi.com/*` (Community pack): Optional dislike-count lookups.

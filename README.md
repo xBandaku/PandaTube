@@ -87,6 +87,8 @@ SponsorBlock and Return YouTube Dislike are optional and disabled until you turn
 
 No submissions, user IDs, analytics, or tracking are used.
 
+Privacy policy: [https://xbandaku.github.io/PandaTube/privacy.html](https://xbandaku.github.io/PandaTube/privacy.html)
+
 ## Build
 
 
@@ -110,4 +112,4 @@ Optional lint, using the free `web-ext` tool:
 npx --yes web-ext lint --source-dir dist/firefox
 ```
 
-Store listing text lives in [`store/`](store/). Fill in the TODO store and donation URLs before publishing. Nothing in this repository publishes the extension or creates store accounts.
+Store listing text lives in [`store/`](store/). Submission steps are in [`store/SUBMISSION.md`](store/SUBMISSION.md). Fill in the TODO store and donation URLs before publishing. Nothing in this repository publishes the extension or creates store accounts.

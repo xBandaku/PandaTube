@@ -8,7 +8,7 @@ Ready-to-submit listing text for Chrome, Firefox, and Edge lives in this folder.
 - `04-community-options.png`
 - `05-polish-appearance.png`
 
-Nothing here publishes the extension or creates store accounts. Fill in the TODO URLs in the repository before you submit.
+Nothing here publishes the extension or creates store accounts. Fill in the remaining TODO store and donation URLs in the repository before you submit. Submission steps are in [`SUBMISSION.md`](SUBMISSION.md).
 
 ## Fees
 
@@ -41,7 +41,7 @@ npx --yes web-ext lint --source-dir dist/firefox
 - `<!-- TODO: PandaTube Edge Add-ons URL -->`
 - `<!-- TODO: PandaTube donation URL -->`
 - Chrome, Edge, and Firefox review URLs in `src/options/options.html`
-- Privacy policy URL in each store listing, if the store dashboard asks for one
+- Privacy policy URL: `https://xbandaku.github.io/PandaTube/privacy.html`
 
 ## Listing files
 

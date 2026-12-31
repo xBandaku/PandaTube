@@ -301,6 +301,7 @@ function addBuiltinCatalogKeys(catalog) {
     catalog.ylspPage = 'endpoint';
     catalog.videoFilters = 'filters';
     catalog.perChannelOverrides = 'filters';
+    catalog.pausedSites = 'filters';
 }
 
 function extractBlockLists(settings) {

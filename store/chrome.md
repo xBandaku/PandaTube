@@ -62,6 +62,7 @@ Privacy policy URL: `<!-- TODO: PandaTube privacy policy URL -->`
 ## Permissions justification
 
 - `storage`: Saves the options you choose so they persist between visits.
+- `contextMenus`: Adds an optional Block this channel item to the browser context menu on YouTube. The item stays hidden until you turn that option on.
 - Host access to `https://www.youtube.com/*`: Content scripts need to read and adjust the YouTube page in order to apply the tweaks you enable.
 - Host access to `https://sponsor.ajay.app/*` (Community pack): Lets the optional SponsorBlock feature look up skip segments with a hash prefix.
 - Host access to `https://returnyoutubedislikeapi.com/*` (Community pack): Lets the optional Return YouTube Dislike feature fetch dislike counts for the current video.

@@ -46,6 +46,7 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Video screenshot
 - Zoom/flip/mirror/rotate video
 - Pause the previous video when another starts playing
+- Resume where you left off (off by default; local playback positions only)
 - Disable 'Video paused. Continue watching?'
 - Disable auto-play next video in playlists
 - Disable number keys shortcuts
@@ -73,6 +74,7 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Return YouTube Dislike counts (off by default)
 - Export and import settings as a versioned JSON file
 - PandaTube theme for the options page and popup, with a custom accent color
+- Quick toggles in the toolbar popup, including a per-site pause-all switch
 
 ## Community APIs and attribution
 
@@ -108,6 +110,6 @@ Optional lint, using the free `web-ext` tool:
 npx --yes web-ext lint --source-dir dist/firefox
 ```
 
-GitHub Actions runs CI on pull requests and on pushes to `main`. The workflow uses Node LTS, runs `npm ci`, `npm test`, `node scripts/build.js`, and `npx web-ext lint --source-dir dist/firefox`, then rebuilds and compares the zip SHA-256 hashes. Lint errors fail the job; warnings do not. The three zip files are uploaded as workflow artifacts.
+GitHub Actions runs CI on pull requests and on pushes to `main`. The workflow uses Node 24, runs `npm ci`, `npm test`, `node scripts/build.js`, and `npx web-ext lint --source-dir dist/firefox`, then rebuilds and compares the zip SHA-256 hashes. Lint errors fail the job; warnings do not. The three zip files are uploaded as workflow artifacts.
 
 Store listing text lives in [`store/`](store/). Fill in the TODO store and donation URLs before publishing. Nothing in this repository publishes the extension or creates store accounts.

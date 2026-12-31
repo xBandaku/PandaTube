@@ -122,6 +122,9 @@
     "opacity": {
         "message": "Opacity"
     },
+    "clear": {
+        "message": "Clear"
+    },
     "blur": {
         "message": "Blur "
     },
@@ -185,11 +188,20 @@
     "decrease_font_size": {
         "message": "Decrease font size"
     },
+    "auto_fullscreen": {
+        "message": "Automatically enable fullscreen"
+    },
+    "auto_fullscreen_option_sub_label": {
+        "message": "Enter fullscreen on video playback when the browser allows it. If needed, interact with the player to retry."
+    },
     "theater_mode": {
         "message": "Theater mode"
     },
     "auto_theater_mode": {
         "message": "Automatically enable Theater mode"
+    },
+    "popup_auto_theater": {
+        "message": "Auto theater"
     },
     "player_height": {
         "message": "Player height"
@@ -226,6 +238,18 @@
     },
     "automatic_resume": {
         "message": "Automatic resume"
+    },
+    "resume_where_you_left_off": {
+        "message": "Resume where you left off"
+    },
+    "resume_where_you_left_off_option_sub_label": {
+        "message": "Stores playback position on this device and restores it when the video is reopened."
+    },
+    "resume_min_length": {
+        "message": "Minimum video length "
+    },
+    "clear_watch_progress_history": {
+        "message": "Clear saved playback positions"
     },
     "auto_scroll_shorts": {
         "message": "Auto-scroll Shorts"
@@ -394,6 +418,9 @@
     },
     "seconds": {
         "message": "Seconds"
+    },
+    "minutes": {
+        "message": "Minutes"
     },
     "require_holding_key": {
         "message": "Require holding"
@@ -843,6 +870,9 @@
     "sponsorblock": {
         "message": "SponsorBlock"
     },
+    "popup_sponsorblock": {
+        "message": "SponsorBlock"
+    },
     "sb_action_skip": {
         "message": "Skip"
     },
@@ -891,6 +921,9 @@
     "return_youtube_dislike": {
         "message": "Return YouTube Dislike counts"
     },
+    "popup_return_youtube_dislike": {
+        "message": "Return YouTube Dislike"
+    },
     "community_attribution": {
         "message": "Attribution"
     },
@@ -920,6 +953,18 @@
     },
     "enable_pandatube_ui_theme_sub_label": {
         "message": "Use the PandaTube look on this options page and popup"
+    },
+    "popup_quick_toggles": {
+        "message": "Quick toggles"
+    },
+    "popup_pause_all": {
+        "message": "Pause all on this site"
+    },
+    "popup_reload_hint": {
+        "message": "Reload open YouTube tabs to finish applying this change."
+    },
+    "popup_open_options": {
+        "message": "Open full options"
     },
     "pandatube_accent_color": {
         "message": "Accent color"
@@ -997,11 +1042,17 @@
     "volume_leveling": {
         "message": "Volume leveling"
     },
+    "popup_volume_leveling": {
+        "message": "Volume leveling"
+    },
     "volume_leveling_option_sub_label": {
         "message": "Keeps loudness more consistent across videos."
     },
     "auto_max_quality": {
         "message": "Automatically use the highest quality"
+    },
+    "popup_auto_max_quality": {
+        "message": "Auto max quality"
     },
     "auto_max_quality_option_sub_label": {
         "message": "Selects the highest available quality. If a default video quality is also set, that default is used instead."
@@ -1018,10 +1069,16 @@
     "hide_shorts_everywhere": {
         "message": "Hide Shorts everywhere"
     },
+    "popup_hide_shorts_everywhere": {
+        "message": "Hide Shorts everywhere"
+    },
     "hide_shorts_everywhere_option_sub_label": {
         "message": "Hides Shorts in the home feed, search, subscriptions, sidebar, channel tabs, and shelves."
     },
     "channel_blocker": {
+        "message": "Channel blocker"
+    },
+    "popup_channel_blocker": {
         "message": "Channel blocker"
     },
     "channel_blocker_option_sub_label": {
@@ -1036,6 +1093,12 @@
     "keyword_blocker": {
         "message": "Keyword blocker"
     },
+    "popup_keyword_blocker": {
+        "message": "Keyword blocker"
+    },
+    "popup_channel_and_keyword_blockers": {
+        "message": "Channel and keyword blockers"
+    },
     "keyword_blocker_option_sub_label": {
         "message": "Hide videos whose titles match blocked keywords."
     },
@@ -1044,5 +1107,56 @@
     },
     "keyword": {
         "message": "Keyword"
+    },
+    "blocked_keywords_option_sub_label": {
+        "message": "Each keyword can match as a substring, a whole word, or a regular expression."
+    },
+    "keyword_match_mode": {
+        "message": "Match mode"
+    },
+    "keyword_match_substring": {
+        "message": "Substring"
+    },
+    "keyword_match_word": {
+        "message": "Whole word"
+    },
+    "keyword_match_regex": {
+        "message": "Regex"
+    },
+    "keyword_error_empty": {
+        "message": "Enter a keyword or pattern."
+    },
+    "keyword_error_too_long": {
+        "message": "This pattern is too long."
+    },
+    "keyword_error_invalid_regex": {
+        "message": "This regular expression is not valid."
+    },
+    "keyword_error_nested_quantifiers": {
+        "message": "This regular expression uses nested repeats, which can freeze the page."
+    },
+    "keyword_error_too_many_regex": {
+        "message": "Too many regular expressions. Remove one before adding another."
+    },
+    "channel_blocker_hover_button": {
+        "message": "Block button on video cards"
+    },
+    "channel_blocker_hover_button_sub_label": {
+        "message": "Shows a Block button when you hover a video card."
+    },
+    "channel_blocker_context_menu": {
+        "message": "Block channel from the context menu"
+    },
+    "channel_blocker_context_menu_sub_label": {
+        "message": "Adds Block this channel to the browser context menu on YouTube."
+    },
+    "block_this_channel": {
+        "message": "Block this channel"
+    },
+    "channel_blocked_feedback": {
+        "message": "Blocked {channel}"
+    },
+    "undo": {
+        "message": "Undo"
     }
 }

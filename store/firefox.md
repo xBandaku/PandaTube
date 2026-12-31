@@ -58,7 +58,7 @@ If the Community pack is included and you turn those options on:
 
 Those requests are optional and off by default. No submissions or tracking IDs are sent.
 
-The Firefox manifest declares `data_collection_permissions.required: ["none"]` because PandaTube itself does not collect or transmit personal data to the developer. Optional Community lookups go to the third-party APIs named above, and only after you enable them.
+PandaTube does not collect or transmit personal data to the developer. Optional Community lookups go to the third-party APIs named above, and only after you enable them. Before submitting to AMO, declare those optional transfers in `data_collection_permissions` as described in [`SUBMISSION.md`](SUBMISSION.md).
 
 Privacy policy URL: `https://xbandaku.github.io/PandaTube/privacy.html`
 

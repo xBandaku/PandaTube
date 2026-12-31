@@ -38,6 +38,7 @@ Leave the Chrome, Firefox, Edge, and donation URL placeholders unchanged until t
 5. Use this permission justification on every store:
 
    - `storage`: Saves the options you choose so they persist between visits.
+   - `contextMenus`: Adds an optional Block this channel item on YouTube. The item stays hidden until you turn that option on.
    - Host access to `https://www.youtube.com/*`: Content scripts need to read and adjust the YouTube page in order to apply the tweaks you enable.
    - Host access to `https://sponsor.ajay.app/*`: Lets the optional SponsorBlock feature look up skip segments with a 5-character SHA-256 prefix of the video ID.
    - Host access to `https://returnyoutubedislikeapi.com/*`: Lets the optional Return YouTube Dislike feature fetch dislike counts for the current video.
@@ -45,7 +46,7 @@ Leave the Chrome, Firefox, Edge, and donation URL placeholders unchanged until t
    The extension does not request tabs, history, cookies, or identity permissions.
 
 6. Use these data-collection disclosures. They match [`docs/privacy.html`](../docs/privacy.html):
-   - Settings, block lists, custom CSS, and custom JavaScript stay in local extension storage.
+   - Settings, block lists, optional local watch history, custom CSS, and custom JavaScript stay in local extension storage.
    - Content scripts read YouTube pages locally to apply tweaks.
    - SponsorBlock is off by default. When enabled, only a 5-character SHA-256 prefix of the video ID, plus a fixed category list, is sent to `sponsor.ajay.app`.
    - Return YouTube Dislike is off by default. When enabled, the current video ID is sent to `returnyoutubedislikeapi.com`.
@@ -92,8 +93,10 @@ AMO does not charge a listing fee. Create a Mozilla account only when you are re
 9. Support website: `https://github.com/xBandaku/PandaTube/issues`
 10. Notes for reviewers: paste the reviewer notes from [`firefox.md`](firefox.md), plus the permission justifications and data-collection disclosures above.
 11. Data collection:
-    - The current Firefox manifest declares `data_collection_permissions.required: ["none"]` because Community lookups are optional and off by default.
-    - Mozilla defines data transmission as any data handled outside the add-on or the local browser. If a reviewer asks for the optional Community lookups to be declared, use the taxonomy in the data-consent docs and keep the listing consistent with the privacy policy. Video identifiers sent only after opt-in map most closely to website content or browsing activity.
+    - Mozilla defines data transmission as any data handled outside the add-on or the local browser. Optional Community lookups transmit video identifiers after the user turns them on.
+    - If an extension only transmits optional data, Mozilla’s data-consent docs say to declare `"required": ["none"]` and list the optional types. Video identifiers sent only after opt-in map most closely to `websiteContent` or `browsingActivity`.
+    - The current Firefox package still declares only `data_collection_permissions.required: ["none"]`. Do not submit to AMO until the manifest lists those optional types and the add-on provides the consent handling Mozilla requires. PandaTube currently supports Firefox 128, while built-in data-collection consent starts at Firefox 140, so older Firefox versions need the custom consent experience described in the same docs.
+    - Keep the AMO listing, manifest, and privacy policy consistent.
 12. Submit the version.
 
 ### Expected review time

@@ -7,6 +7,8 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 
 ## Unreleased
 ## New
+- Privacy policy and GitHub Pages landing page
+- Store submission checklist
 - Keyword blocker match modes: substring, whole word, and safe regular expressions
 - Block a channel from a video card with an optional hover button or context menu item
 - Import and export blocked channel and keyword lists in the settings backup
@@ -23,8 +25,6 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 
 ## v2026.12.29
 ## New
-- Privacy policy and GitHub Pages landing page
-- Store submission checklist
 - Rebrand the extension from YT Tweaks to PandaTube
 - Hide Shorts everywhere
 - Channel blocker

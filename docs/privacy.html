@@ -21,7 +21,7 @@
       </header>
       <main id="content" class="card">
         <h1>Privacy policy</h1>
-        <p class="muted">Last updated: 31 December 2026. This policy describes PandaTube version 2026.12.29 and later builds from the same source.</p>
+        <p class="muted">Last updated: 31 December 2026. This policy describes PandaTube version 2026.12.30 and later builds from the same source.</p>
 
         <h2>Summary</h2>
         <p>PandaTube is a browser extension that customizes YouTube pages in your browser. The developer does not operate a PandaTube account service, analytics service, or advertising network. PandaTube does not sell personal data.</p>
@@ -45,10 +45,11 @@
           <li>Channel and keyword block lists you enter</li>
           <li>Custom CSS and custom JavaScript you enter</li>
           <li>PandaTube options-page theme and accent color</li>
+          <li>If you turn on resume-where-you-left-off, a local playback-position history keyed by video ID</li>
         </ul>
         <p>Some playback tweaks also read or write YouTube’s own page storage on <code>youtube.com</code>, such as <code>localStorage</code> and <code>sessionStorage</code> keys used for quality, speed, volume, or autoplay. That data stays in the browser with the YouTube site. PandaTube does not upload it to the developer.</p>
-        <p>If you export settings, PandaTube writes a JSON file that you download. If you import settings, PandaTube reads a file or text that you provide. Export and import stay on your device unless you choose to share the file yourself.</p>
-        <p>You can delete stored options by resetting them in the extension, clearing the extension’s storage, or uninstalling PandaTube.</p>
+        <p>If you export settings, PandaTube writes a JSON file that you download. Playback-position history is left out of that export. If you import settings, PandaTube reads a file or text that you provide. Export and import stay on your device unless you choose to share the file yourself.</p>
+        <p>You can delete stored options by resetting them in the extension, clearing the extension’s storage, or uninstalling PandaTube. Resume history can also be cleared from the options page.</p>
 
         <h2>What PandaTube reads on YouTube</h2>
         <p>To apply the tweaks you enable, PandaTube runs content scripts on <code>https://www.youtube.com/*</code>. Those scripts read the YouTube page, including video IDs in the address bar, titles, channel names, and player state, and then change the page in the browser. This processing happens locally. The developer does not receive a copy of the pages you visit.</p>
@@ -78,13 +79,14 @@
           <li>No sale or rental of personal data</li>
           <li>No PandaTube user accounts</li>
           <li>No collection of payment, health, or authentication data</li>
-          <li>No transmission of your settings, block lists, custom CSS, or custom JavaScript to the developer</li>
+          <li>No transmission of your settings, block lists, watch history, custom CSS, or custom JavaScript to the developer</li>
         </ul>
 
         <h2>Permissions</h2>
         <p>PandaTube requests only the permissions it needs for the features above:</p>
         <ul>
           <li><code>storage</code>: saves your options in local extension storage so they persist between visits.</li>
+          <li><code>contextMenus</code>: adds an optional Block this channel item on YouTube. The item stays hidden until you turn that option on.</li>
           <li>Host access to <code>https://www.youtube.com/*</code>: lets content scripts read and adjust YouTube pages for the tweaks you enable.</li>
           <li>Host access to <code>https://sponsor.ajay.app/*</code>: lets the optional SponsorBlock feature look up skip segments with a hash prefix.</li>
           <li>Host access to <code>https://returnyoutubedislikeapi.com/*</code>: lets the optional Return YouTube Dislike feature fetch dislike counts for the current video.</li>

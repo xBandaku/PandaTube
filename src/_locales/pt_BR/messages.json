@@ -212,6 +212,9 @@
     "auto_fullscreen": {
         "message": "Ativar tela cheia automaticamente"
     },
+    "popup_auto_fullscreen": {
+        "message": "Tela cheia automática"
+    },
     "auto_fullscreen_option_sub_label": {
         "message": "Ativa a tela cheia ao reproduzir um vídeo quando o navegador permite. Se necessário, interaja com o player para tentar novamente."
     },

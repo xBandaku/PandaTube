@@ -16,6 +16,7 @@ const POPUP_KEYS = [
     'popup_return_youtube_dislike',
     'popup_auto_max_quality',
     'popup_volume_leveling',
+    'popup_auto_fullscreen',
     'popup_auto_theater'
 ];
 
@@ -31,6 +32,7 @@ describe('popup accessibility, theme, and locales', function () {
             'returnYoutubeDislike',
             'autoMaxQuality',
             'volumeLeveling',
+            'autoFullscreen',
             'autoTheaterMode'
         ];
 
@@ -94,6 +96,7 @@ describe('popup accessibility, theme, and locales', function () {
                 assert.equal(messages[key].message.length > 0, true);
             }
 
+            assert.equal(keys.indexOf('popup_auto_fullscreen'), keys.indexOf('auto_fullscreen') + 1);
             assert.equal(keys.indexOf('popup_auto_theater'), keys.indexOf('auto_theater_mode') + 1);
             assert.equal(keys.indexOf('popup_sponsorblock'), keys.indexOf('sponsorblock') + 1);
             assert.equal(keys.indexOf('popup_return_youtube_dislike'), keys.indexOf('return_youtube_dislike') + 1);
@@ -118,6 +121,6 @@ describe('popup accessibility, theme, and locales', function () {
         assert.equal(html.includes('options.css'), false);
         assert.equal(css.length < 4000, true);
         assert.equal(js.length < 8000, true);
-        assert.equal(html.includes('id="autoFullscreen"'), false);
+        assert.equal(html.includes('id="autoFullscreen"'), true);
     });
 });

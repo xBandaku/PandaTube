@@ -2102,9 +2102,15 @@ ytTweaks.tweaks.push(function (settings) {
 
 	if (settings.autoTheaterMode) {
 		document.addEventListener('yt-navigate-finish', function(e) {
-			if (settings.autoFullscreen) return;
-			if (document.fullscreenElement || document.webkitFullscreenElement) return;
-			if (document.getElementById('movie_player')?.classList.contains('ytp-fullscreen')) return;
+			const helpers = ytTweaks.autoTheaterModeHelpers;
+			if (helpers?.shouldSkipTheater) {
+				if (helpers.shouldSkipTheater(settings)) return;
+			} else {
+				// Auto fullscreen wins when both options are enabled.
+				if (settings.autoFullscreen) return;
+				if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement) return;
+				if (document.getElementById('movie_player')?.classList.contains('ytp-fullscreen')) return;
+			}
 			e.target.dispatch({type:'SET_IS_THEATER_MODE', payload:{isTheaterMode:true}});
 			document.dispatchEvent(new CustomEvent('yt-set-theater-mode-enabled', {detail:{enabled:true}}));
 		}, {once: true});

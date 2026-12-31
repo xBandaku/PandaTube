@@ -15,7 +15,7 @@ test('chrome and edge overrides drop gecko settings and keep MV3 fields', () => 
         assert.equal(merged.browser_specific_settings, undefined);
         assert.deepEqual(merged.permissions, ['storage', 'contextMenus']);
         assert.equal(merged.background.service_worker, 'background.js');
-        assert.equal(merged.action.default_popup, 'options/options.html');
+        assert.equal(merged.action.default_popup, 'popup/popup.html');
     }
 });
 

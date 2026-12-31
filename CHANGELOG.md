@@ -6,17 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
 ## Unreleased
+
+## v2026.12.31
 ## New
-- Privacy policy and GitHub Pages landing page
-- Store submission checklist
-- Configurable keyboard shortcuts for speed, Theater mode, SponsorBlock skip, and volume leveling
-- Quick toggles in the toolbar popup, including a per-site pause-all switch
-- Auto-fullscreen quick toggle in the toolbar popup
-- Keyword blocker match modes: substring, whole word, and safe regular expressions
-- Block a channel from a video card with an optional hover button or context menu item
-- Import and export blocked channel and keyword lists in the settings backup
-- Resume where you left off, with a local playback-position history and a clear-history button
-- Hide watched videos continues to use the existing per-feed hide and dim options
+- Upgraded channel and keyword blockers (#13)
+  - Keyword blocker match modes: substring, whole word, and safe regular expressions
+  - Block a channel from a video card with an optional hover button or context menu item
+  - Import and export blocked channel and keyword lists in the settings backup
+- Quick toggles in the toolbar popup, including a per-site pause-all switch (#16)
+  - Auto-fullscreen quick toggle in the toolbar popup (#20)
+- Configurable keyboard shortcuts for speed, Theater mode, SponsorBlock skip, and volume leveling (#12)
+- Privacy policy and GitHub Pages landing page, and a store submission checklist (#15)
+  - Privacy policy: https://xbandaku.github.io/PandaTube/privacy.html
+- Per-channel quality, quality cap, and volume leveling overrides (#17)
+- Resume where you left off, with a local playback-position history and a clear-history button (#14)
+- Hide watched videos continues to use the existing per-feed hide and dim options (#14)
+
+## Changed
+- Hardened DOM insertion, SponsorBlock skipping, and community API caching (#10)
+- Added CI with reproducible extension zips for Chrome, Edge and Firefox (#9)
 
 ## v2026.12.30
 ## New

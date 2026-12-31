@@ -11,6 +11,14 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 - Block a channel from a video card with an optional hover button or context menu item
 - Import and export blocked channel and keyword lists in the settings backup
 
+## v2026.12.30
+## New
+- Automatically enable fullscreen on watch pages
+
+## Changed
+- Added a CI workflow that runs the test suite, builds the Chrome, Edge and Firefox zips, and lints the Firefox build on pull requests and pushes to `main`.
+
+
 ## v2026.12.29
 ## New
 - Rebrand the extension from YT Tweaks to PandaTube

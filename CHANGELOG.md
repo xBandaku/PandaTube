@@ -8,6 +8,9 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 ## Unreleased
 ## New
 - Quick toggles in the toolbar popup, including a per-site pause-all switch
+- Keyword blocker match modes: substring, whole word, and safe regular expressions
+- Block a channel from a video card with an optional hover button or context menu item
+- Import and export blocked channel and keyword lists in the settings backup
 - Resume where you left off, with a local playback-position history and a clear-history button
 - Hide watched videos continues to use the existing per-feed hide and dim options
 
@@ -17,6 +20,7 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 
 ## Changed
 - Added a CI workflow that runs the test suite, builds the Chrome, Edge and Firefox zips, and lints the Firefox build on pull requests and pushes to `main`.
+
 
 ## v2026.12.29
 ## New

@@ -1107,5 +1107,56 @@
     },
     "keyword": {
         "message": "Palavra-chave"
+    },
+    "blocked_keywords_option_sub_label": {
+        "message": "Cada palavra-chave pode corresponder a um trecho, a uma palavra inteira ou a uma expressão regular."
+    },
+    "keyword_match_mode": {
+        "message": "Modo de correspondência"
+    },
+    "keyword_match_substring": {
+        "message": "Trecho"
+    },
+    "keyword_match_word": {
+        "message": "Palavra inteira"
+    },
+    "keyword_match_regex": {
+        "message": "Regex"
+    },
+    "keyword_error_empty": {
+        "message": "Digite uma palavra-chave ou um padrão."
+    },
+    "keyword_error_too_long": {
+        "message": "Este padrão é longo demais."
+    },
+    "keyword_error_invalid_regex": {
+        "message": "Esta expressão regular não é válida."
+    },
+    "keyword_error_nested_quantifiers": {
+        "message": "Esta expressão regular usa repetições aninhadas, o que pode travar a página."
+    },
+    "keyword_error_too_many_regex": {
+        "message": "Há expressões regulares demais. Remova uma antes de adicionar outra."
+    },
+    "channel_blocker_hover_button": {
+        "message": "Botão de bloqueio nos cards de vídeo"
+    },
+    "channel_blocker_hover_button_sub_label": {
+        "message": "Mostra um botão Bloquear ao passar o mouse sobre um card de vídeo."
+    },
+    "channel_blocker_context_menu": {
+        "message": "Bloquear canal pelo menu de contexto"
+    },
+    "channel_blocker_context_menu_sub_label": {
+        "message": "Adiciona Bloquear este canal ao menu de contexto do navegador no YouTube."
+    },
+    "block_this_channel": {
+        "message": "Bloquear este canal"
+    },
+    "channel_blocked_feedback": {
+        "message": "{channel} bloqueado"
+    },
+    "undo": {
+        "message": "Desfazer"
     }
 }

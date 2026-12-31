@@ -29,7 +29,7 @@ describe('shortcut runtime', function () {
     });
 
     it('toggles theater mode and volume leveling', function () {
-        const runtime = loadShortcutRuntime();
+        const runtime = loadShortcutRuntime({ withVolumeLeveling: true });
         let theaterClicks = 0;
         runtime.document.querySelector('.ytp-size-button').addEventListener('click', function () {
             theaterClicks += 1;
@@ -47,6 +47,12 @@ describe('shortcut runtime', function () {
         assert.equal(theaterClicks, 1);
         assert.equal(saved.length, 1);
         assert.equal(saved[0].volumeLeveling, true);
+        assert.equal(typeof runtime.ytTweaks.volumeLeveling?.applyLeveling, 'function');
+
+        dispatchChord(runtime, core.DEFAULT_SHORTCUTS.shortcutToggleVolumeLeveling);
+        assert.equal(saved.length, 2);
+        assert.equal(saved[1].volumeLeveling, false);
+        assert.equal(runtime.ytTweaks.volumeLeveling, undefined);
     });
 
     it('ignores shortcuts while typing in inputs, textareas, or contenteditable elements', function () {

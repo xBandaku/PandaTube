@@ -68,10 +68,18 @@
     }
 
     function toggleVolumeLeveling(settings) {
-        const next = !settings.volumeLeveling;
-        settings.volumeLeveling = next;
+        const previous = !!settings.volumeLeveling;
+        const next = !previous;
+        const nextSettings = Object.assign({}, settings, { volumeLeveling: next });
         document.dispatchEvent(new CustomEvent('yttwSaveSetting', {
             detail: { volumeLeveling: next }
+        }));
+        // yttwSaveSetting suppresses chrome.storage.onChanged, so re-run tweaks here.
+        document.dispatchEvent(new CustomEvent('yttwStorageChanged', {
+            detail: {
+                changes: { volumeLeveling: { oldValue: previous, newValue: next } },
+                settings: nextSettings
+            }
         }));
         return next;
     }

@@ -60,7 +60,7 @@ Those requests are optional and off by default. No submissions or tracking IDs a
 
 The Firefox manifest declares `data_collection_permissions.required: ["none"]` because PandaTube itself does not collect or transmit personal data to the developer. Optional Community lookups go to the third-party APIs named above, and only after you enable them.
 
-Privacy policy URL: `<!-- TODO: PandaTube privacy policy URL -->`
+Privacy policy URL: `https://xbandaku.github.io/PandaTube/privacy.html`
 
 ## Permissions justification
 

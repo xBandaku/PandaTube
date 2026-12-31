@@ -43,7 +43,7 @@ If the Community pack is included and you enable those options:
 
 No submissions, user IDs, analytics, or tracking identifiers are sent.
 
-Privacy policy URL: `<!-- TODO: PandaTube privacy policy URL -->`
+Privacy policy URL: `https://xbandaku.github.io/PandaTube/privacy.html`
 
 ## Permissions justification
 

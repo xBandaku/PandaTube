@@ -57,7 +57,7 @@ If the Community pack is included and you turn those options on:
 
 Those requests happen only after you enable the matching option. No submissions, user IDs, or tracking identifiers are sent.
 
-Privacy policy URL: `<!-- TODO: PandaTube privacy policy URL -->`
+Privacy policy URL: `https://xbandaku.github.io/PandaTube/privacy.html`
 
 ## Permissions justification
 

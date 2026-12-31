@@ -7,6 +7,8 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 
 ## v2026.12.29
 ## New
+- Privacy policy and GitHub Pages landing page
+- Store submission checklist
 - Rebrand the extension from YT Tweaks to PandaTube
 - Hide Shorts everywhere
 - Channel blocker

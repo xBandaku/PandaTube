@@ -122,6 +122,9 @@
     "opacity": {
         "message": "Deckkraft"
     },
+    "clear": {
+        "message": "Löschen"
+    },
     "blur": {
         "message": "Weichzeichnen "
     },
@@ -226,6 +229,18 @@
     },
     "automatic_resume": {
         "message": "Automatisch fortsetzen"
+    },
+    "resume_where_you_left_off": {
+        "message": "Dort fortsetzen, wo du aufgehört hast"
+    },
+    "resume_where_you_left_off_option_sub_label": {
+        "message": "Speichert die Wiedergabeposition auf diesem Gerät und stellt sie wieder her, wenn das Video erneut geöffnet wird."
+    },
+    "resume_min_length": {
+        "message": "Mindestlänge des Videos "
+    },
+    "clear_watch_progress_history": {
+        "message": "Gespeicherte Wiedergabepositionen löschen"
     },
     "auto_scroll_shorts": {
         "message": "Shorts automatisch weiterscrollen"
@@ -394,6 +409,9 @@
     },
     "seconds": {
         "message": "Sekunden"
+    },
+    "minutes": {
+        "message": "Minuten"
     },
     "require_holding_key": {
         "message": "Gedrückthalten erforderlich"

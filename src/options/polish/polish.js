@@ -2,6 +2,7 @@ import {
     catalogFromDocument,
     catalogFromHtml,
     mergeImportedSettings,
+    omitWatchProgressHistory,
     parseBackup,
     previewBackup,
     serializeBackup
@@ -24,7 +25,7 @@ export async function initPolishPack() {
 }
 
 export async function handleExportClick(button) {
-    const settings = await chrome.storage.local.get();
+    const settings = omitWatchProgressHistory(await chrome.storage.local.get());
     const fileBackupEnabled = settings[FILE_BACKUP_KEY] !== false;
     const payload = fileBackupEnabled ? serializeBackup(settings) : JSON.stringify(settings);
 

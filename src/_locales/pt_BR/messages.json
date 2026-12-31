@@ -122,6 +122,9 @@
     "opacity": {
         "message": "Opacidade"
     },
+    "clear": {
+        "message": "Limpar"
+    },
     "blur": {
         "message": "Blur "
     },
@@ -226,6 +229,18 @@
     },
     "automatic_resume": {
         "message": "Resumo automático"
+    },
+    "resume_where_you_left_off": {
+        "message": "Continuar de onde parou"
+    },
+    "resume_where_you_left_off_option_sub_label": {
+        "message": "Salva a posição de reprodução neste dispositivo e restaura quando o vídeo é reaberto."
+    },
+    "resume_min_length": {
+        "message": "Duração mínima do vídeo "
+    },
+    "clear_watch_progress_history": {
+        "message": "Limpar posições de reprodução salvas"
     },
     "auto_scroll_shorts": {
         "message": "Rolagem automática de Shorts"
@@ -394,6 +409,9 @@
     },
     "seconds": {
         "message": "Segundos"
+    },
+    "minutes": {
+        "message": "Minutos"
     },
     "require_holding_key": {
         "message": "Necessário pressionar"

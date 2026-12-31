@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="pandaTubeTheme">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PandaTube</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <div id="popupRoot">
+      <header>
+        <img src="../icons/icon-32.png" alt="" width="22" height="22">
+        <h1>PandaTube</h1>
+      </header>
+      <main>
+        <h2 id="quickTogglesHeading" data-i18n="popup_quick_toggles"></h2>
+        <form id="quickToggles" aria-labelledby="quickTogglesHeading">
+          <label class="toggle pauseToggle">
+            <span data-i18n="popup_pause_all"></span>
+            <input type="checkbox" id="pauseAll" name="pauseAll">
+          </label>
+          <label class="toggle">
+            <span data-i18n="popup_hide_shorts_everywhere"></span>
+            <input type="checkbox" id="hideShortsEverywhere" name="hideShortsEverywhere">
+          </label>
+          <p class="groupLabel" id="blockersLabel" data-i18n="popup_channel_and_keyword_blockers"></p>
+          <label class="toggle">
+            <span data-i18n="popup_channel_blocker"></span>
+            <input type="checkbox" id="channelBlocker" name="channelBlocker" aria-describedby="blockersLabel">
+          </label>
+          <label class="toggle">
+            <span data-i18n="popup_keyword_blocker"></span>
+            <input type="checkbox" id="keywordBlocker" name="keywordBlocker" aria-describedby="blockersLabel">
+          </label>
+          <label class="toggle">
+            <span data-i18n="popup_sponsorblock"></span>
+            <input type="checkbox" id="sponsorBlock" name="sponsorBlock">
+          </label>
+          <label class="toggle">
+            <span data-i18n="popup_return_youtube_dislike"></span>
+            <input type="checkbox" id="returnYoutubeDislike" name="returnYoutubeDislike">
+          </label>
+          <label class="toggle">
+            <span data-i18n="popup_auto_max_quality"></span>
+            <input type="checkbox" id="autoMaxQuality" name="autoMaxQuality">
+          </label>
+          <label class="toggle">
+            <span data-i18n="popup_volume_leveling"></span>
+            <input type="checkbox" id="volumeLeveling" name="volumeLeveling">
+          </label>
+          <label class="toggle">
+            <span data-i18n="popup_auto_theater"></span>
+            <input type="checkbox" id="autoTheaterMode" name="autoTheaterMode">
+          </label>
+        </form>
+        <p id="reloadHint" hidden data-i18n="popup_reload_hint"></p>
+        <a id="openOptions" href="#" data-i18n="popup_open_options"></a>
+      </main>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

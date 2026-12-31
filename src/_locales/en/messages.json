@@ -200,6 +200,9 @@
     "auto_theater_mode": {
         "message": "Automatically enable Theater mode"
     },
+    "popup_auto_theater": {
+        "message": "Auto theater"
+    },
     "player_height": {
         "message": "Player height"
     },
@@ -867,6 +870,9 @@
     "sponsorblock": {
         "message": "SponsorBlock"
     },
+    "popup_sponsorblock": {
+        "message": "SponsorBlock"
+    },
     "sb_action_skip": {
         "message": "Skip"
     },
@@ -915,6 +921,9 @@
     "return_youtube_dislike": {
         "message": "Return YouTube Dislike counts"
     },
+    "popup_return_youtube_dislike": {
+        "message": "Return YouTube Dislike"
+    },
     "community_attribution": {
         "message": "Attribution"
     },
@@ -944,6 +953,18 @@
     },
     "enable_pandatube_ui_theme_sub_label": {
         "message": "Use the PandaTube look on this options page and popup"
+    },
+    "popup_quick_toggles": {
+        "message": "Quick toggles"
+    },
+    "popup_pause_all": {
+        "message": "Pause all on this site"
+    },
+    "popup_reload_hint": {
+        "message": "Reload open YouTube tabs to finish applying this change."
+    },
+    "popup_open_options": {
+        "message": "Open full options"
     },
     "pandatube_accent_color": {
         "message": "Accent color"
@@ -1021,11 +1042,17 @@
     "volume_leveling": {
         "message": "Volume leveling"
     },
+    "popup_volume_leveling": {
+        "message": "Volume leveling"
+    },
     "volume_leveling_option_sub_label": {
         "message": "Keeps loudness more consistent across videos."
     },
     "auto_max_quality": {
         "message": "Automatically use the highest quality"
+    },
+    "popup_auto_max_quality": {
+        "message": "Auto max quality"
     },
     "auto_max_quality_option_sub_label": {
         "message": "Selects the highest available quality. If a default video quality is also set, that default is used instead."
@@ -1042,10 +1069,16 @@
     "hide_shorts_everywhere": {
         "message": "Hide Shorts everywhere"
     },
+    "popup_hide_shorts_everywhere": {
+        "message": "Hide Shorts everywhere"
+    },
     "hide_shorts_everywhere_option_sub_label": {
         "message": "Hides Shorts in the home feed, search, subscriptions, sidebar, channel tabs, and shelves."
     },
     "channel_blocker": {
+        "message": "Channel blocker"
+    },
+    "popup_channel_blocker": {
         "message": "Channel blocker"
     },
     "channel_blocker_option_sub_label": {
@@ -1059,6 +1092,12 @@
     },
     "keyword_blocker": {
         "message": "Keyword blocker"
+    },
+    "popup_keyword_blocker": {
+        "message": "Keyword blocker"
+    },
+    "popup_channel_and_keyword_blockers": {
+        "message": "Channel and keyword blockers"
     },
     "keyword_blocker_option_sub_label": {
         "message": "Hide videos whose titles match blocked keywords."

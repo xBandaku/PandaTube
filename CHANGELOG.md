@@ -9,6 +9,7 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 ## New
 - Privacy policy and GitHub Pages landing page
 - Store submission checklist
+- Quick toggles in the toolbar popup, including a per-site pause-all switch
 - Keyword blocker match modes: substring, whole word, and safe regular expressions
 - Block a channel from a video card with an optional hover button or context menu item
 - Import and export blocked channel and keyword lists in the settings backup

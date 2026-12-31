@@ -92,7 +92,10 @@ test('settings import keeps nested per-channel overrides and existing speeds', a
     assert.deepEqual(parsed.settings, original);
 });
 
-test('options page loads the per-channel overrides control', () => {
+test('options page loads the per-channel overrides control before settings restore', () => {
     const html = read('src/options/options.html');
-    assert.match(html, /components\/per-channel-overrides\.js/);
+    const component = html.indexOf('components/per-channel-overrides.js');
+    const options = html.indexOf('options.js');
+    assert.ok(component > 0 && options > component);
+    assert.doesNotMatch(read('src/options/components/per-channel-overrides.js'), /from '\/options\/options\.js'/);
 });

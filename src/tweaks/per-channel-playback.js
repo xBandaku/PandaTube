@@ -1,6 +1,44 @@
 ytTweaks.perChannelPlaybackHelpers = {
 	qualities: ['highres', 'hd2160', 'hd1440', 'hd1080', 'hd720', 'large', 'medium', 'small', 'tiny'],
+	qualityRanks: {
+		tiny: 0,
+		small: 1,
+		medium: 2,
+		large: 3,
+		hd720: 4,
+		hd1080: 5,
+		hd1440: 6,
+		hd2160: 7,
+		highres: 8
+	},
 	defaultTargetDb: -14,
+
+	pickAvailableQuality(available, preferred, fallback) {
+		if (!preferred) return null;
+		if (!available?.length) return preferred;
+		if (available.includes(preferred)) return preferred;
+
+		const ranks = this.qualityRanks;
+		const known = available.filter(item => ranks[item] != null);
+		if (!known.length) return preferred;
+
+		if (ranks[preferred] > ranks[known[0]]) return known[0];
+		if (ranks[preferred] < ranks[known[known.length - 1]]) return known[known.length - 1];
+
+		if (fallback === 'highest') {
+			for (let rank = ranks[preferred] + 1; rank <= 8; rank++) {
+				const match = known.find(item => ranks[item] === rank);
+				if (match) return match;
+			}
+		} else {
+			for (let rank = ranks[preferred] - 1; rank >= 0; rank--) {
+				const match = known.find(item => ranks[item] === rank);
+				if (match) return match;
+			}
+		}
+
+		return known[0];
+	},
 
 	getChannel() {
 		const artist = navigator.mediaSession?.metadata?.artist?.trim();
@@ -111,9 +149,7 @@ ytTweaks.tweaks.push(function (settings) {
 		if (!resolved.channelQuality) return true;
 
 		const available = player.getAvailableQualityLevels?.() || [];
-		const quality = available.includes(resolved.channelQuality)
-			? resolved.channelQuality
-			: (available.find(item => helpers.qualities.includes(item)) || resolved.channelQuality);
+		const quality = helpers.pickAvailableQuality(available, resolved.channelQuality, settings.vqFallback);
 
 		applying = true;
 		try {
@@ -179,9 +215,12 @@ ytTweaks.tweaks.push(function (settings) {
 			return label.includes('channel speed') || label.includes('kanalgeschwindigkeit') || label.includes('velocidade do canal');
 		});
 
-		if (speedButton?.nextSibling) controls.insertBefore(button, speedButton.nextSibling);
-		else if (speedButton) controls.appendChild(button);
-		else if (button.parentElement !== controls) controls.prepend(button);
+		if (speedButton?.parentElement === controls) {
+			if (speedButton.nextSibling) controls.insertBefore(button, speedButton.nextSibling);
+			else controls.appendChild(button);
+		} else if (button.parentElement !== controls) {
+			controls.prepend(button);
+		}
 
 		updateButtonState();
 	}

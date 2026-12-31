@@ -81,6 +81,34 @@ test('explicit global default quality still beats auto max quality', () => {
     assert.equal(s.player.quality, undefined);
 });
 
+test('unavailable channel quality uses the global fallback policy', () => {
+    const helpers = loadPerChannelTweaks(['per-channel-playback.js']).helpers;
+    assert.equal(helpers.pickAvailableQuality(['hd2160', 'hd720', 'auto'], 'hd1080', 'lowest'), 'hd720');
+    assert.equal(helpers.pickAvailableQuality(['hd2160', 'hd720', 'auto'], 'hd1080', 'highest'), 'hd2160');
+
+    const lowest = loadPerChannelTweaks(['per-channel-playback.js'], {
+        channel: 'Panda Channel',
+        qualities: ['hd2160', 'hd720', 'auto']
+    });
+    lowest.init({
+        perChannelPlayback: true,
+        vqFallback: 'lowest',
+        perChannelOverrides: { 'Panda Channel': { quality: 'hd1080' } }
+    });
+    assert.equal(lowest.player.quality, 'hd720');
+
+    const highest = loadPerChannelTweaks(['per-channel-playback.js'], {
+        channel: 'Panda Channel',
+        qualities: ['hd2160', 'hd720', 'auto']
+    });
+    highest.init({
+        perChannelPlayback: true,
+        vqFallback: 'highest',
+        perChannelOverrides: { 'Panda Channel': { quality: 'hd1080' } }
+    });
+    assert.equal(highest.player.quality, 'hd2160');
+});
+
 test('channels without a quality override keep the global auto max cap', () => {
     const s = loadPerChannelTweaks([
         'per-channel-playback.js',

@@ -1,5 +1,3 @@
-import { showPopup } from '/options/options.js';
-
 class PerChannelOverrides extends HTMLButtonElement {
     constructor() {
         super();
@@ -43,7 +41,8 @@ function summarize(entry) {
     return parts.join(' · ');
 }
 
-function openList() {
+async function openList() {
+    const { showPopup } = await import('/options/options.js');
     const button = this;
     const list = document.createElement('div');
     list.id = 'list';

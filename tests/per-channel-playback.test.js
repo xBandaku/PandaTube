@@ -93,6 +93,29 @@ test('shows a player control near the channel-speed button and can save edits', 
     });
 });
 
+test('still inserts the player control when the channel-speed button is in the overflow menu', () => {
+    const s = loadPerChannelTweaks(['per-channel-playback.js'], {
+        html: `<!doctype html>
+          <html><body>
+            <ytd-channel-name><a>Panda Channel</a></ytd-channel-name>
+            <div id="movie_player" class="unstarted-mode">
+              <video class="html5-main-video"></video>
+              <div class="ytp-right-controls">
+                <div id="yttw-overflow-menu">
+                  <button class="ytp-button yttw-channel-speed" title="Set channel speed"></button>
+                  <button class="ytp-button" title="Another hidden control"></button>
+                </div>
+              </div>
+            </div>
+          </body></html>`
+    });
+    s.init({ perChannelPlayback: true });
+    const button = s.document.querySelector('.yttw-per-channel-playback');
+    const controls = s.document.querySelector('.ytp-right-controls');
+    assert.ok(button);
+    assert.equal(button.parentElement, controls);
+});
+
 test('does not save an applied global or channel default as a new preference', async () => {
     const s = loadPerChannelTweaks([
         'per-channel-playback.js',

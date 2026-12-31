@@ -1,6 +1,8 @@
 ytTweaks.tweaks.push(function (settings) {
-    const keywords = normalizeBlockedKeywords(settings.blockedKeywords);
-    if (!settings.keywordBlocker || !keywords.length) return;
+    const matchApi = globalThis.pandaTubeKeywordMatch;
+    const entries = matchApi ? matchApi.migrateKeywordList(settings.blockedKeywords) : normalizeLegacyKeywords(settings.blockedKeywords);
+    const matchers = matchApi ? matchApi.compileKeywordMatchers(entries) : [];
+    if (!settings.keywordBlocker || !entries.length) return;
 
     ytTweaks.sheet.textContent += `
     .yttw-keyword-blocked {
@@ -25,7 +27,7 @@ ytTweaks.tweaks.push(function (settings) {
         scheduled = false;
         for (const card of document.querySelectorAll(CARD_SELECTOR)) {
             const root = getCardRoot(card);
-            if (cardMatchesBlockedKeyword(root, keywords)) root.classList.add('yttw-keyword-blocked');
+            if (cardMatchesBlockedKeyword(root, entries)) root.classList.add('yttw-keyword-blocked');
             else root.classList.remove('yttw-keyword-blocked');
         }
     }
@@ -42,7 +44,8 @@ ytTweaks.tweaks.push(function (settings) {
     scheduleScan();
 
     ytTweaks.keywordBlocker = {
-        keywords,
+        keywords: entries.map(entry => entry.mode === 'substring' ? entry.text.toLowerCase() : entry.text),
+        entries,
         normalizeBlockedKeyword,
         getVideoTitle,
         cardMatchesBlockedKeyword,
@@ -55,12 +58,13 @@ ytTweaks.tweaks.push(function (settings) {
         }
     };
 
-    function normalizeBlockedKeywords(list) {
+    function normalizeLegacyKeywords(list) {
         if (!Array.isArray(list)) return [];
-        return [...new Set(list.map(normalizeBlockedKeyword).filter(Boolean))];
+        return [...new Set(list.map(normalizeBlockedKeyword).filter(Boolean))].map(text => ({ text, mode: 'substring' }));
     }
 
     function normalizeBlockedKeyword(entry) {
+        if (entry && typeof entry === 'object') return String(entry.text || entry.keyword || '').trim().toLowerCase();
         return String(entry || '').trim().toLowerCase();
     }
 
@@ -73,9 +77,22 @@ ytTweaks.tweaks.push(function (settings) {
     }
 
     function cardMatchesBlockedKeyword(card, blockedKeywords) {
-        const title = getVideoTitle(card).toLowerCase();
+        const title = getVideoTitle(card);
         if (!title) return false;
-        return blockedKeywords.some(keyword => title.includes(keyword));
+
+        try {
+            if (matchApi) {
+                const compiled = Array.isArray(blockedKeywords) && blockedKeywords[0]?.test
+                    ? blockedKeywords
+                    : (blockedKeywords === entries ? matchers : matchApi.compileKeywordMatchers(blockedKeywords));
+                return matchApi.titleMatchesKeywords(title, compiled);
+            }
+
+            const lowered = title.toLowerCase();
+            return (blockedKeywords || []).some(keyword => lowered.includes(normalizeBlockedKeyword(keyword)));
+        } catch {
+            return false;
+        }
     }
 
     function getCardRoot(el) {

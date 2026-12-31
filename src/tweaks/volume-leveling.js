@@ -41,13 +41,15 @@ ytTweaks.connectPlaybackAudioGraph = function (video) {
 };
 
 ytTweaks.tweaks.push(function (settings) {
-	if (!settings.volumeLeveling) {
+	const perChannel = !!settings.perChannelPlayback;
+	if (!settings.volumeLeveling && !perChannel) {
 		ytTweaks.volumeLeveling?.storageChanged();
 		delete ytTweaks.volumeLeveling;
 		return;
 	}
 
 	const helpers = ytTweaks.volumeLevelingHelpers;
+	const channelHelpers = ytTweaks.perChannelPlaybackHelpers;
 	let lastGain = 1;
 
 	function getPlayer() {
@@ -56,6 +58,15 @@ ytTweaks.tweaks.push(function (settings) {
 
 	function getVideo(player) {
 		return player?.querySelector?.('video.html5-main-video') || player?.querySelector?.('video') || player?.querySelector('video');
+	}
+
+	function resolveLeveling() {
+		if (channelHelpers && perChannel) {
+			return channelHelpers.resolveLeveling(settings, channelHelpers.getChannel());
+		}
+
+		const target = Number.isFinite(+settings.volumeLevelingTarget) ? +settings.volumeLevelingTarget : helpers.targetDb;
+		return { enabled: !!settings.volumeLeveling, target };
 	}
 
 	function ensureAudioGraph(video) {
@@ -84,8 +95,15 @@ ytTweaks.tweaks.push(function (settings) {
 		if (!player || !video) return lastGain;
 		if (player.classList?.contains('ad-showing') || String(player.className || '').includes('ad-showing')) return lastGain;
 
+		const resolved = resolveLeveling();
+		if (!resolved.enabled) {
+			lastGain = 1;
+			if (video.levelingGainNode) video.levelingGainNode.gain.value = 1;
+			return lastGain;
+		}
+
 		const loudness = helpers.readLoudness(player);
-		lastGain = helpers.computeGain(loudness);
+		lastGain = helpers.computeGain(loudness, resolved.target);
 
 		const gainNode = ensureAudioGraph(video);
 		if (gainNode) gainNode.gain.value = lastGain;

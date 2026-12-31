@@ -1856,6 +1856,7 @@ ytTweaks.tweaks.push(function (settings) {
 		document.addEventListener('loadstart', setSpeed, true);
 
 		const speedButton = document.createElement('button');
+		speedButton.classList.add('yttw-channel-speed');
 
 		if (settings.channelSpeedButton)  {
 			ytTweaks.getMessage('set_channel_speed').then(function (strg) {

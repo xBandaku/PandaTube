@@ -21,15 +21,22 @@ function crc32(buffer) {
     return (crc ^ 0xffffffff) >>> 0;
 }
 
+const ZIP_FILE_MODE = 0o100644;
+const ZIP_VERSION_MADE_BY = (3 << 8) | 20;
+
+function compareNames(a, b) {
+    return a < b ? -1 : a > b ? 1 : 0;
+}
+
 function dosDateTime(date) {
-    const year = Math.max(date.getFullYear(), 1980);
-    const dosTime = (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2);
-    const dosDate = ((year - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate();
+    const year = Math.max(date.getUTCFullYear(), 1980);
+    const dosTime = (date.getUTCHours() << 11) | (date.getUTCMinutes() << 5) | Math.floor(date.getUTCSeconds() / 2);
+    const dosDate = ((year - 1980) << 9) | ((date.getUTCMonth() + 1) << 5) | date.getUTCDate();
     return { dosTime, dosDate };
 }
 
 function walkFiles(dir, prefix = '') {
-    const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+    const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => compareNames(a.name, b.name));
     const files = [];
     for (const entry of entries) {
         const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
@@ -43,12 +50,13 @@ function walkFiles(dir, prefix = '') {
     return files;
 }
 
-function zipDirectory(sourceDir, zipPath) {
+function zipDirectory(sourceDir, zipPath, options = {}) {
     const files = walkFiles(sourceDir);
     const chunks = [];
     const centrals = [];
     let offset = 0;
-    const now = dosDateTime(new Date());
+    const stamp = dosDateTime(options.mtime instanceof Date ? options.mtime : new Date(0));
+    const externalAttrs = (ZIP_FILE_MODE * 0x10000) >>> 0;
 
     for (const file of files) {
         const data = fs.readFileSync(file.full);
@@ -60,8 +68,8 @@ function zipDirectory(sourceDir, zipPath) {
         local.writeUInt16LE(20, 4);
         local.writeUInt16LE(0, 6);
         local.writeUInt16LE(8, 8);
-        local.writeUInt16LE(now.dosTime, 10);
-        local.writeUInt16LE(now.dosDate, 12);
+        local.writeUInt16LE(stamp.dosTime, 10);
+        local.writeUInt16LE(stamp.dosDate, 12);
         local.writeUInt32LE(crc, 14);
         local.writeUInt32LE(compressed.length, 18);
         local.writeUInt32LE(data.length, 22);
@@ -72,12 +80,12 @@ function zipDirectory(sourceDir, zipPath) {
 
         const central = Buffer.alloc(46);
         central.writeUInt32LE(0x02014b50, 0);
-        central.writeUInt16LE(20, 4);
+        central.writeUInt16LE(ZIP_VERSION_MADE_BY, 4);
         central.writeUInt16LE(20, 6);
         central.writeUInt16LE(0, 8);
         central.writeUInt16LE(8, 10);
-        central.writeUInt16LE(now.dosTime, 12);
-        central.writeUInt16LE(now.dosDate, 14);
+        central.writeUInt16LE(stamp.dosTime, 12);
+        central.writeUInt16LE(stamp.dosDate, 14);
         central.writeUInt32LE(crc, 16);
         central.writeUInt32LE(compressed.length, 20);
         central.writeUInt32LE(data.length, 24);
@@ -86,7 +94,7 @@ function zipDirectory(sourceDir, zipPath) {
         central.writeUInt16LE(0, 32);
         central.writeUInt16LE(0, 34);
         central.writeUInt16LE(0, 36);
-        central.writeUInt32LE(0, 38);
+        central.writeUInt32LE(externalAttrs, 38);
         central.writeUInt32LE(offset, 42);
         centrals.push(Buffer.concat([central, name]));
 

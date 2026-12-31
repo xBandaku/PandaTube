@@ -5,9 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
-## Unreleased
+## v2026.12.30
 ## New
 - Automatically enable fullscreen on watch pages
+
+## Changed
+- Added a CI workflow that runs the test suite, builds the Chrome, Edge and Firefox zips, and lints the Firefox build on pull requests and pushes to `main`.
 
 ## v2026.12.29
 ## New

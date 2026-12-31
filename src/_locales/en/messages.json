@@ -98,6 +98,27 @@
     "key_binder_instruction": {
         "message": "Press a key or combination for "
     },
+    "enable_keyboard_shortcuts": {
+        "message": "Keyboard shortcuts"
+    },
+    "enable_keyboard_shortcuts_option_sub_label": {
+        "message": "Adds extra shortcuts for speed, Theater mode, SponsorBlock, and volume leveling. Existing PandaTube hotkeys stay unchanged."
+    },
+    "shortcut_capture_placeholder": {
+        "message": "Press a key"
+    },
+    "shortcut_conflict_youtube": {
+        "message": "This key is already used by YouTube."
+    },
+    "shortcut_conflict_pandatube": {
+        "message": "This key is already used by another PandaTube shortcut."
+    },
+    "reset_keyboard_shortcuts": {
+        "message": "Reset shortcuts"
+    },
+    "reset_to_defaults": {
+        "message": "Reset to defaults"
+    },
     "off": {
         "message": "Off"
     },
@@ -196,6 +217,12 @@
     },
     "theater_mode": {
         "message": "Theater mode"
+    },
+    "shortcut_toggle_theater": {
+        "message": "Toggle Theater mode"
+    },
+    "shortcut_disable_theater": {
+        "message": "Disable Theater mode shortcut"
     },
     "auto_theater_mode": {
         "message": "Automatically enable Theater mode"
@@ -501,11 +528,29 @@
     "increase_speed": {
         "message": "Increase speed"
     },
+    "shortcut_speed_up": {
+        "message": "Speed up"
+    },
+    "shortcut_disable_speed_up": {
+        "message": "Disable speed up shortcut"
+    },
     "decrease_speed": {
         "message": "Decrease speed"
     },
+    "shortcut_speed_down": {
+        "message": "Speed down"
+    },
+    "shortcut_disable_speed_down": {
+        "message": "Disable speed down shortcut"
+    },
     "normal_speed": {
         "message": "Normal speed"
+    },
+    "shortcut_speed_reset": {
+        "message": "Reset speed"
+    },
+    "shortcut_disable_speed_reset": {
+        "message": "Disable speed reset shortcut"
     },
     "custom_speed": {
         "message": "Custom speed"
@@ -891,6 +936,9 @@
     "community": {
         "message": "Community"
     },
+    "keyboard_shortcuts": {
+        "message": "Keyboard shortcuts"
+    },
     "sponsorblock": {
         "message": "SponsorBlock"
     },
@@ -941,6 +989,15 @@
     },
     "sb_skipped_segment": {
         "message": "Skipped"
+    },
+    "shortcut_skip_sponsorblock": {
+        "message": "Skip SponsorBlock segment"
+    },
+    "shortcut_skip_sponsorblock_option_sub_label": {
+        "message": "Works only when SponsorBlock is enabled."
+    },
+    "shortcut_disable_sponsorblock": {
+        "message": "Disable SponsorBlock skip shortcut"
     },
     "return_youtube_dislike": {
         "message": "Return YouTube Dislike counts"
@@ -1083,6 +1140,12 @@
     },
     "per_channel_leveling_on": {
         "message": "On"
+    },
+    "shortcut_toggle_volume_leveling": {
+        "message": "Toggle volume leveling"
+    },
+    "shortcut_disable_volume_leveling": {
+        "message": "Disable volume leveling shortcut"
     },
     "auto_max_quality": {
         "message": "Automatically use the highest quality"

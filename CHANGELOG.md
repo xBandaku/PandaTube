@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
+## Unreleased
+## New
+- Quick toggles in the toolbar popup, including a per-site pause-all switch
+
 ## v2026.12.29
 ## New
 - Rebrand the extension from YT Tweaks to PandaTube

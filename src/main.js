@@ -365,7 +365,13 @@ document.addEventListener('yttwStorageData', function (e) {
     initTweaks(e.detail);
 }, { once: true });
 
+function isSitePaused(settings) {
+    const pausedSites = settings?.pausedSites;
+    return !!(pausedSites && typeof pausedSites == 'object' && pausedSites[location.hostname]);
+}
+
 function initTweaks(settings) {
+    if (isSitePaused(settings)) return;
     for (const func of ytTweaks.tweaks) func(settings);
 }
 })();

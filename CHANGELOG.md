@@ -8,6 +8,8 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 ## Unreleased
 ## New
 - Quick toggles in the toolbar popup, including a per-site pause-all switch
+- Resume where you left off, with a local playback-position history and a clear-history button
+- Hide watched videos continues to use the existing per-feed hide and dim options
 
 ## v2026.12.30
 ## New

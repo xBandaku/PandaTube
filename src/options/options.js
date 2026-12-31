@@ -77,6 +77,10 @@ document.addEventListener('click', function (e) {
         handleExportClick(button);
     }
 
+    else if (button = e.target.closest('#clearWatchProgressHistory')) {
+        chrome.storage.local.remove('watchProgressHistory');
+    }
+
     else if (button = e.target.closest('.tabHeading')) {
         handleTabClick(button);
     }

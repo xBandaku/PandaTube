@@ -32,6 +32,7 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 - Channel blocker
 - Keyword blocker
 - Remember playback speed for each channel
+- Per-channel quality, quality cap, and volume leveling
 - Automatically use the highest quality
 - Volume leveling
 - Reapply Theater mode on later watch-page navigations

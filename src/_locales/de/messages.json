@@ -564,6 +564,30 @@
     "set_channel_speed": {
         "message": "Kanalgeschwindigkeit festlegen"
     },
+    "set_channel_playback": {
+        "message": "Kanalwiedergabe festlegen"
+    },
+    "saved_per_channel_overrides": {
+        "message": "Gespeicherte Überschreibungen pro Kanal"
+    },
+    "clear_channel_override": {
+        "message": "Kanalüberschreibung löschen"
+    },
+    "save_channel_override": {
+        "message": "Speichern"
+    },
+    "use_global_setting": {
+        "message": "Globale Einstellung verwenden"
+    },
+    "no_channel_overrides": {
+        "message": "Keine Kanalüberschreibungen"
+    },
+    "per_channel_quality": {
+        "message": "Kanalqualität"
+    },
+    "per_channel_quality_cap": {
+        "message": "Qualitätslimit des Kanals"
+    },
     "left_click": {
         "message": "Linksklick"
     },
@@ -1096,6 +1120,12 @@
     "remember_channel_speed_option_sub_label": {
         "message": "Speichert die gewählte Geschwindigkeit eines Kanals und stellt sie beim nächsten Video dieses Kanals wieder her. Andere Kanäle verwenden den globalen Standard."
     },
+    "per_channel_playback": {
+        "message": "Qualität und Lautstärkeangleichung pro Kanal"
+    },
+    "per_channel_playback_option_sub_label": {
+        "message": "Erlaubt jedem Kanal, Qualität, Qualitätslimit und Lautstärkeangleichung zu überschreiben. Kanäle ohne Überschreibung behalten die globalen Einstellungen. Standardmäßig aus."
+    },
     "volume_leveling": {
         "message": "Lautstärke angleichen"
     },
@@ -1104,6 +1134,12 @@
     },
     "volume_leveling_option_sub_label": {
         "message": "Hält die Lautstärke zwischen Videos möglichst gleichmäßig."
+    },
+    "volume_leveling_target": {
+        "message": "Ziel-Lautheit"
+    },
+    "per_channel_leveling_on": {
+        "message": "Ein"
     },
     "shortcut_toggle_volume_leveling": {
         "message": "Lautstärkeangleichung umschalten"

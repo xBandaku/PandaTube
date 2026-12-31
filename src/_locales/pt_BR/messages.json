@@ -564,6 +564,30 @@
     "set_channel_speed": {
         "message": "Definir velocidade do canal"
     },
+    "set_channel_playback": {
+        "message": "Definir reprodução do canal"
+    },
+    "saved_per_channel_overrides": {
+        "message": "Substituições por canal salvas"
+    },
+    "clear_channel_override": {
+        "message": "Limpar substituição do canal"
+    },
+    "save_channel_override": {
+        "message": "Salvar"
+    },
+    "use_global_setting": {
+        "message": "Usar configuração global"
+    },
+    "no_channel_overrides": {
+        "message": "Nenhuma substituição de canal"
+    },
+    "per_channel_quality": {
+        "message": "Qualidade do canal"
+    },
+    "per_channel_quality_cap": {
+        "message": "Limite de qualidade do canal"
+    },
     "left_click": {
         "message": "Clique esquerdo"
     },
@@ -1096,6 +1120,12 @@
     "remember_channel_speed_option_sub_label": {
         "message": "Salva a velocidade escolhida em um canal e a restaura na próxima vez que você assistir a esse canal. Os outros canais usam o padrão global."
     },
+    "per_channel_playback": {
+        "message": "Qualidade e nivelamento de volume por canal"
+    },
+    "per_channel_playback_option_sub_label": {
+        "message": "Permite que cada canal substitua a qualidade, o limite de qualidade e o nivelamento de volume. Canais sem substituição mantêm as configurações globais. Desativado por padrão."
+    },
     "volume_leveling": {
         "message": "Nivelamento de volume"
     },
@@ -1104,6 +1134,12 @@
     },
     "volume_leveling_option_sub_label": {
         "message": "Mantém o volume mais consistente entre os vídeos."
+    },
+    "volume_leveling_target": {
+        "message": "Volume alvo"
+    },
+    "per_channel_leveling_on": {
+        "message": "Ligado"
     },
     "shortcut_toggle_volume_leveling": {
         "message": "Alternar nivelamento de volume"

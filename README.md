@@ -37,6 +37,7 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 - Default video quality / Auto HD/4k/8k
 - Default video speed
 - Custom speeds for each channel / Per-channel video speed
+- Per-channel quality, quality cap, and volume leveling
 - Quickly adjust playback speed and volume with the mouse wheel
 - Seek the video with the mouse wheel
 - Video focus

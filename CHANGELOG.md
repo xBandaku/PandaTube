@@ -10,6 +10,13 @@ and this project adheres to [Calendar Versioning](https://calver.org/).
 - Resume where you left off, with a local playback-position history and a clear-history button
 - Hide watched videos continues to use the existing per-feed hide and dim options
 
+## v2026.12.30
+## New
+- Automatically enable fullscreen on watch pages
+
+## Changed
+- Added a CI workflow that runs the test suite, builds the Chrome, Edge and Firefox zips, and lints the Firefox build on pull requests and pushes to `main`.
+
 ## v2026.12.29
 ## New
 - Rebrand the extension from YT Tweaks to PandaTube

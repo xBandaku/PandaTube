@@ -86,6 +86,8 @@ SponsorBlock and Return YouTube Dislike are optional and disabled until you turn
 
 No submissions, user IDs, analytics, or tracking are used.
 
+Privacy policy: [https://xbandaku.github.io/PandaTube/privacy.html](https://xbandaku.github.io/PandaTube/privacy.html)
+
 ## Build
 
 
@@ -113,4 +115,4 @@ npx --yes web-ext lint --source-dir dist/firefox
 
 GitHub Actions runs CI on pull requests and on pushes to `main`. The workflow uses Node 24, runs `npm ci`, `npm test`, `node scripts/build.js`, and `npx web-ext lint --source-dir dist/firefox`, then rebuilds and compares the zip SHA-256 hashes. Lint errors fail the job; warnings do not. The three zip files are uploaded as workflow artifacts.
 
-Store listing text lives in [`store/`](store/). Fill in the TODO store and donation URLs before publishing. Nothing in this repository publishes the extension or creates store accounts.
+Store listing text lives in [`store/`](store/). Submission steps are in [`store/SUBMISSION.md`](store/SUBMISSION.md). Fill in the TODO store and donation URLs before publishing. Nothing in this repository publishes the extension or creates store accounts.

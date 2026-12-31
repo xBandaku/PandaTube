@@ -98,6 +98,27 @@
     "key_binder_instruction": {
         "message": "Drücke eine Taste oder Tastenkombination für "
     },
+    "enable_keyboard_shortcuts": {
+        "message": "Tastenkürzel"
+    },
+    "enable_keyboard_shortcuts_option_sub_label": {
+        "message": "Fügt zusätzliche Kürzel für Geschwindigkeit, Kinomodus, SponsorBlock und Lautstärkeangleichung hinzu. Vorhandene PandaTube-Tastenkürzel bleiben unverändert."
+    },
+    "shortcut_capture_placeholder": {
+        "message": "Taste drücken"
+    },
+    "shortcut_conflict_youtube": {
+        "message": "Diese Taste wird bereits von YouTube verwendet."
+    },
+    "shortcut_conflict_pandatube": {
+        "message": "Diese Taste wird bereits von einem anderen PandaTube-Kürzel verwendet."
+    },
+    "reset_keyboard_shortcuts": {
+        "message": "Kürzel zurücksetzen"
+    },
+    "reset_to_defaults": {
+        "message": "Auf Standard zurücksetzen"
+    },
     "off": {
         "message": "Aus"
     },
@@ -196,6 +217,12 @@
     },
     "theater_mode": {
         "message": "Kinomodus"
+    },
+    "shortcut_toggle_theater": {
+        "message": "Kinomodus umschalten"
+    },
+    "shortcut_disable_theater": {
+        "message": "Kinomodus-Kürzel deaktivieren"
     },
     "auto_theater_mode": {
         "message": "Kinomodus automatisch aktivieren"
@@ -501,11 +528,29 @@
     "increase_speed": {
         "message": "Geschwindigkeit erhöhen"
     },
+    "shortcut_speed_up": {
+        "message": "Geschwindigkeit erhöhen"
+    },
+    "shortcut_disable_speed_up": {
+        "message": "Kürzel zum Erhöhen der Geschwindigkeit deaktivieren"
+    },
     "decrease_speed": {
         "message": "Geschwindigkeit verringern"
     },
+    "shortcut_speed_down": {
+        "message": "Geschwindigkeit verringern"
+    },
+    "shortcut_disable_speed_down": {
+        "message": "Kürzel zum Verringern der Geschwindigkeit deaktivieren"
+    },
     "normal_speed": {
         "message": "Normale Geschwindigkeit"
+    },
+    "shortcut_speed_reset": {
+        "message": "Geschwindigkeit zurücksetzen"
+    },
+    "shortcut_disable_speed_reset": {
+        "message": "Kürzel zum Zurücksetzen der Geschwindigkeit deaktivieren"
     },
     "custom_speed": {
         "message": "Benutzerdefinierte Geschwindigkeit"
@@ -867,6 +912,9 @@
     "community": {
         "message": "Community"
     },
+    "keyboard_shortcuts": {
+        "message": "Tastenkürzel"
+    },
     "sponsorblock": {
         "message": "SponsorBlock"
     },
@@ -917,6 +965,15 @@
     },
     "sb_skipped_segment": {
         "message": "Übersprungen"
+    },
+    "shortcut_skip_sponsorblock": {
+        "message": "SponsorBlock-Segment überspringen"
+    },
+    "shortcut_skip_sponsorblock_option_sub_label": {
+        "message": "Funktioniert nur, wenn SponsorBlock aktiviert ist."
+    },
+    "shortcut_disable_sponsorblock": {
+        "message": "SponsorBlock-Überspringen-Kürzel deaktivieren"
     },
     "return_youtube_dislike": {
         "message": "Return YouTube Dislike-Zähler"
@@ -1047,6 +1104,12 @@
     },
     "volume_leveling_option_sub_label": {
         "message": "Hält die Lautstärke zwischen Videos möglichst gleichmäßig."
+    },
+    "shortcut_toggle_volume_leveling": {
+        "message": "Lautstärkeangleichung umschalten"
+    },
+    "shortcut_disable_volume_leveling": {
+        "message": "Kürzel für Lautstärkeangleichung deaktivieren"
     },
     "auto_max_quality": {
         "message": "Automatisch die höchste Qualität verwenden"

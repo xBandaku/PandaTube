@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PandaTube privacy policy</title>
+    <meta name="description" content="Privacy policy for the PandaTube browser extension: local settings, optional SponsorBlock and Return YouTube Dislike lookups, no analytics, no tracking, and no sale of data.">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="wrap">
+      <header class="site">
+        <img src="icon.svg" width="48" height="48" alt="">
+        <strong>PandaTube</strong>
+        <nav class="site" aria-label="Site">
+          <a href="index.html">Home</a>
+          <a href="https://github.com/xBandaku/PandaTube">Source</a>
+        </nav>
+      </header>
+      <main id="content" class="card">
+        <h1>Privacy policy</h1>
+        <p class="muted">Last updated: 31 December 2026. This policy describes PandaTube version 2026.12.30 and later builds from the same source.</p>
+
+        <h2>Summary</h2>
+        <p>PandaTube is a browser extension that customizes YouTube pages in your browser. The developer does not operate a PandaTube account service, analytics service, or advertising network. PandaTube does not sell personal data.</p>
+        <ul>
+          <li>Your options are stored in the browser’s local extension storage.</li>
+          <li>SponsorBlock and Return YouTube Dislike are optional and off until you enable them.</li>
+          <li>When SponsorBlock is enabled, PandaTube sends a 5-character prefix of the SHA-256 hash of the current video ID to <code>sponsor.ajay.app</code>.</li>
+          <li>When Return YouTube Dislike is enabled, PandaTube sends the current video ID to <code>returnyoutubedislikeapi.com</code>.</li>
+          <li>PandaTube does not use analytics, tracking pixels, or advertising identifiers.</li>
+        </ul>
+
+        <h2>Who is responsible</h2>
+        <p>PandaTube is maintained in the public repository <a href="https://github.com/xBandaku/PandaTube">github.com/xBandaku/PandaTube</a>. Contact is through <a href="https://github.com/xBandaku/PandaTube/issues">GitHub issues</a>.</p>
+
+        <h2>What PandaTube stores on your device</h2>
+        <p>PandaTube saves the options you choose with the browser extension storage API, using local storage (<code>chrome.storage.local</code> in Chromium browsers, and the equivalent local extension storage in Firefox). The current code does not write settings to browser sync storage.</p>
+        <p>Those settings can include:</p>
+        <ul>
+          <li>Which tweaks are on or off, including toolbar popup quick toggles</li>
+          <li>Whether PandaTube is paused on a site</li>
+          <li>Layout, playback, theme, hotkey, and appearance choices</li>
+          <li>Channel and keyword block lists you enter</li>
+          <li>Custom CSS and custom JavaScript you enter</li>
+          <li>PandaTube options-page theme and accent color</li>
+          <li>If you turn on resume-where-you-left-off, a local playback-position history keyed by video ID</li>
+        </ul>
+        <p>Some playback tweaks also read or write YouTube’s own page storage on <code>youtube.com</code>, such as <code>localStorage</code> and <code>sessionStorage</code> keys used for quality, speed, volume, or autoplay. That data stays in the browser with the YouTube site. PandaTube does not upload it to the developer.</p>
+        <p>If you export settings, PandaTube writes a JSON file that you download. Playback-position history is left out of that export. If you import settings, PandaTube reads a file or text that you provide. Export and import stay on your device unless you choose to share the file yourself.</p>
+        <p>You can delete stored options by resetting them in the extension, clearing the extension’s storage, or uninstalling PandaTube. Resume history can also be cleared from the options page.</p>
+
+        <h2>What PandaTube reads on YouTube</h2>
+        <p>To apply the tweaks you enable, PandaTube runs content scripts on <code>https://www.youtube.com/*</code>. Those scripts read the YouTube page, including video IDs in the address bar, titles, channel names, and player state, and then change the page in the browser. This processing happens locally. The developer does not receive a copy of the pages you visit.</p>
+        <p>If you enter custom JavaScript, PandaTube stores that text locally and runs it on YouTube pages. That code is yours. PandaTube does not send it to the developer.</p>
+
+        <h2>Optional network requests</h2>
+        <p>A default install does not contact SponsorBlock or Return YouTube Dislike. Those requests happen only after you turn the matching option on. Requests use HTTPS. Cookies and other credentials are omitted.</p>
+
+        <h3>SponsorBlock</h3>
+        <p>When SponsorBlock is enabled, PandaTube hashes the current video ID with SHA-256 and sends only the first 5 characters of that hash to:</p>
+        <p><code>GET https://sponsor.ajay.app/api/skipSegments/{sha256Prefix}</code></p>
+        <p>The request also includes a fixed list of segment categories and action types. The raw video ID is not sent. SponsorBlock returns candidate segments for every video whose hash starts with that prefix. PandaTube then keeps the segments that match the video you are watching. Segment data is provided by <a href="https://sponsor.ajay.app/">SponsorBlock</a> and licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+
+        <h3>Return YouTube Dislike</h3>
+        <p>When Return YouTube Dislike is enabled, PandaTube sends the current video ID to:</p>
+        <p><code>GET https://returnyoutubedislikeapi.com/votes?videoId={videoId}</code></p>
+        <p>The response is used to show a dislike count. Counts come from <a href="https://returnyoutubedislike.com/">Return YouTube Dislike</a> and can be estimates. Use of that API is subject to the <a href="https://returnyoutubedislike.com/docs/usage-rights">Return YouTube Dislike usage rights</a>.</p>
+
+        <h3>What those services receive</h3>
+        <p>Like any HTTPS request, these lookups reveal your IP address and ordinary connection metadata to the service you contact. PandaTube does not add an account ID, advertising ID, or analytics identifier. PandaTube does not submit votes, skip segments, or other community contributions.</p>
+        <p>SponsorBlock and Return YouTube Dislike have their own privacy practices. This policy covers only what PandaTube sends.</p>
+
+        <h2>What PandaTube does not do</h2>
+        <ul>
+          <li>No analytics or telemetry</li>
+          <li>No tracking pixels, fingerprinting, or advertising profiles</li>
+          <li>No sale or rental of personal data</li>
+          <li>No PandaTube user accounts</li>
+          <li>No collection of payment, health, or authentication data</li>
+          <li>No transmission of your settings, block lists, watch history, custom CSS, or custom JavaScript to the developer</li>
+        </ul>
+
+        <h2>Permissions</h2>
+        <p>PandaTube requests only the permissions it needs for the features above:</p>
+        <ul>
+          <li><code>storage</code>: saves your options in local extension storage so they persist between visits.</li>
+          <li><code>contextMenus</code>: adds an optional Block this channel item on YouTube. The item stays hidden until you turn that option on.</li>
+          <li>Host access to <code>https://www.youtube.com/*</code>: lets content scripts read and adjust YouTube pages for the tweaks you enable.</li>
+          <li>Host access to <code>https://sponsor.ajay.app/*</code>: lets the optional SponsorBlock feature look up skip segments with a hash prefix.</li>
+          <li>Host access to <code>https://returnyoutubedislikeapi.com/*</code>: lets the optional Return YouTube Dislike feature fetch dislike counts for the current video.</li>
+        </ul>
+        <p>PandaTube does not request tabs, history, cookies, identity, or browsing-data permissions.</p>
+
+        <h2>Chrome Web Store Limited Use</h2>
+        <p>PandaTube’s use of information received from Chrome APIs follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. Page content and video identifiers are used only to provide the YouTube customizations and optional community lookups described in this policy. They are not used for advertising, sold, or transferred except as needed to provide those user-facing features.</p>
+
+        <h2>Children</h2>
+        <p>PandaTube is a general-audience YouTube customization tool. It does not knowingly collect personal information from children.</p>
+
+        <h2>Changes</h2>
+        <p>If PandaTube’s data practices change, this page will be updated and the date at the top will change.</p>
+
+        <h2>Contact</h2>
+        <p>Ask privacy questions or report a problem by opening a <a href="https://github.com/xBandaku/PandaTube/issues">GitHub issue</a> on the PandaTube repository.</p>
+      </main>
+      <footer class="site">
+        <a href="index.html">Back to PandaTube</a>
+      </footer>
+    </div>
+  </body>
+</html>

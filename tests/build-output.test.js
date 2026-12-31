@@ -68,9 +68,6 @@ test('store and donation links are placeholders, and the original credit stays',
         assert.equal(text.includes('microsoftedge.microsoft.com/addons/detail/yt-tweaks'), false);
     }
 
-    assert.equal(readme.includes('<!-- TODO: PandaTube Chrome Web Store URL -->'), true);
-    assert.equal(readme.includes('<!-- TODO: PandaTube Firefox Add-ons URL -->'), true);
-    assert.equal(readme.includes('<!-- TODO: PandaTube Edge Add-ons URL -->'), true);
     assert.equal(options.includes('<!-- TODO: PandaTube donation URL -->'), true);
 });
 

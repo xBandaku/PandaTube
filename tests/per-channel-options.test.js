@@ -35,7 +35,7 @@ test('player.html keeps the new controls next to the existing channel-speed opti
     const feature = html.indexOf('id="perChannelPlayback"');
     const quality = html.indexOf('id="videoQuality"');
     assert.ok(speed > 0 && feature > speed && quality > feature);
-    assert.equal(html.includes('id="autoFullscreen"'), false);
+    assert.equal(html.includes('id="autoFullscreen"'), true);
 });
 
 test('locale strings exist for en, de, and pt_BR next to playback keys', () => {

@@ -131,6 +131,7 @@
         let unskipped = Object.create(null);
         let lastSkipped = null;
         let seeking = false;
+        let autoSkipping = false;
         let notice, noticeTimer;
 
         ytTweaks.sheet.textContent += `
@@ -244,8 +245,8 @@
             if (!video || !segments.length || isAdPlaying() || seeking) return;
 
             const time = video.currentTime;
+            if (autoSkipping) autoSkipping = false;
             if (lastSkipped && (time < lastSkipped.start - 0.2 || time >= lastSkipped.end + 0.05)) {
-                if (time < lastSkipped.start - 0.2) unskipped[lastSkipped.UUID || lastSkipped.start] = true;
                 lastSkipped = null;
             }
 
@@ -256,8 +257,13 @@
             if (skipSegment) {
                 const target = skipTarget(skipSegment);
                 if (skipSegment.category == 'poi_highlight' || skipSegment.actionType == 'poi') {
-                    if (Math.abs(time - skipSegment.start) > 0.2) video.currentTime = skipSegment.start;
+                    unskipped[skipSegment.UUID || skipSegment.start] = true;
+                    if (Math.abs(time - skipSegment.start) > 0.2) {
+                        autoSkipping = true;
+                        video.currentTime = skipSegment.start;
+                    }
                 } else if (target > time) {
+                    autoSkipping = true;
                     video.currentTime = target;
                     lastSkipped = skipSegment;
                     ytTweaks.getMessage('sb_skipped_segment').then(function (text) {
@@ -288,6 +294,11 @@
             seeking = false;
             getPlayerAndVideo();
             if (!video) return;
+            if (autoSkipping) {
+                autoSkipping = false;
+                onTimeUpdate();
+                return;
+            }
             const inside = findActiveSegment(segments, video.currentTime, function (segment) {
                 return segment.userAction == 'skip';
             });

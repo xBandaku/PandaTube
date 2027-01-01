@@ -147,6 +147,8 @@
             const pending = ytTweaks.fetchCommunityApi(buildBrandingUrl(prefix)).then(function (payload) {
                 return payload && typeof payload == 'object' ? payload : {};
             }).catch(function () {
+                // A failed lookup (rate limit, network error) is not cached, so a later scan can retry.
+                if (prefixCache.get(prefix) === pending) prefixCache.delete(prefix);
                 return {};
             });
             prefixCache.set(prefix, pending);
@@ -238,7 +240,14 @@
                 return;
             }
             const url = buildThumbnailUrl(videoId, timestamp, state.originalSrc);
-            if (state.applied == url && img.getAttribute('src') == url) return;
+            if (state.applied == url && img.getAttribute('src') == url) {
+                // YouTube may put srcset back; it would override the generated thumbnail.
+                if (img.hasAttribute('srcset')) {
+                    if (!state.originalSrcset) state.originalSrcset = img.getAttribute('srcset');
+                    img.removeAttribute('srcset');
+                }
+                return;
+            }
             if (!state.listening) {
                 state.listening = true;
                 img.addEventListener('error', function () {
@@ -329,6 +338,16 @@
             applyTitle(heading, videoId, pickTitle(branding));
         }
 
+        // Cards removed by SPA navigation should not stay referenced by the state maps.
+        function pruneDisconnected() {
+            for (const [target] of titleState) {
+                if (!target.isConnected) titleState.delete(target);
+            }
+            for (const [img] of imageState) {
+                if (!img.isConnected) imageState.delete(img);
+            }
+        }
+
         async function scan() {
             if (stopped) return;
             if (scanning) {
@@ -337,6 +356,7 @@
                 return;
             }
             scanning = true;
+            pruneDisconnected();
             try {
                 const jobs = collectCards().map(processCard);
                 jobs.push(processWatchTitle());
@@ -362,7 +382,7 @@
         const observer = new MutationObserver(function () {
             scheduleScan();
         });
-        observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'src'], characterData: true });
+        observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'src', 'srcset'], characterData: true });
 
         function onNavigate() {
             scheduleScan();

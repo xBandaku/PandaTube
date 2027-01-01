@@ -19,6 +19,7 @@
   },
   "host_permissions": [
     "https://sponsor.ajay.app/*",
+    "https://dearrow-thumb.ajay.app/*",
     "https://returnyoutubedislikeapi.com/*"
   ],
   "options_ui": {
@@ -57,6 +58,7 @@
         "tweaks/cleanup-keyword-blocker.js",
         "tweaks/community.js",
         "tweaks/sponsorblock.js",
+        "tweaks/dearrow.js",
         "tweaks/return-youtube-dislike.js",
         "tweaks/keyboard-shortcuts.js"
       ],

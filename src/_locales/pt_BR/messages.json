@@ -1008,11 +1008,26 @@
     "popup_return_youtube_dislike": {
         "message": "Return YouTube Dislike"
     },
+    "dearrow": {
+        "message": "Títulos e miniaturas do DeArrow"
+    },
+    "dearrow_titles": {
+        "message": "Substituir títulos dos vídeos"
+    },
+    "dearrow_thumbnails": {
+        "message": "Substituir miniaturas"
+    },
+    "dearrow_attribution": {
+        "message": "Títulos e miniaturas da comunidade do "
+    },
+    "dearrow_license_note": {
+        "message": ", licenciados sob "
+    },
     "community_attribution": {
         "message": "Atribuição"
     },
     "community_privacy_note": {
-        "message": "Estes recursos vêm desativados. Quando ativados, o PandaTube envia apenas um prefixo de 5 caracteres do hash do ID do vídeo ao SponsorBlock, ou o ID do vídeo ao Return YouTube Dislike. Nenhum dado de conta, analytics ou rastreamento é enviado."
+        "message": "Estes recursos vêm desativados. Quando ativados, o PandaTube envia apenas um prefixo do hash do ID do vídeo ao SponsorBlock (5 caracteres) e ao DeArrow (4 caracteres), ou o ID do vídeo ao Return YouTube Dislike. As miniaturas substitutas do DeArrow são carregadas pelo ID do vídeo. Nenhum dado de conta, analytics ou rastreamento é enviado."
     },
     "sponsorblock_attribution": {
         "message": "Dados de segmentos de "

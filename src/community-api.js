@@ -26,6 +26,7 @@
         if (parsed.username || parsed.password || parsed.hash) return false;
 
         if (parsed.hostname == 'sponsor.ajay.app') {
+            if (/^\/api\/branding\/[0-9a-f]{4}$/.test(parsed.pathname)) return parsed.search == '';
             if (!/^\/api\/skipSegments\/[0-9a-f]{5,32}$/i.test(parsed.pathname)) return false;
             const keys = [...parsed.searchParams.keys()];
             if (keys.some(function (key) { return key != 'categories' && key != 'actionTypes'; })) return false;

@@ -140,6 +140,7 @@
         let scanTimer = null;
         let stopped = false;
         let scanning = false;
+        let rescanPending = false;
 
         function loadPrefix(prefix) {
             if (prefixCache.has(prefix)) return prefixCache.get(prefix);
@@ -306,6 +307,11 @@
             if (!titleElement && !img) return;
             const branding = await brandingFor(videoId);
             if (stopped || !card.isConnected) return;
+            // The card may have been reused for another video while the lookup was pending.
+            if (cardVideoId(card) != videoId) {
+                scheduleScan();
+                return;
+            }
             if (titleElement && titleElement.isConnected) applyTitle(titleElement, videoId, pickTitle(branding));
             if (img && img.isConnected) applyThumbnail(img, videoId, pickThumbnail(branding));
         }
@@ -324,7 +330,12 @@
         }
 
         async function scan() {
-            if (stopped || scanning) return;
+            if (stopped) return;
+            if (scanning) {
+                // Cards added while a lookup is in flight are picked up afterwards.
+                rescanPending = true;
+                return;
+            }
             scanning = true;
             try {
                 const jobs = collectCards().map(processCard);
@@ -333,6 +344,10 @@
             } catch {
             } finally {
                 scanning = false;
+                if (rescanPending && !stopped) {
+                    rescanPending = false;
+                    scheduleScan();
+                }
             }
         }
 

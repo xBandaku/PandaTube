@@ -182,3 +182,49 @@ describe('DeArrow on a simulated YouTube page', function () {
         assert.equal(env.document.querySelector('h3').getAttribute('title'), 'Original laptop title');
     });
 });
+
+async function startDelayedDeArrow(delayMs) {
+    // The first card has no community data, so finishing its lookup changes nothing in the DOM.
+    const html = `<!doctype html><html><body>
+      <div id="grid">${cardHtml('dQw4w9WgXcQ', 'No community data')}</div>
+    </body></html>`;
+    const dom = createDom(html, 'https://www.youtube.com/results?search_query=laptop');
+    const setup = createYtTweaks(async function (url) {
+        await wait(delayMs);
+        if (url.includes('/api/branding/')) return brandingPayload();
+        return [];
+    });
+    const context = dom.getInternalVMContext();
+    context.ytTweaks = setup.ytTweaks;
+    context.TextEncoder = TextEncoder;
+    context.MutationObserver = dom.window.MutationObserver;
+    Object.defineProperty(context, 'crypto', { configurable: true, value: global.crypto });
+    vm.runInContext(readSrc('tweaks/dearrow.js'), context);
+    for (const tweak of context.ytTweaks.tweaks) tweak({ dearrow: true });
+    return { dom, document: dom.window.document, context };
+}
+
+describe('DeArrow while a branding lookup is pending', function () {
+    it('still replaces cards added while a lookup is in flight', async function () {
+        const env = await startDelayedDeArrow(500);
+        await wait(200);
+        env.document.getElementById('grid').insertAdjacentHTML('beforeend', cardHtml(VIDEO, 'Original laptop title'));
+        await wait(1800);
+        assert.deepEqual(titles(env.document), [
+            'No community data',
+            'AliExpress Crelander Dual Screen Laptop Review'
+        ]);
+    });
+
+    it('does not apply a stale result when a card is reused for another video', async function () {
+        const env = await startDelayedDeArrow(500);
+        await wait(200);
+        const card = env.document.querySelector('yt-lockup-view-model');
+        for (const link of card.querySelectorAll('a[href]')) link.setAttribute('href', '/watch?v=' + OTHER);
+        card.querySelector('a.ytLockupMetadataViewModelTitle span').textContent = 'Cicada 3301';
+        await wait(1800);
+        assert.deepEqual(titles(env.document), ['Cicada 3301']);
+        const img = card.querySelector('yt-thumbnail-view-model img');
+        assert.equal(img.getAttribute('src').includes('dearrow-thumb.ajay.app'), false);
+    });
+});

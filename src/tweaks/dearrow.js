@@ -184,6 +184,12 @@
                 // Element reused for another video: whatever is shown now is YouTube's text
                 // unless it is still our previous replacement.
                 if (current != state.applied) state.original = current;
+                if (state.element && state.elementTitle !== undefined && state.element.hasAttribute('title')) {
+                    const attr = state.element.getAttribute('title');
+                    // Keep the saved attribute unless it is still our previous replacement.
+                    if (attr != state.applied) state.elementTitle = attr;
+                    else if (state.elementTitle !== attr) state.element.setAttribute('title', state.elementTitle);
+                }
                 state.videoId = videoId;
                 state.applied = null;
             } else if (current != state.applied && current != state.original) {
@@ -192,6 +198,10 @@
 
             if (!title) {
                 if (state.applied !== null && target.textContent == state.applied) target.textContent = state.original;
+                if (state.element && state.elementTitle !== undefined && state.element.isConnected
+                    && state.element.getAttribute('title') != state.elementTitle) {
+                    state.element.setAttribute('title', state.elementTitle);
+                }
                 state.applied = null;
                 return;
             }

@@ -102,6 +102,7 @@ Firefox removes the temporary add-on when the browser restarts.
 - Custom CSS/JavaScript
 - SponsorBlock segment skipping or muting (off by default)
 - Return YouTube Dislike counts (off by default)
+- DeArrow community titles and thumbnails on video cards and the watch page (off by default)
 - Toolbar popup with quick toggles for hiding Shorts, channel and keyword blockers, SponsorBlock, Return YouTube Dislike, auto max quality, volume leveling, auto-fullscreen and auto-theater, plus **Pause all on this site**
 - Export and import settings, including blocked channel and keyword lists and keyboard shortcuts, as a versioned JSON file with an import preview
 - PandaTube theme for the options page and popup, with a custom accent color
@@ -109,12 +110,14 @@ Firefox removes the temporary add-on when the browser restarts.
 
 ## Community APIs and attribution
 
-SponsorBlock and Return YouTube Dislike are optional and disabled until you turn them on in the options page.
+SponsorBlock, Return YouTube Dislike and DeArrow are optional and disabled until you turn them on in the options page.
 
 - SponsorBlock lookups use the privacy-preserving hash-prefix endpoint `GET https://sponsor.ajay.app/api/skipSegments/{sha256Prefix}` and send only a 5-character prefix of the SHA-256 hash of the video ID, plus a fixed category list. Segment data is provided by [SponsorBlock](https://sponsor.ajay.app/) and licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - Dislike counts use `GET https://returnyoutubedislikeapi.com/votes?videoId={videoId}` and send only the video ID. Counts come from [Return YouTube Dislike](https://returnyoutubedislike.com/). Third-party use of that API requires attribution and is subject to the [usage rights](https://returnyoutubedislike.com/docs/usage-rights) (rate limits of 100 requests per minute and 10,000 per day). Dislike figures can be estimates.
 
-Responses are cached locally: 30 minutes for SponsorBlock and 10 minutes for Return YouTube Dislike, with up to 64 entries. Requests back off when either service responds with HTTP 429.
+- DeArrow lookups use the hash-prefix endpoint `GET https://sponsor.ajay.app/api/branding/{sha256Prefix}` and send only a 4-character prefix of the SHA-256 hash of each video ID shown on the page. Replacement thumbnails are loaded from `https://dearrow-thumb.ajay.app/api/v1/getThumbnail`, which receives the video ID and the chosen timestamp. Titles and thumbnails are provided by [DeArrow](https://dearrow.ajay.app/) and licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Only submissions that are locked or have at least 0 votes are used, and nothing changes when a video has no community data.
+
+Responses are cached locally: 30 minutes for SponsorBlock and DeArrow and 10 minutes for Return YouTube Dislike, with up to 64 entries. Requests back off when either service responds with HTTP 429.
 
 No submissions, user IDs, analytics, or tracking are used.
 

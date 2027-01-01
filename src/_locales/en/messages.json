@@ -1008,11 +1008,26 @@
     "popup_return_youtube_dislike": {
         "message": "Return YouTube Dislike"
     },
+    "dearrow": {
+        "message": "DeArrow titles and thumbnails"
+    },
+    "dearrow_titles": {
+        "message": "Replace video titles"
+    },
+    "dearrow_thumbnails": {
+        "message": "Replace thumbnails"
+    },
+    "dearrow_attribution": {
+        "message": "Community titles and thumbnails from "
+    },
+    "dearrow_license_note": {
+        "message": ", licensed under "
+    },
     "community_attribution": {
         "message": "Attribution"
     },
     "community_privacy_note": {
-        "message": "These features are off by default. When enabled, PandaTube sends only a 5-character hash prefix of the video ID to SponsorBlock, or the video ID to Return YouTube Dislike. No account, analytics, or tracking data is sent."
+        "message": "These features are off by default. When enabled, PandaTube sends only a hash prefix of the video ID to SponsorBlock (5 characters) and DeArrow (4 characters), or the video ID to Return YouTube Dislike. Replacement DeArrow thumbnails are loaded by video ID. No account, analytics, or tracking data is sent."
     },
     "sponsorblock_attribution": {
         "message": "Segment data from "

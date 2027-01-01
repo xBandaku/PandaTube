@@ -27,9 +27,10 @@
         <p>PandaTube is a browser extension that customizes YouTube pages in your browser. The developer does not operate a PandaTube account service, analytics service, or advertising network. PandaTube does not sell personal data.</p>
         <ul>
           <li>Your options are stored in the browser’s local extension storage.</li>
-          <li>SponsorBlock and Return YouTube Dislike are optional and off until you enable them.</li>
+          <li>SponsorBlock, Return YouTube Dislike and DeArrow are optional and off until you enable them.</li>
           <li>When SponsorBlock is enabled, PandaTube sends a 5-character prefix of the SHA-256 hash of the current video ID to <code>sponsor.ajay.app</code>.</li>
           <li>When Return YouTube Dislike is enabled, PandaTube sends the current video ID to <code>returnyoutubedislikeapi.com</code>.</li>
+          <li>When DeArrow is enabled, PandaTube sends a 4-character prefix of the SHA-256 hash of video IDs shown on the page to <code>sponsor.ajay.app</code>. Replacement thumbnails are requested from <code>dearrow-thumb.ajay.app</code> with the video ID and a timestamp.</li>
           <li>PandaTube does not use analytics, tracking pixels, or advertising identifiers.</li>
         </ul>
 
@@ -69,9 +70,14 @@
         <p><code>GET https://returnyoutubedislikeapi.com/votes?videoId={videoId}</code></p>
         <p>The response is used to show a dislike count. Counts come from <a href="https://returnyoutubedislike.com/">Return YouTube Dislike</a> and can be estimates. Use of that API is subject to the <a href="https://returnyoutubedislike.com/docs/usage-rights">Return YouTube Dislike usage rights</a>.</p>
 
+        <h3>DeArrow</h3>
+        <p>When DeArrow is enabled, PandaTube sends a 4-character hash prefix to:</p>
+        <p><code>GET https://sponsor.ajay.app/api/branding/{sha256Prefix}</code></p>
+        <p>The raw video ID is not sent to this endpoint. DeArrow returns community titles and thumbnails for every video whose hash starts with that prefix, and PandaTube keeps the entries for the videos on the page. When a replacement thumbnail is available, the browser loads it from <code>GET https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID={videoId}&amp;time={timestamp}</code>, which includes the video ID. Titles and thumbnails are provided by <a href="https://dearrow.ajay.app/">DeArrow</a> and licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+
         <h3>What those services receive</h3>
         <p>Like any HTTPS request, these lookups reveal your IP address and ordinary connection metadata to the service you contact. PandaTube does not add an account ID, advertising ID, or analytics identifier. PandaTube does not submit votes, skip segments, or other community contributions.</p>
-        <p>SponsorBlock and Return YouTube Dislike have their own privacy practices. This policy covers only what PandaTube sends.</p>
+        <p>SponsorBlock, Return YouTube Dislike and DeArrow have their own privacy practices. This policy covers only what PandaTube sends.</p>
 
         <h2>What PandaTube does not do</h2>
         <ul>
@@ -89,7 +95,8 @@
           <li><code>storage</code>: saves your options in local extension storage so they persist between visits.</li>
           <li><code>contextMenus</code>: adds an optional Block this channel item on YouTube. The item stays hidden until you turn that option on.</li>
           <li>Host access to <code>https://www.youtube.com/*</code>: lets content scripts read and adjust YouTube pages for the tweaks you enable.</li>
-          <li>Host access to <code>https://sponsor.ajay.app/*</code>: lets the optional SponsorBlock feature look up skip segments with a hash prefix.</li>
+          <li>Host access to <code>https://sponsor.ajay.app/*</code>: lets the optional SponsorBlock and DeArrow features look up skip segments and community titles with a hash prefix.</li>
+          <li>Host access to <code>https://dearrow-thumb.ajay.app/*</code>: lets the optional DeArrow feature load replacement thumbnails.</li>
           <li>Host access to <code>https://returnyoutubedislikeapi.com/*</code>: lets the optional Return YouTube Dislike feature fetch dislike counts for the current video.</li>
         </ul>
         <p>PandaTube does not request tabs, history, cookies, identity, or browsing-data permissions.</p>

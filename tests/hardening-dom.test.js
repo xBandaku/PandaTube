@@ -7,11 +7,13 @@ describe('safe DOM construction for previously flagged HTML insertion', function
         const options = readOptionsSrc('options/options.js');
         const list = readOptionsSrc('options/components/list-button.js');
         const picker = readOptionsSrc('options/components/color-picker-button.js');
+        const overrides = readOptionsSrc('options/components/per-channel-overrides.js');
         const player = readOptionsSrc('tweaks/player.js');
 
         assert.equal(options.includes('insertAdjacentHTML'), false);
         assert.equal(list.includes('insertAdjacentHTML'), false);
         assert.equal(picker.includes('insertAdjacentHTML'), false);
+        assert.equal(overrides.includes('insertAdjacentHTML'), false);
         assert.equal(player.includes('osd.insertAdjacentHTML'), false);
         assert.equal(player.includes("button.insertAdjacentHTML('afterbegin', icon)"), false);
         assert.equal(player.includes('button.innerHTML'), false);

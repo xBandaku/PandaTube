@@ -48,12 +48,16 @@ async function openList() {
     list.id = 'list';
     list.classList.add('perChannelOverrides');
     list.setAttribute('tabindex', '-1');
-    list.insertAdjacentHTML('afterbegin', `
-    <button class="close" title="${chrome.i18n.getMessage('close')}" aria-label="${chrome.i18n.getMessage('close')}"></button>
-    <div class="listItems"></div>
-    `);
 
-    const items = list.querySelector('.listItems');
+    const closeLabel = chrome.i18n.getMessage('close');
+    const closeButton = document.createElement('button');
+    closeButton.className = 'close';
+    closeButton.title = closeLabel;
+    closeButton.setAttribute('aria-label', closeLabel);
+
+    const items = document.createElement('div');
+    items.className = 'listItems';
+    list.append(closeButton, items);
     const channels = Object.keys(button.value || {});
 
     if (!channels.length) {

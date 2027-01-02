@@ -40,6 +40,8 @@ test('chrome and edge builds omit gecko settings', () => {
         assert.equal(manifest.minimum_chrome_version, '105');
         assert.equal(manifest.manifest_version, 3);
         assert.equal(manifest.version, '2026.12.31');
+        assert.equal(manifest.background.service_worker, 'background.js');
+        assert.equal(manifest.background.scripts, undefined);
     }
 });
 
@@ -47,9 +49,13 @@ test('firefox build uses the PandaTube add-on id', () => {
     buildAll();
     const manifest = readJson('dist/firefox/manifest.json');
     assert.equal(manifest.browser_specific_settings.gecko.id, 'pandatube@xbandaku');
-    assert.equal(manifest.browser_specific_settings.gecko.strict_min_version, '128.0');
+    assert.equal(manifest.browser_specific_settings.gecko.strict_min_version, '140.0');
+    assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required, ['none']);
+    assert.equal(manifest.browser_specific_settings.gecko_android.strict_min_version, '142.0');
     assert.equal(manifest.minimum_chrome_version, undefined);
     assert.equal(manifest.version, '2026.12.31');
+    assert.equal(manifest.background.service_worker, undefined);
+    assert.deepEqual(manifest.background.scripts, ['background.js']);
 });
 
 test('store and donation links are placeholders, and the original credit stays', () => {
@@ -59,6 +65,8 @@ test('store and donation links are placeholders, and the original credit stays',
     const license = readText('LICENSE.txt');
 
     assert.equal(readme.includes('Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT'), true);
+    assert.equal(readme.includes('for Firefox 140 or later'), true);
+    assert.equal(readme.includes('for Firefox 128 or later'), false);
     assert.equal(license.startsWith('MIT License\n\nCopyright (c) 2023 Pedro'), true);
 
     for (const text of [readme, contributing, options]) {

@@ -95,7 +95,7 @@ AMO does not charge a listing fee. Create a Mozilla account only when you are re
 11. Data collection:
     - Mozilla defines data transmission as any data handled outside the add-on or the local browser. Optional Community lookups transmit video identifiers after the user turns them on.
     - If an extension only transmits optional data, Mozilla’s data-consent docs say to declare `"required": ["none"]` and list the optional types. Video identifiers sent only after opt-in map most closely to `websiteContent` or `browsingActivity`.
-    - The current Firefox package still declares only `data_collection_permissions.required: ["none"]`. Do not submit to AMO until the manifest lists those optional types and the add-on provides the consent handling Mozilla requires. PandaTube currently supports Firefox 128, while built-in data-collection consent starts at Firefox 140, so older Firefox versions need the custom consent experience described in the same docs.
+    - The current Firefox package still declares only `data_collection_permissions.required: ["none"]`. Do not submit to AMO until the manifest lists those optional types and the add-on provides the consent handling Mozilla requires. PandaTube supports Firefox 140 and later, and Firefox for Android 142 and later, which is where built-in data-collection consent is available.
     - Keep the AMO listing, manifest, and privacy policy consistent.
 12. Submit the version.
 

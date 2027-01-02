@@ -39,7 +39,7 @@ test('chrome and edge builds omit gecko settings', () => {
         assert.equal(manifest.browser_specific_settings, undefined);
         assert.equal(manifest.minimum_chrome_version, '105');
         assert.equal(manifest.manifest_version, 3);
-        assert.equal(manifest.version, '2027.01.02');
+        assert.equal(manifest.version, '2027.1.2');
         assert.equal(manifest.background.service_worker, 'background.js');
         assert.equal(manifest.background.scripts, undefined);
     }
@@ -53,7 +53,7 @@ test('firefox build uses the PandaTube add-on id', () => {
     assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required, ['none']);
     assert.equal(manifest.browser_specific_settings.gecko_android.strict_min_version, '142.0');
     assert.equal(manifest.minimum_chrome_version, undefined);
-    assert.equal(manifest.version, '2027.01.02');
+    assert.equal(manifest.version, '2027.1.2');
     assert.equal(manifest.background.service_worker, undefined);
     assert.deepEqual(manifest.background.scripts, ['background.js']);
 });

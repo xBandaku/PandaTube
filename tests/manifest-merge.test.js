@@ -15,6 +15,7 @@ test('chrome and edge overrides drop gecko settings and keep MV3 fields', () => 
         assert.equal(merged.browser_specific_settings, undefined);
         assert.deepEqual(merged.permissions, ['storage', 'contextMenus']);
         assert.equal(merged.background.service_worker, 'background.js');
+        assert.equal(merged.background.scripts, undefined);
         assert.equal(merged.action.default_popup, 'popup/popup.html');
     }
 });
@@ -24,10 +25,11 @@ test('firefox override sets the PandaTube gecko id and strict min version', () =
     assert.equal(merged.manifest_version, 3);
     assert.equal(merged.minimum_chrome_version, undefined);
     assert.equal(merged.browser_specific_settings.gecko.id, 'pandatube@xbandaku');
-    assert.equal(merged.browser_specific_settings.gecko.strict_min_version, '128.0');
+    assert.equal(merged.browser_specific_settings.gecko.strict_min_version, '140.0');
     assert.deepEqual(merged.browser_specific_settings.gecko.data_collection_permissions.required, ['none']);
+    assert.equal(merged.browser_specific_settings.gecko_android.strict_min_version, '142.0');
     assert.deepEqual(merged.permissions, ['storage', 'contextMenus']);
-    assert.equal(merged.background.service_worker, 'background.js');
+    assert.equal(merged.background.service_worker, undefined);
     assert.deepEqual(merged.background.scripts, ['background.js']);
     assert.notEqual(merged.browser_specific_settings.gecko.id, '{d867162c-4c38-4c5f-aca4-db6a6592d7da}');
 });

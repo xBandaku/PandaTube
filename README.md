@@ -17,7 +17,7 @@ Download the zip for your browser and unzip it into a folder:
 
 - [pandatube-chrome.zip](https://github.com/xBandaku/PandaTube/releases/download/v2026.12.31/pandatube-chrome.zip) for Chrome 105 or later
 - [pandatube-edge.zip](https://github.com/xBandaku/PandaTube/releases/download/v2026.12.31/pandatube-edge.zip) for Edge
-- [pandatube-firefox.zip](https://github.com/xBandaku/PandaTube/releases/download/v2026.12.31/pandatube-firefox.zip) for Firefox 128 or later
+- [pandatube-firefox.zip](https://github.com/xBandaku/PandaTube/releases/download/v2026.12.31/pandatube-firefox.zip) for Firefox 140 or later
 
 ### Chrome and Edge
 

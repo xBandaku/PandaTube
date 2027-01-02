@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
 ## Unreleased
+## Changed
+- Firefox builds use an MV3 event page, require Firefox 140 and Firefox for Android 142, and build the per-channel overrides list with DOM methods so AMO validation reports no warnings
 
 ## v2026.12.31
 ## New

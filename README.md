@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/xBandaku/PandaTube/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/xBandaku/PandaTube/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/xBandaku/PandaTube/releases/tag/v2026.12.31"><img alt="Latest release" src="https://img.shields.io/github/v/release/xBandaku/PandaTube"></a>
+  <a href="https://github.com/xBandaku/PandaTube/releases/tag/v2027.01.02"><img alt="Latest release" src="https://img.shields.io/github/v/release/xBandaku/PandaTube"></a>
 </p>
 
 A collection of tweaks for hiding Shorts, disabling 'Video paused. Continue watching?', changing the number of videos per row and more!
@@ -11,13 +11,13 @@ Based on [yt-tweaks](https://github.com/pedrosouu/yt-tweaks) by pedrosouu, MIT
 
 ## Install
 
-PandaTube is installed manually from the zip files on the [v2026.12.31 release](https://github.com/xBandaku/PandaTube/releases/tag/v2026.12.31). It is not published on a browser extension store.
+PandaTube is installed manually from the zip files on the [v2027.01.02 release](https://github.com/xBandaku/PandaTube/releases/tag/v2027.01.02). It is not published on a browser extension store.
 
 Download the zip for your browser and unzip it into a folder:
 
-- [pandatube-chrome.zip](https://github.com/xBandaku/PandaTube/releases/download/v2026.12.31/pandatube-chrome.zip) for Chrome 105 or later
-- [pandatube-edge.zip](https://github.com/xBandaku/PandaTube/releases/download/v2026.12.31/pandatube-edge.zip) for Edge
-- [pandatube-firefox.zip](https://github.com/xBandaku/PandaTube/releases/download/v2026.12.31/pandatube-firefox.zip) for Firefox 140 or later
+- [pandatube-chrome.zip](https://github.com/xBandaku/PandaTube/releases/download/v2027.01.02/pandatube-chrome.zip) for Chrome 105 or later
+- [pandatube-edge.zip](https://github.com/xBandaku/PandaTube/releases/download/v2027.01.02/pandatube-edge.zip) for Edge
+- [pandatube-firefox.zip](https://github.com/xBandaku/PandaTube/releases/download/v2027.01.02/pandatube-firefox.zip) for Firefox 140 or later
 
 ### Chrome and Edge
 

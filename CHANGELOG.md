@@ -6,8 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/).
 
 ## Unreleased
+
+## v2027.01.02
+## New
+- Optional DeArrow titles and thumbnails on video cards and the watch page (#24)
+  - Off by default; enable it under Options → Community
+  - Titles and thumbnails can be toggled separately, and turning DeArrow off restores YouTube's originals
+
 ## Changed
-- Firefox builds use an MV3 event page, require Firefox 140 and Firefox for Android 142, and build the per-channel overrides list with DOM methods so AMO validation reports no warnings
+- Firefox builds use an MV3 event page, require Firefox 140 and Firefox for Android 142, and build the per-channel overrides list with DOM methods so AMO validation reports no warnings (#25)
+- Refreshed the README installation instructions and download links (#22, #23)
 
 ## v2026.12.31
 ## New
